@@ -3,86 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الأمين | Al-Ameen</title>
+<title>الأمين - Al-Ameen</title>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#f1f5f9;color:#111}
-header{background:#0f766e;color:#fff;padding:20px;text-align:center}
-header h1{margin:0;font-size:28px}
-header p{margin:5px 0 0;opacity:.9}
-.wrap{padding:15px;max-width:600px;margin:auto}
-.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #0001}
-.card h2{margin:0 0 10px;font-size:19px;color:#0f766e}
-input,select,button{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
-button{background:#0f766e;color:#fff;border:none;font-weight:bold;cursor:pointer}
-button.sec{background:#e2e8f0;color:#111}
-.row{display:flex;gap:10px}
-.row>*{flex:1}
-.item{background:#f8fafc;padding:10px;border-radius:10px;margin:6px 0;display:flex;justify-content:space-between;align-items:center}
-.total{background:#0f766e;color:#fff;text-align:center;font-size:20px;font-weight:bold}
-.small{font-size:13px;color:#666}
+*{box-sizing:border-box;font-family:system-ui}
+body{margin:0;background:#0A2540;color:#fff;padding-bottom:30px}
+.top{text-align:center;padding:25px 15px 10px}
+.top h1{font-size:42px;margin:0}
+.top .en{color:#FFC107;font-size:22px;letter-spacing:3px;font-weight:bold;margin:5px 0}
+.top p{color:#ccc;margin:5px}
+.card{background:#fff;color:#111;margin:14px;border-radius:20px;padding:18px}
+.service{display:flex;gap:12px;align-items:center;background:#F8FAFC;border-radius:16px;padding:14px;margin-top:12px;border:1px solid #eee}
+.service .icon{font-size:32px}
+.service b{font-size:18px}
+.service span{color:#666;font-size:14px;display:block}
+button{width:100%;padding:14px;border:0;border-radius:12px;font-size:17px;font-weight:bold;margin-top:10px;cursor:pointer}
+.btn-gold{background:#FFC107}
+.btn-dark{background:#0A2540;color:#fff}
+.btn-green{background:#25D366;color:#fff}
+input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid #ddd;font-size:15px}
+.hidden{display:none}
+.badge{background:#DCF8C6;padding:12px;border-radius:12px;margin-top:10px;color:#111;font-weight:bold}
 </style>
 </head>
 <body>
-<header><h1>الأمين | Al-Ameen</h1><p>إدارة العمال والنقل والدفع</p></header>
-<div class="wrap">
-
-<div class="card">
-<h2>👷 إضافة عامل</h2>
-<input id="wName" placeholder="اسم العامل">
-<input id="wJob" placeholder="الشغلانة - مثلا نجار / حداد">
-<input id="wPay" type="number" placeholder="اليومية بالجنيه">
-<button onclick="addWorker()">إضافة العامل</button>
-<div id="workers"></div>
+<div class="top">
+<h1>🛡️ الأمين</h1>
+<div class="en">AL-AMEEN</div>
+<p>📍 القاهرة، مصر</p>
+<p>خدمات موثوقة للعمال ونقل البضائع</p>
 </div>
 
-<div class="card">
-<h2>🚚 إضافة نقلة</h2>
-<select id="carType">
-<option value="جامبو">جامبو</option>
-<option value="ربع نقل">ربع نقل</option>
-<option value="نص نقل">نص نقل</option>
+<div id="home" class="card">
+<h2 style="margin:0">خدماتنا</h2>
+
+<div class="service" onclick="openOrder('عمال - عمولة 5% فقط')">
+<div class="icon">👷</div>
+<div><b>العمال</b><span>عمولة 5% فقط - يومي وشهري</span></div>
+</div>
+
+<div class="service" onclick="openOrder('نقل بضائع - جامبو - حتى 5 طن')">
+<div class="icon">🚚</div>
+<div><b>نقل البضائع - جامبو</b><span>حتى 5 طن</span></div>
+</div>
+
+<div class="service" onclick="openOrder('نقل بضائع - ربع نقل - حتى 1.5 طن')">
+<div class="icon">🛻</div>
+<div><b>نقل البضائع - ربع نقل</b><span>حتى 1.5 طن</span></div>
+</div>
+
+<div class="service">
+<div class="icon">🔒</div>
+<div><b>الدفع الآمن</b><span>ادفع بعد ما تتأكد من الخدمة</span></div>
+</div>
+
+<button class="btn-gold" onclick="openOrder('')">اطلب خدمة الآن</button>
+<button class="btn-green" onclick="window.open('https://wa.me/201012345678?text=أهلا الأمين، عايز أطلب خدمة','_blank')">💬 اطلب على واتساب</button>
+</div>
+
+<div id="order" class="card hidden">
+<h2 id="orderTitle">اطلب خدمة</h2>
+<label>نوع الخدمة</label>
+<select id="oType">
+<option>العمال - عمولة 5% فقط</option>
+<option>نقل بضائع - جامبو - حتى 5 طن</option>
+<option>نقل بضائع - ربع نقل - حتى 1.5 طن</option>
 </select>
-<input id="tripFrom" placeholder="من - مثلا أكتوبر">
-<input id="tripTo" placeholder="إلى - مثلا التجمع">
-<input id="tripPrice" type="number" placeholder="سعر النقلة">
-<button onclick="addTrip()">إضافة النقلة</button>
-<div id="trips"></div>
+<label>اسمك</label><input id="oName" placeholder="الاسم">
+<label>رقم واتسابك</label><input id="oPhone" placeholder="01xxxxxxxxx">
+<label>العنوان / الموقع</label><input id="oAddress" placeholder="مثال: 6 أكتوبر">
+<label>التفاصيل</label><input id="oDetails" placeholder="كام عامل؟ أو نوع البضاعة؟">
+<button class="btn-dark" onclick="sendOrder()">تأكيد الطلب ✅</button>
+<div id="oMsg"></div>
+<button onclick="showHome()" style="background:#eee">رجوع</button>
 </div>
 
-<div class="card">
-<h2>💰 الدفع والحساب</h2>
-<div class="row">
-<input id="paidName" placeholder="اسم العامل أو السواق">
-<input id="paidAmount" type="number" placeholder="المبلغ المدفوع">
-</div>
-<button onclick="addPay()">تسجيل دفع</button>
-<div id="pays"></div>
-</div>
-
-<div class="card total" id="summary">إجمالي النقلات: 0 ج - إجمالي المدفوع: 0 ج</div>
-<button class="sec" onclick="clearAll()">مسح الكل</button>
-<p class="small" style="text-align:center">البيانات بتتحفظ على موبايلك</p>
-
-</div>
 <script>
-let workers=JSON.parse(localStorage.getItem('w')||'[]');
-let trips=JSON.parse(localStorage.getItem('t')||'[]');
-let pays=JSON.parse(localStorage.getItem('p')||'[]');
-function save(){localStorage.setItem('w',JSON.stringify(workers));localStorage.setItem('t',JSON.stringify(trips));localStorage.setItem('p',JSON.stringify(pays));render();}
-function addWorker(){let n=wName.value.trim(),j=wJob.value.trim(),p=wPay.value;if(!n)return alert('اكتب اسم العامل');workers.push({n,j,p});wName.value='';wJob.value='';wPay.value='';save();}
-function addTrip(){let c=carType.value,f=tripFrom.value,t=tripTo.value,p=tripPrice.value;if(!f||!t)return alert('اكتب من وإلى');trips.push({c,f,t,p});tripFrom.value='';tripTo.value='';tripPrice.value='';save();}
-function addPay(){let n=paidName.value.trim(),a=paidAmount.value;if(!n||!a)return alert('اكتب الاسم والمبلغ');pays.push({n,a});paidName.value='';paidAmount.value='';save();}
-function clearAll(){if(confirm('متأكد تمسح الكل؟')){workers=[];trips=[];pays=[];save();}}
-function render(){
-workersEl.innerHTML=workers.map((w,i)=>`<div class="item"><span><b>${w.n}</b><br><span class="small">${w.j||''} - ${w.p||0} ج</span></span><button style="width:auto;padding:6px 10px;background:#ef4444" onclick="workers.splice(${i},1);save()">حذف</button></div>`).join('')||'<p class="small">مفيش عمال لسه</p>';
-tripsEl.innerHTML=trips.map((x,i)=>`<div class="item"><span><b>${x.c}</b><br><span class="small">${x.f} → ${x.t} - ${x.p||0} ج</span></span><button style="width:auto;padding:6px 10px;background:#ef4444" onclick="trips.splice(${i},1);save()">حذف</button></div>`).join('')||'<p class="small">مفيش نقلات لسه</p>';
-paysEl.innerHTML=pays.map((x,i)=>`<div class="item"><span><b>${x.n}</b> - ${x.a} ج</span><button style="width:auto;padding:6px 10px;background:#ef4444" onclick="pays.splice(${i},1);save()">حذف</button></div>`).join('')||'<p class="small">مفيش دفعات لسه</p>';
-let tt=trips.reduce((s,x)=>s+(+x.p||0),0);let tp=pays.reduce((s,x)=>s+(+x.a||0),0);
-summary.innerText=`إجمالي النقلات: ${tt} ج - إجمالي المدفوع: ${tp} ج - الباقي: ${tt-tp} ج`;
+function openOrder(t){
+ if(t) document.getElementById('oType').value=t;
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('order').classList.remove('hidden');
+ document.getElementById('orderTitle').innerText = t ? t : 'اطلب خدمة';
 }
-let workersEl=document.getElementById('workers'),tripsEl=document.getElementById('trips'),paysEl=document.getElementById('pays'),summary=document.getElementById('summary');
-render();
+function showHome(){
+ document.getElementById('order').classList.add('hidden');
+ document.getElementById('home').classList.remove('hidden');
+}
+function sendOrder(){
+ let t=document.getElementById('oType').value;
+ let n=document.getElementById('oName').value;
+ let p=document.getElementById('oPhone').value;
+ if(!n||!p){alert('اكتب اسمك ورقمك');return;}
+ document.getElementById('oMsg').innerHTML='<div class="badge">تم استلام طلبك يا '+n+' ✅<br>هنكلمك على واتساب: '+p+'<br>الخدمة: '+t+'</div>';
+ let msg='أهلا الأمين، عايز أطلب: '+t+' - الاسم: '+n+' - العنوان: '+document.getElementById('oAddress').value+' - التفاصيل: '+document.getElementById('oDetails').value;
+ setTimeout(()=>{window.open('https://wa.me/201012345678?text='+encodeURIComponent(msg),'_blank')},800);
+}
 </script>
 </body>
 </html>
