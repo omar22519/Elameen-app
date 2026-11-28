@@ -103,6 +103,46 @@
   .map .pin svg{width:26px;height:26px;color:#d32f2f;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
   .map .pin.worker svg{width:16px;height:16px;color:#fff;filter:none}
   .center{text-align:center;padding:30px 16px}
+  .seccard{background:linear-gradient(135deg,#0b4a3f,#0F6E5C);color:#fff;border-radius:16px;padding:14px}
+  .seccard .sc-h{display:flex;align-items:center;gap:10px}
+  .seccard .sc-ic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none}
+  .seccard .sc-ic svg{width:20px;height:20px;color:#fff}
+  .seccard b{font-size:15px;display:block;line-height:1.3}
+  .seccard .sc-sub{font-size:11.5px;opacity:.85}
+  .seccard p{margin:8px 0 12px;font-size:12.5px;line-height:1.6;color:#e6f2ee}
+  .seccard button{width:100%;background:#fff;color:#0b4a3f;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
+  .seg{display:flex;background:#e9ecef;border-radius:12px;padding:3px;gap:3px}
+  .seg button{flex:1;border:0;background:none;padding:9px;border-radius:10px;font:inherit;font-weight:600;font-size:13px;color:var(--muted);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .ad{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .ad-h{display:flex;align-items:flex-start;gap:8px}
+  .ad-h b{font-size:14.5px;flex:1;line-height:1.35}
+  .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;flex:none}
+  .badge.open{background:#e9f7ee;color:#15803d}
+  .badge.closed{background:#f1f2f4;color:#6b7280}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .meta div{background:#f7f8f9;border-radius:10px;padding:7px 9px;font-size:11.5px;color:var(--muted)}
+  .meta b{display:block;font-size:13.5px;color:var(--ink)}
+  .cond{font-size:12.5px;color:#374151;background:#fbfaf7;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;line-height:1.55}
+  .place{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;color:var(--muted);line-height:1.4}
+  .place svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--teal)}
+  .ad-f{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .btn-sm{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;font-size:13px;background:var(--teal);color:#fff;cursor:pointer;flex:none}
+  .btn-sm[disabled]{background:#dfe3e6;color:#7b8794}
+  .ghost-sm{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:12.5px;cursor:pointer;color:inherit}
+  .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:12.5px;font-weight:700;color:#374151}
+  .field input,.field select,.field textarea{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;background:#fff;color:inherit;width:100%}
+  .field textarea{min-height:76px;resize:vertical}
+  .field .hint{font-size:11px;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .appl{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .appl .name{font-weight:700;font-size:13.5px}
+  .av.sm{width:34px;height:34px;font-size:14px}
+  .av.sm svg{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -113,10 +153,19 @@
 
   var SERVICES = [
     { id: 'home', label: 'عامل خدمات منزلية', ic: 'home' },
-    { id: 'security', label: 'فرد أمن وحماية', ic: 'shield' },
-    { id: 'electrical', label: 'فني كهرباء', ic: 'bolt' },
+    { id: 'electrical', label: 'كهربائي', ic: 'bolt' },
     { id: 'plumbing', label: 'سباك', ic: 'drop' },
+    { id: 'carpentry', label: 'نجار', ic: 'saw' },
+    { id: 'painting', label: 'نقاش ودهان', ic: 'roller' },
+    { id: 'ac', label: 'فني تكييف', ic: 'snow' },
+    { id: 'tiling', label: 'مبلّط', ic: 'grid' },
+    { id: 'smithing', label: 'حداد', ic: 'anvil' },
+    { id: 'plaster', label: 'مبيّض ومحارة', ic: 'trowel' },
     { id: 'cleaning', label: 'تنظيف', ic: 'sparkle' }
+  ];
+  var CLEANING_MODES = [
+    { id: 'worker', label: 'عامل تنظيف' },
+    { id: 'dry', label: 'محل دراي كلين (استلام وتسليم)' }
   ];
   var ADDRESSES = [
     { title: 'البيت', details: 'شارع 25، سموحة، الإسكندرية', lat: 31.2156, lng: 29.9552 },
@@ -124,19 +173,30 @@
     { title: 'شقة الوالد', details: 'شارع بورسعيد، العطارين، الإسكندرية', lat: 31.1940, lng: 29.9050 }
   ];
   var DEFAULT_CENTER = { lat: 31.2001, lng: 29.9187 };
-  var WORKERS = [
-    { name: 'محمد عبد الرحمن', job: 'عامل خدمات منزلية', rating: 4.8, jobs: 214, phone: '01000000001' },
-    { name: 'أحمد فتحي', job: 'فرد أمن وحماية', rating: 4.9, jobs: 132, phone: '01000000002' },
-    { name: 'سيد إبراهيم', job: 'فني كهرباء', rating: 4.6, jobs: 89, phone: '01000000003' }
-  ];
+  var WORKERS = {
+    home: { name: 'محمد عبد الرحمن', job: 'عامل خدمات منزلية', rating: 4.8, jobs: 214, phone: '01000000001' },
+    electrical: { name: 'سيد إبراهيم', job: 'كهربائي', rating: 4.6, jobs: 89, phone: '01000000003' },
+    plumbing: { name: 'حسن السيد', job: 'سباك', rating: 4.7, jobs: 156, phone: '01000000004' },
+    carpentry: { name: 'عماد النجار', job: 'نجار', rating: 4.8, jobs: 121, phone: '01000000005' },
+    painting: { name: 'كريم دهب', job: 'نقاش ودهان', rating: 4.5, jobs: 74, phone: '01000000006' },
+    ac: { name: 'طارق الفني', job: 'فني تكييف', rating: 4.9, jobs: 203, phone: '01000000007' },
+    tiling: { name: 'رجب المبلّط', job: 'مبلّط', rating: 4.6, jobs: 68, phone: '01000000008' },
+    smithing: { name: 'عبده الحداد', job: 'حداد', rating: 4.7, jobs: 95, phone: '01000000009' },
+    plaster: { name: 'مصطفى المحار', job: 'مبيّض ومحارة', rating: 4.5, jobs: 57, phone: '01000000010' },
+    cleaning: { name: 'سميرة عادل', job: 'عامل تنظيف', rating: 4.8, jobs: 176, phone: '01000000011' }
+  };
+  var DRY_SHOP = { name: 'مغسلة النور - دراي كلين', job: 'دراي كلين · استلام من البيت وتسليم', rating: 4.7, jobs: 320, phone: '01000000012', shop: true };
   var STATUSES = ['بنبحث عن أقرب شخص متاح', 'تم قبول الطلب', 'في الطريق إليك', 'جاري تنفيذ الخدمة', 'تم تنفيذ الخدمة'];
+  var STATUSES_DRY = ['بنبلغ المحل بطلبك', 'المحل قبل الطلب', 'المندوب في الطريق لاستلام الهدوم', 'الهدوم في المحل', 'تم التسليم'];
 
   var app = document.getElementById('app');
   var mapView = null;
   var state = {
     screen: 'home', service: 'home', address: ADDRESSES[0], status: 0,
     worker: null, rating: 0, id: null, timer: null, cancelled: false,
-    picked: null, workerPos: null
+    picked: null, workerPos: null,
+    cleaningMode: 'worker', secRole: 'company', secId: null, applied: {},
+    secForm: { type: 'building', title: '', people: '2', days: '7', hours: 12, addr: 0, pay: '450', cond: '' }
   };
 
 
@@ -152,7 +212,14 @@
     phone: '<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/>',
     map: '<path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2z"/><path d="M9 3v16M15 5v16" stroke="#fff" stroke-width="1.4" fill="none"/>',
     check: '<circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-    xcircle: '<circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+    xcircle: '<circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+    saw: '<path d="M2 16 14 4l6 6-8 8z"/><path d="M11 7l6 6" stroke="#fff" stroke-width="1.6" fill="none"/>',
+    roller: '<rect x="3" y="4" width="13" height="5" rx="1"/><rect x="16" y="6" width="4" height="3" rx="1"/><rect x="17" y="9" width="2" height="3"/><rect x="15" y="12" width="6" height="9" rx="1.5"/>',
+    snow: '<path d="M11 2h2v6.2l4.4-2.6 1 1.7L14 10l4.4 2.7-1 1.7L13 11.8V18h-2v-6.2l-4.4 2.6-1-1.7L10 10 5.6 7.3l1-1.7L11 8.2z"/>',
+    grid: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
+    anvil: '<path d="M3 8h10l3 3h5v3h-7l-2 2v5H8v-5H3z"/>',
+    trowel: '<path d="M12 2l9 9-6 6-9-9z"/><path d="M5 14l3 3-2 2H2v-4z"/>',
+    shop: '<path d="M4 9h16l-1.5-5H5.5z"/><path d="M5 10h14v11h-5v-6h-4v6H5z"/>'
   };
   function icon(name, cls) {
     var body = ICONS[name] || ICONS.pin;
@@ -169,9 +236,8 @@
     return SERVICES[0];
   }
   function workerFor(type) {
-    if (type === 'security') return WORKERS[1];
-    if (type === 'electrical') return WORKERS[2];
-    return WORKERS[0];
+    if (type === 'cleaning' && state.cleaningMode === 'dry') return DRY_SHOP;
+    return WORKERS[type] || WORKERS.home;
   }
 
   /* ---------- الخريطة ---------- */
@@ -282,15 +348,30 @@
   /* ---------- الشاشات ---------- */
   function renderHome() {
     var s = svc(state.service);
+    var dry = state.service === 'cleaning' && state.cleaningMode === 'dry';
+    var cleanRow = state.service === 'cleaning'
+      ? '<div class="row-head"><h3>مين ينفذ التنظيف؟</h3></div>' +
+        '<div class="chips">' + CLEANING_MODES.map(function (m) {
+          return '<button class="chip" data-act="cleanmode" data-id="' + m.id + '" aria-pressed="' + (m.id === state.cleaningMode) + '">' + m.label + '</button>';
+        }).join('') + '</div>' +
+        (dry ? '<div class="note">المحل بيستلم الهدوم من عنوانك ويرجّعها بعد 48 ساعة. الحساب بالقطعة في النسخة الحقيقية.</div>' : '')
+      : '';
     app.innerHTML =
       '<header class="topbar"><h1>اطلب خدمة</h1></header>' +
       '<main class="page">' +
         '<h2 class="lead">محتاج إيه النهاردة؟</h2>' +
-        '<p class="sub">اختار نوع الخدمة والمكان، وهنبعتلك أقرب شخص متاح.</p>' +
+        '<p class="sub">اختار الخدمة والمكان، وهنبعتلك أقرب شخص متاح.</p>' +
         '<div class="services">' + SERVICES.map(function (x) {
           return '<button class="service" data-act="svc" data-id="' + x.id + '" aria-pressed="' + (x.id === state.service) + '">' +
             '<span class="ic">' + icon(x.ic) + '</span><span>' + x.label + '</span></button>';
         }).join('') + '</div>' +
+        cleanRow +
+        '<div class="seccard">' +
+          '<div class="sc-h"><span class="sc-ic">' + icon('shield') + '</span><div><b>الأمن والحماية</b>' +
+          '<span class="sc-sub">قسم منفصل لشركات الأمن</span></div></div>' +
+          '<p>شركة الأمن بتنشر طلب حراسة زي إعلان: عدد الأفراد، المكان، المدة، والشروط. وأفراد الأمن المسجلين في التطبيق بيشوفوه ويقدّموا عليه.</p>' +
+          '<button data-act="sec">ادخل قسم الأمن والحماية</button>' +
+        '</div>' +
         '<div class="row-head"><h3>مكان الخدمة</h3><button class="link" data-act="addresses">تغيير</button></div>' +
         '<div class="card">' +
           '<div class="addr"><span class="ic">' + icon('pin') + '</span><div><b>' + esc(state.address.title) + '</b>' +
@@ -298,7 +379,7 @@
           '<div id="miniMap" class="map mini"></div>' +
         '</div>' +
         '<div class="note">الأسعار والوقت تقديرية في النسخة التجريبية، والدفع مش مفعّل لسه.</div>' +
-        '<button class="primary" data-act="submit">اطلب ' + s.label + '</button>' +
+        '<button class="primary" data-act="submit">' + (dry ? 'اطلب دراي كلين' : 'اطلب ' + s.label) + '</button>' +
       '</main>';
     var el = document.getElementById('miniMap');
     new MapView(el, { center: { lat: state.address.lat, lng: state.address.lng }, marker: { lat: state.address.lat, lng: state.address.lng }, zoom: 15 });
@@ -332,10 +413,11 @@
   function renderTracking() {
     var s = svc(state.service);
     var st = state.status, done = st === 4;
+    var sts = (state.service === 'cleaning' && state.cleaningMode === 'dry') ? STATUSES_DRY : STATUSES;
     var cls = st === 0 ? 't-search' : (done ? 't-done' : 't-active');
     var extra = [];
     if (state.worker && !done) extra.push({ lat: state.workerPos.lat, lng: state.workerPos.lng, kind: 'worker' });
-    var timeline = STATUSES.map(function (label, i) {
+    var timeline = sts.map(function (label, i) {
       var c = 'timeline-row' ;
       var klass = (i <= st ? ' on' : '') + (i === st ? ' now' : '');
       return '<li class="' + klass.trim() + '"><span class="dot"></span><span>' + label + '</span></li>';
@@ -345,14 +427,15 @@
       '<main class="page">' +
         '<div class="statusbar ' + cls + '">' +
           (done ? '<span class="ok">' + icon('check') + '</span>' : '<span class="sp"></span>') +
-          '<div><b>' + STATUSES[st] + '</b>' +
+          '<div><b>' + sts[st] + '</b>' +
           '<div class="muted">' + (done ? 'شكراً لاستخدامك التطبيق' : 'الوقت المتوقع: 8 دقايق') + '</div></div>' +
         '</div>' +
         '<div id="trackMap" class="map tall"></div>' +
         (state.worker ? workerCard(state.worker) : '') +
         '<div class="card"><b style="font-size:14px">حالة الطلب</b><ul class="timeline">' + timeline + '</ul></div>' +
-        '<div class="card srvrow"><span class="ic">' + icon(s.ic) + '</span><div><b style="font-size:14px">' + s.label + '</b>' +
+        '<div class="card srvrow"><span class="ic">' + icon(s.ic) + '</span><div><b style="font-size:14px">' + (state.service === 'cleaning' && state.cleaningMode === 'dry' ? 'دراي كلين' : s.label) + '</b>' +
           '<div class="muted">' + esc(state.address.title) + ' - ' + esc(state.address.details) + '</div></div></div>' +
+        (state.service === 'cleaning' && state.cleaningMode === 'dry' ? '<div class="note">المحل بيستلم الهدوم من العنوان ده ويرجّعها بعد 48 ساعة.</div>' : '') +
         (done ? ratingBlock() : cancelBlock(st)) +
       '</main>';
     new MapView(document.getElementById('trackMap'), {
@@ -364,7 +447,7 @@
 
   function workerCard(w) {
     return '<div class="card worker">' +
-      '<div class="av">' + icon('person') + '</div>' +
+      '<div class="av">' + icon(w.shop ? 'shop' : 'person') + '</div>' +
       '<div><div class="name">' + w.name + '</div>' +
       '<div class="muted">' + w.job + '</div>' +
       '<div class="stars">★ ' + w.rating + ' - ' + w.jobs + ' طلب مكتمل</div></div>' +
@@ -396,6 +479,192 @@
         '<p class="muted">لو حبيت تطلب تاني، ارجع للرئيسية.</p>' +
         '<button class="ghost" data-act="home" style="margin-top:8px">رجوع للرئيسية</button>' +
       '</div>';
+  }
+
+  /* ---------- قسم الأمن والحماية ---------- */
+  var SEC_TYPES = [
+    { id: 'building', label: 'حراسة مبنى' },
+    { id: 'event', label: 'تأمين فعالية' },
+    { id: 'personal', label: 'حماية شخصية' },
+    { id: 'site', label: 'موقع إنشاءات' },
+    { id: 'store', label: 'متجر أو مول' }
+  ];
+  var COMPANY = { name: 'شركة الحصن للأمن' };
+  var SEC_REQUESTS = [
+    { id: 'SEC-218', mine: true, company: COMPANY.name, type: 'building', title: 'حراسة مبنى سكني 12 دور',
+      place: 'البيت - شارع 25، سموحة، الإسكندرية', people: 3, days: 14, hours: 12, pay: 450, open: true, posted: 'من يومين',
+      cond: 'خبرة سنتين على الأقل، السن من 25 لـ 40، وأولوية لسكان الإسكندرية.',
+      applicants: [{ name: 'أحمد فتحي', rate: 4.9, years: 4 }, { name: 'سيد إبراهيم', rate: 4.6, years: 3 }] },
+    { id: 'SEC-219', mine: true, company: COMPANY.name, type: 'event', title: 'تأمين فعالية شركة',
+      place: 'الشغل - طريق الحرية، سيدي جابر، الإسكندرية', people: 6, days: 1, hours: 8, pay: 600, open: false, posted: 'من 5 أيام',
+      cond: 'لبس رسمي أسود، خبرة في تأمين الفعاليات، والتجمع قبل الموعد بساعة.',
+      applicants: [{ name: 'كريم دهب', rate: 4.5, years: 2 }, { name: 'رجب المبلّط', rate: 4.6, years: 3 }, { name: 'عبده الحداد', rate: 4.7, years: 5 }] },
+    { id: 'SEC-231', mine: false, company: 'شركة النسر للأمن', type: 'event', title: 'تأمين فعالية شركة',
+      place: 'سيدي جابر، الإسكندرية', people: 6, days: 1, hours: 8, pay: 600, open: true, posted: 'من 3 ساعات',
+      cond: 'لبس رسمي أسود، خبرة في تأمين الفعاليات، والتجمع قبل الموعد بساعة.', applicants: [{}, {}, {}, {}] },
+    { id: 'SEC-232', mine: false, company: 'مجموعة حورس للأمن', type: 'store', title: 'أمن متجر في مول',
+      place: 'سموحة، الإسكندرية', people: 2, days: 30, hours: 12, pay: 400, open: true, posted: 'من يوم',
+      cond: 'مؤهل متوسط، توفر ورديات ليلية، وحسن المظهر.', applicants: [{}, {}, {}, {}, {}, {}, {}] },
+    { id: 'SEC-233', mine: false, company: 'شركة الرصد للأمن', type: 'personal', title: 'حماية شخصية لرجل أعمال',
+      place: 'العطارين، الإسكندرية', people: 1, days: 7, hours: 12, pay: 900, open: true, posted: 'من 5 ساعات',
+      cond: 'خبرة 5 سنين في الحماية الشخصية، رخصة قيادة، ومهارات دفاع.', applicants: [{}, {}] }
+  ];
+  var secSeq = 240;
+
+  function secTypeLabel(id) {
+    for (var i = 0; i < SEC_TYPES.length; i++) if (SEC_TYPES[i].id === id) return SEC_TYPES[i].label;
+    return SEC_TYPES[0].label;
+  }
+  function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  function renderSec() {
+    var company = state.secRole === 'company';
+    var list = SEC_REQUESTS.filter(function (r) { return company ? r.mine : r.open; });
+    var body = list.length
+      ? list.map(function (r) { return adCard(r, !company); }).join('')
+      : '<div class="card"><div class="muted">' + (company ? 'لسه مفيش طلبات منشورة من شركتك.' : 'مفيش طلبات مفتوحة دلوقتي.') + '</div></div>';
+    app.innerHTML =
+      '<header class="topbar"><button class="back" data-act="home">→</button><h1>الأمن والحماية</h1></header>' +
+      '<main class="page">' +
+        '<div class="note">قسم منفصل لشركات الأمن. الشركة بتنشر طلب حراسة زي إعلان، وأفراد الأمن المسجلين في التطبيق بيشوفوه ويقدّموا عليه.</div>' +
+        '<div class="seg">' +
+          '<button data-act="role" data-id="company" aria-pressed="' + company + '">شركة أمن</button>' +
+          '<button data-act="role" data-id="guard" aria-pressed="' + (!company) + '">فرد أمن</button>' +
+        '</div>' +
+        '<div><h2 class="lead">' + (company ? 'طلبات شركتك' : 'طلبات متاحة') + '</h2>' +
+        '<p class="sub">' + (company ? esc(COMPANY.name) + ' · ' + list.length + ' طلب منشور' : 'طلبات منشورة من شركات الأمن، والتقديم عليها') + '</p></div>' +
+        body +
+        (company ? '<button class="primary" data-act="secnew">انشر طلب حراسة جديد</button>' : '') +
+        '<div class="tiny">دي نسخة عرض: التقديم مش بيوصل لحد، والطلبات بتضيع لو عملت تحديث للصفحة.</div>' +
+      '</main>';
+  }
+
+  function adCard(r, guard, plain) {
+    var badge = r.open ? '<span class="badge open">مفتوح</span>' : '<span class="badge closed">مقفول</span>';
+    var applied = !!state.applied[r.id];
+    var foot = '';
+    if (guard && r.mine) {
+      foot = '<div class="ad-f"><span class="tiny">طلب شركتك · بيتشاف لأفراد الأمن</span>' +
+        '<button class="btn-sm" disabled>طلبك</button></div>';
+    } else if (guard) {
+      foot = '<div class="ad-f"><span class="tiny">' + esc(r.company) + ' · ' + r.applicants.length + ' متقدم</span>' +
+        '<button class="btn-sm" data-act="secapply" data-id="' + r.id + '"' + (applied ? ' disabled' : '') + '>' + (applied ? 'تم التقديم ✓' : 'قدّم على الطلب') + '</button></div>';
+    } else if (!plain) {
+      foot = '<div class="ad-f"><span class="tiny">' + r.applicants.length + ' متقدم · ' + esc(r.posted) + '</span>' +
+        '<button class="link" data-act="secdetail" data-id="' + r.id + '">التفاصيل</button></div>';
+    }
+    return '<div class="ad">' +
+      '<div class="ad-h"><b>' + esc(r.title) + '</b>' + badge + '</div>' +
+      '<div class="tiny">' + secTypeLabel(r.type) + ' · ' + esc(r.company) + '</div>' +
+      '<div class="meta">' +
+        '<div><b>' + r.people + '</b>عدد الأفراد</div>' +
+        '<div><b>' + r.days + '</b>عدد الأيام</div>' +
+        '<div><b>' + r.hours + ' ساعة</b>الوردية</div>' +
+        '<div><b>' + money(r.pay) + ' ج.م</b>أجر الفرد في اليوم</div>' +
+      '</div>' +
+      '<div class="place">' + icon('pin') + '<span>' + esc(r.place) + '</span></div>' +
+      '<div class="cond">' + esc(r.cond) + '</div>' +
+      foot +
+    '</div>';
+  }
+
+  function renderSecForm() {
+    var f = state.secForm;
+    app.innerHTML =
+      '<header class="topbar"><button class="back" data-act="secback">→</button><h1>طلب حراسة جديد</h1></header>' +
+      '<main class="page">' +
+        '<p class="sub">اكتب تفاصيل الطلب، وبعد النشر أفراد الأمن المسجلين هيشوفوه ويقدّموا عليه.</p>' +
+        '<div class="field"><label>نوع الحراسة</label><div class="chips">' +
+          SEC_TYPES.map(function (t) {
+            return '<button class="chip" data-act="sectype" data-id="' + t.id + '" aria-pressed="' + (t.id === f.type) + '">' + t.label + '</button>';
+          }).join('') + '</div></div>' +
+        '<div class="field"><label for="f-title">عنوان الطلب</label>' +
+          '<input id="f-title" type="text" placeholder="مثال: حراسة مبنى سكني 12 دور" value="' + esc(f.title) + '"></div>' +
+        '<div class="grid2">' +
+          '<div class="field"><label for="f-people">عدد الأفراد</label><input id="f-people" type="number" min="1" max="200" inputmode="numeric" value="' + esc(f.people) + '"></div>' +
+          '<div class="field"><label for="f-days">عدد الأيام</label><input id="f-days" type="number" min="1" max="365" inputmode="numeric" value="' + esc(f.days) + '"></div>' +
+        '</div>' +
+        '<div class="field"><label>ساعات الوردية</label><div class="chips">' +
+          [8, 12, 24].map(function (h) {
+            return '<button class="chip" data-act="sechours" data-id="' + h + '" aria-pressed="' + (h === f.hours) + '">' + h + ' ساعة</button>';
+          }).join('') + '</div></div>' +
+        '<div class="field"><label for="f-addr">المكان</label><select id="f-addr">' +
+          ADDRESSES.map(function (a, i) {
+            return '<option value="' + i + '"' + (i === +f.addr ? ' selected' : '') + '>' + esc(a.title) + ' - ' + esc(a.details) + '</option>';
+          }).join('') + '</select><span class="hint">في النسخة الحقيقية تقدر تحدد مكان تاني على الخريطة.</span></div>' +
+        '<div class="field"><label for="f-pay">أجر الفرد في اليوم (جنيه)</label><input id="f-pay" type="number" min="100" max="5000" step="50" inputmode="numeric" value="' + esc(f.pay) + '"></div>' +
+        '<div class="field"><label for="f-cond">الشروط</label><textarea id="f-cond" placeholder="الخبرة، السن، اللبس، وأي شروط تانية">' + esc(f.cond) + '</textarea></div>' +
+        '<button class="primary" data-act="secpub">انشر الطلب</button>' +
+        '<div class="tiny">الطلب بيتنشر على طول في نسخة العرض. في النسخة الحقيقية بيتنشر بعد مراجعة الشركة.</div>' +
+      '</main>';
+  }
+
+  function captureSecForm() {
+    var f = state.secForm, el;
+    el = document.getElementById('f-title'); if (el) f.title = el.value;
+    el = document.getElementById('f-people'); if (el) f.people = el.value;
+    el = document.getElementById('f-days'); if (el) f.days = el.value;
+    el = document.getElementById('f-addr'); if (el) f.addr = el.value;
+    el = document.getElementById('f-pay'); if (el) f.pay = el.value;
+    el = document.getElementById('f-cond'); if (el) f.cond = el.value;
+  }
+
+  function publishSecRequest() {
+    captureSecForm();
+    var f = state.secForm;
+    var people = parseInt(f.people, 10), days = parseInt(f.days, 10), pay = parseInt(f.pay, 10);
+    if (!(people >= 1 && people <= 200)) { toast('اكتب عدد الأفراد (من 1 لـ 200)'); return; }
+    if (!(days >= 1 && days <= 365)) { toast('اكتب مدة الطلب بالأيام (من 1 لـ 365)'); return; }
+    if (!(pay >= 100 && pay <= 5000)) { toast('اكتب أجر يومي بين 100 و 5000 جنيه'); return; }
+    var a = ADDRESSES[+f.addr] || ADDRESSES[0];
+    secSeq += 1;
+    SEC_REQUESTS.unshift({
+      id: 'SEC-' + secSeq, mine: true, company: COMPANY.name, type: f.type,
+      title: String(f.title || '').trim() || (secTypeLabel(f.type) + ' - ' + a.title),
+      place: a.title + ' - ' + a.details, people: people, days: days, hours: f.hours, pay: pay,
+      cond: String(f.cond || '').trim() || 'مفيش شروط إضافية.', open: true, posted: 'دلوقتي', applicants: []
+    });
+    state.secForm = { type: 'building', title: '', people: '2', days: '7', hours: 12, addr: 0, pay: '450', cond: '' };
+    state.screen = 'sec';
+    state.secRole = 'company';
+    render();
+    toast('تم نشر الطلب، هيظهر لأفراد الأمن المسجلين');
+  }
+
+  function findRequest(id) {
+    for (var i = 0; i < SEC_REQUESTS.length; i++) if (SEC_REQUESTS[i].id === id) return SEC_REQUESTS[i];
+    return null;
+  }
+
+  function renderSecDetail(id) {
+    var r = findRequest(id);
+    if (!r) { state.screen = 'sec'; return renderSec(); }
+    var apps = r.applicants.length
+      ? r.applicants.map(function (a) {
+          return '<div class="appl"><div class="av sm">' + icon('person') + '</div><div style="flex:1">' +
+            '<div class="name">' + esc(a.name || 'متقدم') + '</div>' +
+            '<div class="stars">' + (a.rate ? '★ ' + a.rate + ' · خبرة ' + a.years + ' سنين' : 'فرد أمن مسجل') + '</div></div>' +
+            '<button class="btn-sm ghost-sm" data-act="seccall" data-id="' + r.id + '">تواصل</button></div>';
+        }).join('')
+      : '<div class="muted">لسه محدش قدّم على الطلب.</div>';
+    app.innerHTML =
+      '<header class="topbar"><button class="back" data-act="secback">→</button><h1>' + esc(r.id) + '</h1></header>' +
+      '<main class="page">' +
+        adCard(r, false, true) +
+        '<div class="card"><b style="font-size:14px">المتقدمين (' + r.applicants.length + ')</b>' + apps + '</div>' +
+        '<button class="' + (r.open ? 'ghost red' : 'ghost') + '" data-act="sectoggle" data-id="' + r.id + '">' + (r.open ? 'إغلاق الطلب' : 'إعادة فتح الطلب') + '</button>' +
+        '<div class="tiny">القبول والتواصل في النسخة الحقيقية بيتبعت للفرد، والطلب المقفول بيتمسح من الطلبات المتاحة.</div>' +
+      '</main>';
+  }
+
+  function applyTo(id) {
+    if (state.applied[id]) return;
+    var r = findRequest(id);
+    if (!r || !r.open) return;
+    state.applied[id] = true;
+    r.applicants.push({ name: 'أنت (فرد أمن)', rate: 4.8, years: 2 });
+    renderSec();
+    toast('تم التقديم. الشركة هتشوف طلبك في المتقدمين');
   }
 
   /* ---------- النوافذ ---------- */
@@ -479,6 +748,9 @@
     if (state.cancelled) return renderCancelled();
     if (state.screen === 'picker') return renderPicker();
     if (state.screen === 'tracking') return renderTracking();
+    if (state.screen === 'sec') return renderSec();
+    if (state.screen === 'secform') return renderSecForm();
+    if (state.screen === 'secdetail') return renderSecDetail(state.secId);
     return renderHome();
   }
 
@@ -537,16 +809,67 @@
       render();
     } else if (act === 'call') {
       toast('في النسخة الحقيقية هنا هيتم الاتصال بـ ' + (state.worker ? state.worker.phone : ''));
+    } else if (act === 'cleanmode') {
+      state.cleaningMode = el.getAttribute('data-id');
+      renderHome();
+    } else if (act === 'sec') {
+      state.screen = 'sec';
+      render();
+    } else if (act === 'role') {
+      state.secRole = el.getAttribute('data-id');
+      renderSec();
+    } else if (act === 'secnew') {
+      state.screen = 'secform';
+      render();
+    } else if (act === 'secback') {
+      state.screen = 'sec';
+      render();
+    } else if (act === 'sectype') {
+      captureSecForm();
+      state.secForm.type = el.getAttribute('data-id');
+      renderSecForm();
+    } else if (act === 'sechours') {
+      captureSecForm();
+      state.secForm.hours = +el.getAttribute('data-id');
+      renderSecForm();
+    } else if (act === 'secpub') {
+      publishSecRequest();
+    } else if (act === 'secdetail') {
+      state.secId = el.getAttribute('data-id');
+      state.screen = 'secdetail';
+      render();
+    } else if (act === 'secapply') {
+      applyTo(el.getAttribute('data-id'));
+    } else if (act === 'sectoggle') {
+      var rq = findRequest(el.getAttribute('data-id'));
+      if (rq) {
+        rq.open = !rq.open;
+        toast(rq.open ? 'الطلب رجع مفتوح' : 'الطلب اتقفل، مش هيظهر في الطلبات المتاحة');
+      }
+      renderSecDetail(el.getAttribute('data-id'));
+    } else if (act === 'seccall') {
+      toast('في النسخة الحقيقية هنا هيتم التواصل مع المتقدم');
     }
   });
 
   /* واجهة للاختبار الآلي، مش مستخدمة في الواجهة */
   window.APP = {
-    state: state, render: render, advance: advance,
+    state: state, render: render, advance: advance, requests: SEC_REQUESTS,
     selectService: function (id) { state.service = id; renderHome(); },
+    setCleaning: function (id) { state.cleaningMode = id; renderHome(); },
     submit: startRequest, openPicker: function () { state.screen = 'picker'; render(); },
     pick: function (lat, lng) { state.picked = { lat: lat, lng: lng }; state.address = { title: 'موقع على الخريطة', details: fmt(state.picked), lat: lat, lng: lng }; state.picked = null; state.screen = 'home'; render(); },
-    goHome: function () { stopTimer(); state.screen = 'home'; state.cancelled = false; render(); }
+    goHome: function () { stopTimer(); state.screen = 'home'; state.cancelled = false; render(); },
+    openSecurity: function () { state.screen = 'sec'; render(); },
+    setRole: function (id) { state.secRole = id; renderSec(); },
+    apply: applyTo,
+    publish: function (p) {
+      var f = state.secForm;
+      if (p) for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) f[k] = p[k];
+      state.screen = 'secform';
+      renderSecForm();
+      publishSecRequest();
+    }
   };
 
   render();
