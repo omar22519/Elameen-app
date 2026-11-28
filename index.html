@@ -1,113 +1,556 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الأمين - Al-Ameen</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F6E5C">
+<title>اطلب خدمة</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui}
-body{margin:0;background:#0A2540;color:#fff;padding-bottom:30px}
-.top{text-align:center;padding:20px 15px 5px}
-.top h1{font-size:40px;margin:0}
-.top .en{color:#FFC107;font-size:20px;letter-spacing:3px;font-weight:bold}
-.card{background:#fff;color:#111;margin:12px;border-radius:20px;padding:16px}
-button{width:100%;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer;text-align:right}
-.btn-service{background:#F8FAFC;color:#111;border:1px solid #ddd;display:flex;gap:12px;align-items:center}
-.btn-service span{font-size:13px;color:#666;display:block;font-weight:normal}
-.btn-gold{background:#FFC107;color:#111;text-align:center}
-.btn-dark{background:#0A2540;color:#fff;text-align:center}
-.btn-green{background:#25D366;color:#fff;text-align:center}
-.btn-blue{background:#2563EB;color:#fff;text-align:center}
-input,select{width:100%;padding:11px;margin-top:7px;border-radius:10px;border:1px solid #ddd;font-size:15px}
-.hidden{display:none!important}
-.badge{background:#DCF8C6;padding:12px;border-radius:12px;margin-top:10px;font-weight:bold;color:#111}
-.person{background:#F1F5F9;border-radius:16px;padding:12px;margin-top:10px;border-right:5px solid #00C853;color:#111}
-.payBox{display:flex;gap:8px;margin-top:10px}
-.payBox button{flex:1;font-size:13px;padding:10px;text-align:center}
-.activePay{outline:3px solid #00C853}
-.mapBox{border-radius:14px;overflow:hidden;margin-top:10px;border:2px solid #ddd}
-.mapBox iframe{width:100%;height:220px;border:0}
+  :root{
+    --teal:#0F6E5C; --teal-soft:#e3f0ec; --ink:#16181a; --muted:#6b7280;
+    --line:#e5e7eb; --bg:#f5f6f7; --card:#fff; --amber:#f59e0b; --red:#dc2626;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    font-size:15px; line-height:1.5;
+    -webkit-text-size-adjust:100%;
+  }
+  #app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);
+       box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column}
+  .topbar{background:var(--teal);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;
+          position:sticky;top:0;z-index:20}
+  .topbar h1{font-size:17px;margin:0;font-weight:700;flex:1;text-align:center}
+  .topbar .back{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:0 6px;line-height:1}
+  .page{padding:16px;display:flex;flex-direction:column;gap:14px}
+  .lead{font-size:19px;font-weight:700;color:var(--teal);margin:0}
+  .sub{margin:0;color:var(--muted);font-size:13.5px}
+  .services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .service{display:flex;align-items:center;gap:8px;padding:12px 10px;border:1px solid var(--line);
+           border-radius:14px;background:var(--card);cursor:pointer;font:inherit;text-align:right;color:inherit}
+  .service .ic{font-size:19px;line-height:1}
+  .service span{font-size:13px;font-weight:600}
+  .service[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .row-head{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+  .row-head h3{font-size:15px;margin:0}
+  .link{background:none;border:0;color:var(--teal);font:inherit;font-weight:600;cursor:pointer;padding:6px 4px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .addr{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}
+  .addr b{display:block;font-size:14px}
+  .muted{color:var(--muted);font-size:12.5px}
+  .tiny{color:var(--muted);font-size:11.5px}
+  .map{position:relative;overflow:hidden;border-radius:12px;background:#e8eae8;touch-action:none;user-select:none}
+  .map.mini{height:150px}
+  .map.tall{height:190px}
+  .map.full{flex:1;min-height:240px;border-radius:0}
+  .map .tiles{position:absolute;inset:0}
+  .map .tile{position:absolute;width:256px;height:256px;pointer-events:none}
+  .map .pins{position:absolute;inset:0;pointer-events:none}
+  .map .pin{position:absolute;transform:translate(-50%,-100%);line-height:0}
+  .map .pin.worker{transform:translate(-50%,-50%);background:var(--teal);color:#fff;border-radius:50%;
+       width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+  .map .attrib{position:absolute;bottom:2px;left:4px;font-size:9px;color:#333;background:rgba(255,255,255,.7);padding:0 3px;border-radius:3px;direction:ltr}
+  .note{background:var(--teal-soft);border-radius:12px;padding:10px 12px;font-size:12.5px;color:#134e4a}
+  .primary{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+  .primary:disabled{opacity:.55}
+  .ghost{background:#fff;color:var(--teal);border:1px solid var(--teal);border-radius:14px;padding:13px;font:inherit;font-weight:600;cursor:pointer}
+  .ghost.red{color:var(--red);border-color:#f3c3c3}
+  .btns{display:flex;gap:10px;margin-top:12px}
+  .btns .primary{flex:1}
+  .sheet{background:#fff;border-top-left-radius:20px;border-top-right-radius:20px;padding:14px 16px 20px;
+         box-shadow:0 -6px 20px rgba(0,0,0,.06);margin-top:-18px;position:relative;z-index:5}
+  .statusbar{display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px;border:1px solid}
+  .statusbar .sp{width:18px;height:18px;border:2px solid rgba(0,0,0,.15);border-top-color:var(--teal);border-radius:50%;animation:spin 1s linear infinite;flex:none}
+  .statusbar .ok{font-size:18px;flex:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .statusbar b{display:block;font-size:14px}
+  .statusbar.t-search{background:#fff7e6;border-color:#f6d99b}
+  .statusbar.t-active{background:var(--teal-soft);border-color:#b9d8cf}
+  .statusbar.t-done{background:#e9f7ee;border-color:#b7e2c6}
+  .worker{display:flex;align-items:center;gap:10px}
+  .worker .av{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+  .worker .name{font-weight:700;font-size:14px}
+  .stars{color:var(--amber);font-size:12.5px}
+  .call{margin-inline-start:auto;background:var(--teal-soft);border:0;color:var(--teal);border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;flex:none}
+  .timeline{list-style:none;margin:10px 0 0;padding:0}
+  .timeline li{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px;color:#9aa0a6}
+  .timeline li .dot{width:16px;height:16px;border-radius:50%;border:2px solid #d1d5db;flex:none}
+  .timeline li.on{color:var(--ink)}
+  .timeline li.on .dot{background:var(--teal);border-color:var(--teal)}
+  .timeline li.now{font-weight:700}
+  .srvrow{display:flex;gap:10px;align-items:center}
+  .srvrow .ic{font-size:20px}
+  .rating{display:flex;gap:4px;margin:8px 0 12px}
+  .rating button{background:none;border:0;font-size:26px;cursor:pointer;line-height:1;padding:0}
+  .modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+  .modal .box{background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:8px 0 14px}
+  .modal h3{margin:10px 16px 6px;font-size:15px}
+  .opt{display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid var(--line);
+       padding:12px 16px;font:inherit;text-align:right;color:inherit;cursor:pointer}
+  .opt .ic{font-size:17px}
+  .opt b{font-size:14px;display:block}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;
+         padding:10px 16px;border-radius:10px;font-size:13px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+  .toast.on{opacity:1}
+  .ic svg, .ic{width:18px;height:18px;display:block;flex:none}
+  .addr .ic svg{width:20px;height:20px}
+  .av svg{width:22px;height:22px}
+  .call svg{width:20px;height:20px}
+  .ok svg{width:20px;height:20px;color:#16a34a}
+  .center svg{width:44px;height:44px}
+  .map .pin svg{width:26px;height:26px;color:#d32f2f;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+  .map .pin.worker svg{width:16px;height:16px;color:#fff;filter:none}
+  .center{text-align:center;padding:30px 16px}
 </style>
 </head>
 <body>
-<div class="top"><h1>🛡️ الأمين</h1><div class="en">AL-AMEEN</div><p>📍 القاهرة، مصر</p></div>
-
-<div id="home" class="card">
-<h2 style="margin:0">خدماتنا - دوس على أي واحدة</h2>
-<button type="button" class="btn-service" onclick="showList('عمال')">👷 <b>العمال <span>عمولة 5% فقط - شوف المتاحين زي أوبر</span></b></button>
-<button type="button" class="btn-service" onclick="showList('أفراد أمن')">🛡️ <b>أفراد الأمن <span>أمن وحراسة - شركات ومنشآت</span></b></button>
-<button type="button" class="btn-service" onclick="showCompanies()">🏢 <b>الشركات <span>اطلب عمال أو أمن لشركتك</span></b></button>
-<button type="button" class="btn-service" onclick="openOrder('نقل بضائع - جامبو - حتى 5 طن')">🚚 <b>نقل البضائع - جامبو <span>حتى 5 طن</span></b></button>
-<button type="button" class="btn-service" onclick="openOrder('نقل بضائع - ربع نقل - حتى 1.5 طن')">🛻 <b>نقل البضائع - ربع نقل <span>حتى 1.5 طن</span></b></button>
-<button type="button" class="btn-blue" onclick="getLocation()">📍 حدد مكاني على الخريطة</button>
-<div id="myLoc"></div>
-<div class="mapBox"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=31.0%2C29.8%2C31.6%2C30.2&layer=map&marker=30.0444%2C31.2357"></iframe></div>
-</div>
-
-<div id="listPage" class="card hidden">
-<h2 id="listTitle">المتاحين</h2>
-<div id="people"></div>
-<button type="button" onclick="backHome()" style="background:#eee;text-align:center">رجوع</button>
-</div>
-
-<div id="companyPage" class="card hidden">
-<h2>🏢 تسجيل شركة</h2>
-<input id="cName" placeholder="اسم الشركة">
-<input id="cPhone" placeholder="رقم واتساب الشركة">
-<button type="button" class="btn-gold" onclick="saveCompany()">حفظ الشركة واطلب ✅</button>
-<div id="cMsg"></div>
-<button type="button" onclick="backHome()" style="background:#eee;text-align:center">رجوع</button>
-</div>
-
-<div id="order" class="card hidden">
-<h2 id="orderTitle">اطلب خدمة</h2>
-<p id="selectedPerson" style="background:#FFF3CD;padding:10px;border-radius:10px;color:#111"></p>
-<input id="oName" placeholder="اسمك">
-<input id="oPhone" placeholder="رقم واتسابك 01xxxxxxxxx">
-<input id="oAddress" placeholder="العنوان / اللوكيشن">
-<button type="button" class="btn-blue" onclick="getLocation()">📍 ابعت لوكيشني الحالي</button>
-<p style="margin:15px 0 0;font-weight:bold">طريقة الدفع:</p>
-<div class="payBox">
-<button type="button" id="payCash" class="activePay" onclick="setPay('كاش عند الاستلام','payCash')">💵 كاش</button>
-<button type="button" id="payVoda" onclick="setPay('فودافون كاش','payVoda')">📱 فودافون كاش</button>
-<button type="button" id="payInsta" onclick="setPay('انستا باي','payInsta')">🏦 انستا باي</button>
-<button type="button" id="payCard" onclick="setPay('كارت','payCard')">💳 كارت</button>
-</div>
-<div id="payInfo" style="background:#E3F2FD;padding:12px;border-radius:12px;margin-top:10px;font-size:14px;color:#111">هتدفع كاش عند الاستلام ✅</div>
-<button type="button" class="btn-dark" onclick="sendOrder()">تأكيد الطلب والدفع ✅</button>
-<div id="oMsg"></div>
-<button type="button" onclick="backHome()" style="background:#eee;text-align:center">رجوع</button>
-</div>
-
+<div id="app"></div>
 <script>
-let payMethod='كاش عند الاستلام';
-let selected='';
-let workers=[
-{name:'محمد أحمد',type:'عمال',area:'6 أكتوبر',dist:'1.2 كم',rate:'4.9',icon:'👷'},
-{name:'أحمد سيد',type:'عمال',area:'الجيزة',dist:'2.5 كم',rate:'4.8',icon:'👷'},
-{name:'سامي محمود',type:'أفراد أمن',area:'6 أكتوبر',dist:'0.8 كم',rate:'5.0',icon:'🛡️'},
-{name:'يوسف حسن',type:'أفراد أمن',area:'الشيخ زايد',dist:'1.9 كم',rate:'4.9',icon:'🛡️'},
-{name:'عمر خالد',type:'أفراد أمن',area:'المعادي',dist:'3.2 كم',rate:'4.8',icon:'🛡️'},
-];
-function backHome(){document.getElementById('listPage').classList.add('hidden');document.getElementById('companyPage').classList.add('hidden');document.getElementById('order').classList.add('hidden');document.getElementById('home').classList.remove('hidden');}
-function showList(type){
- document.getElementById('home').classList.add('hidden');
- document.getElementById('listPage').classList.remove('hidden');
- document.getElementById('listTitle').innerText=type+' المتاحين - زي أوبر';
- let html='';
- let list=workers.filter(w=>w.type===type);
- for(let i=0;i<list.length;i++){let w=list[i];
- html+='<div class="person"><b>'+w.icon+' '+w.name+'</b><br>📍 '+w.area+' - بعيد عنك '+w.dist+'<br>⭐ '+w.rate+' - متاح الآن 🟢<br><button type="button" class="btn-green" onclick="choosePerson('+i+',\''+type+'\')">اطلب '+w.name+' ✅</button></div>';
- }
- document.getElementById('people').innerHTML=html;
-}
-function showCompanies(){document.getElementById('home').classList.add('hidden');document.getElementById('companyPage').classList.remove('hidden');}
-function saveCompany(){let n=document.getElementById('cName').value; if(!n){alert('اكتب اسم الشركة');return;} document.getElementById('cMsg').innerHTML='<div class="badge">تم حفظ شركة '+n+' ✅</div>'; setTimeout(function(){document.getElementById('companyPage').classList.add('hidden');showList('أفراد أمن')},700);}
-function choosePerson(idx,type){let list=workers.filter(w=>w.type===type); let w=list[idx]; selected=w.name+' - '+type+' - '+w.area; document.getElementById('listPage').classList.add('hidden');document.getElementById('order').classList.remove('hidden');document.getElementById('orderTitle').innerText='اطلب: '+w.name;document.getElementById('selectedPerson').innerText='اخترت: '+selected;}
-function openOrder(t){selected=t;document.getElementById('home').classList.add('hidden');document.getElementById('order').classList.remove('hidden');document.getElementById('orderTitle').innerText=t;document.getElementById('selectedPerson').innerText='الخدمة: '+t;}
-function setPay(m,id){payMethod=m;['payCash','payVoda','payInsta','payCard'].forEach(function(x){document.getElementById(x).classList.remove('activePay')});document.getElementById(id).classList.add('activePay');let txt=m==='كاش عند الاستلام'?'هتدفع كاش عند الاستلام ✅':m==='فودافون كاش'?'حول على فودافون كاش: 01012345678 📱':m==='انستا باي'?'حول على انستا باي: 01012345678 🏦':'هتدفع بالكارت أونلاين 💳 - رابط الدفع هيوصلك على واتساب';document.getElementById('payInfo').innerText=txt;}
-function getLocation(){if(!navigator.geolocation){alert('المتصفح مش بيدعم اللوكيشن');return;} document.getElementById('myLoc').innerHTML='جارى تحديد مكانك...'; navigator.geolocation.getCurrentPosition(function(p){let lat=p.coords.latitude.toFixed(5);let lng=p.coords.longitude.toFixed(5);let link='https://maps.google.com/?q='+lat+','+lng;document.getElementById('myLoc').innerHTML='<div class="badge">📍 مكانك: '+lat+','+lng+'</div>';document.getElementById('oAddress').value=link;},function(){alert('فعل الـ GPS واسمح للمتصفح ياخد مكانك')});}
-function sendOrder(){let n=document.getElementById('oName').value;let p=document.getElementById('oPhone').value;if(!n||!p){alert('اكتب اسمك ورقمك');return;}document.getElementById('oMsg').innerHTML='<div class="badge">✅ تم استلام طلبك يا '+n+'<br>الخدمة: '+selected+'<br>💳 الدفع: '+payMethod+'</div>';}
+(function () {
+  'use strict';
+
+  var SERVICES = [
+    { id: 'home', label: 'عامل خدمات منزلية', ic: 'home' },
+    { id: 'security', label: 'فرد أمن وحماية', ic: 'shield' },
+    { id: 'electrical', label: 'فني كهرباء', ic: 'bolt' },
+    { id: 'plumbing', label: 'سباك', ic: 'drop' },
+    { id: 'cleaning', label: 'تنظيف', ic: 'sparkle' }
+  ];
+  var ADDRESSES = [
+    { title: 'البيت', details: 'شارع 25، سموحة، الإسكندرية', lat: 31.2156, lng: 29.9552 },
+    { title: 'الشغل', details: 'طريق الحرية، سيدي جابر، الإسكندرية', lat: 31.2190, lng: 29.9420 },
+    { title: 'شقة الوالد', details: 'شارع بورسعيد، العطارين، الإسكندرية', lat: 31.1940, lng: 29.9050 }
+  ];
+  var DEFAULT_CENTER = { lat: 31.2001, lng: 29.9187 };
+  var WORKERS = [
+    { name: 'محمد عبد الرحمن', job: 'عامل خدمات منزلية', rating: 4.8, jobs: 214, phone: '01000000001' },
+    { name: 'أحمد فتحي', job: 'فرد أمن وحماية', rating: 4.9, jobs: 132, phone: '01000000002' },
+    { name: 'سيد إبراهيم', job: 'فني كهرباء', rating: 4.6, jobs: 89, phone: '01000000003' }
+  ];
+  var STATUSES = ['بنبحث عن أقرب شخص متاح', 'تم قبول الطلب', 'في الطريق إليك', 'جاري تنفيذ الخدمة', 'تم تنفيذ الخدمة'];
+
+  var app = document.getElementById('app');
+  var mapView = null;
+  var state = {
+    screen: 'home', service: 'home', address: ADDRESSES[0], status: 0,
+    worker: null, rating: 0, id: null, timer: null, cancelled: false,
+    picked: null, workerPos: null
+  };
+
+
+  /* ---------- أيقونات ---------- */
+  var ICONS = {
+    home: '<path d="M3 11 12 3l9 8"/><path d="M6 10v10h12V10"/>',
+    shield: '<path d="M12 2 4 5v7c0 5 8 10 8 10s8-5 8-10V5l-8-3z"/>',
+    bolt: '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>',
+    drop: '<path d="M12 2C12 2 5 10 5 14a7 7 0 0 0 14 0c0-4-7-12-7-12z"/>',
+    sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
+    pin: '<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/>',
+    person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/>',
+    phone: '<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/>',
+    map: '<path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2z"/><path d="M9 3v16M15 5v16" stroke="#fff" stroke-width="1.4" fill="none"/>',
+    check: '<circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    xcircle: '<circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+  };
+  function icon(name, cls) {
+    var body = ICONS[name] || ICONS.pin;
+    return '<svg class="' + (cls || 'i') + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + body + '</svg>';
+  }
+
+  /* ---------- أدوات مساعدة ---------- */
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function fmt(ll) { return ll.lat.toFixed(4) + ' , ' + ll.lng.toFixed(4); }
+  function svc(id) {
+    for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].id === id) return SERVICES[i];
+    return SERVICES[0];
+  }
+  function workerFor(type) {
+    if (type === 'security') return WORKERS[1];
+    if (type === 'electrical') return WORKERS[2];
+    return WORKERS[0];
+  }
+
+  /* ---------- الخريطة ---------- */
+  var TILE = 256;
+  function project(lat, lng, z) {
+    var n = Math.pow(2, z) * TILE;
+    var x = (lng + 180) / 360 * n;
+    var s = Math.sin(lat * Math.PI / 180);
+    var y = (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n;
+    return { x: x, y: y };
+  }
+  function unproject(x, y, z) {
+    var n = Math.pow(2, z) * TILE;
+    var lng = x / n * 360 - 180;
+    var lat = (2 * Math.atan(Math.exp((0.5 - y / n) * 2 * Math.PI)) - Math.PI / 2) * 180 / Math.PI;
+    return { lat: lat, lng: lng };
+  }
+
+  function MapView(el, opts) {
+    this.el = el;
+    this.zoom = opts.zoom || 15;
+    this.interactive = !!opts.interactive;
+    this.marker = opts.marker || null;
+    this.extra = opts.extra || [];
+    this.onPick = opts.onPick || null;
+    var c = opts.center || DEFAULT_CENTER;
+    var p = project(c.lat, c.lng, this.zoom);
+    this.cx = p.x; this.cy = p.y;
+    el.innerHTML = '<div class="tiles"></div><div class="pins"></div><div class="attrib">© OpenStreetMap</div>';
+    this.tilesEl = el.querySelector('.tiles');
+    this.pinsEl = el.querySelector('.pins');
+    this.render();
+    if (this.interactive) this.bind();
+  }
+  MapView.prototype.size = function () {
+    return { w: this.el.clientWidth || 360, h: this.el.clientHeight || 200 };
+  };
+  MapView.prototype.render = function () {
+    var s = this.size();
+    var ox = this.cx - s.w / 2, oy = this.cy - s.h / 2;
+    var z = this.zoom, n = Math.pow(2, z);
+    var x0 = Math.floor(ox / TILE), x1 = Math.floor((ox + s.w) / TILE);
+    var y0 = Math.floor(oy / TILE), y1 = Math.floor((oy + s.h) / TILE);
+    var html = '', tx, ty, wx;
+    for (tx = x0; tx <= x1; tx++) {
+      for (ty = y0; ty <= y1; ty++) {
+        if (ty < 0 || ty >= n) continue;
+        wx = ((tx % n) + n) % n;
+        html += '<img class="tile" alt="" draggable="false" src="https://tile.openstreetmap.org/' + z + '/' + wx + '/' + ty + '.png" style="left:' + (tx * TILE - ox) + 'px;top:' + (ty * TILE - oy) + 'px">';
+      }
+    }
+    this.tilesEl.innerHTML = html;
+    var all = this.extra.slice();
+    if (this.marker) all.push({ lat: this.marker.lat, lng: this.marker.lng, kind: 'user' });
+    var pins = '', i, p, x, y;
+    for (i = 0; i < all.length; i++) {
+      p = project(all[i].lat, all[i].lng, z);
+      x = p.x - ox; y = p.y - oy;
+      if (x < -30 || y < -30 || x > s.w + 30 || y > s.h + 30) continue;
+      pins += all[i].kind === 'worker'
+        ? '<div class="pin worker" style="left:' + x + 'px;top:' + y + 'px">' + icon('person') + '</div>'
+        : '<div class="pin" style="left:' + x + 'px;top:' + y + 'px">' + icon('pin') + '</div>';
+    }
+    this.pinsEl.innerHTML = pins;
+  };
+  MapView.prototype.bind = function () {
+    var self = this, dragging = false, sx = 0, sy = 0, moved = 0, ox = 0, oy = 0;
+    this.el.addEventListener('pointerdown', function (e) {
+      dragging = true; moved = 0; sx = e.clientX; sy = e.clientY;
+      var s = self.size();
+      ox = self.cx - s.w / 2; oy = self.cy - s.h / 2;
+      if (self.el.setPointerCapture) self.el.setPointerCapture(e.pointerId);
+    });
+    this.el.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
+      self.tilesEl.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      self.pinsEl.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    });
+    function finish(e) {
+      if (!dragging) return;
+      dragging = false;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      self.tilesEl.style.transform = '';
+      self.pinsEl.style.transform = '';
+      if (moved < 8) {
+        var rect = self.el.getBoundingClientRect();
+        var ll = unproject(ox + (e.clientX - rect.left), oy + (e.clientY - rect.top), self.zoom);
+        self.marker = { lat: ll.lat, lng: ll.lng };
+        self.render();
+        if (self.onPick) self.onPick(ll);
+      } else {
+        var s = self.size();
+        self.cx = ox - dx + s.w / 2;
+        self.cy = oy - dy + s.h / 2;
+        self.render();
+      }
+    }
+    this.el.addEventListener('pointerup', finish);
+    this.el.addEventListener('pointercancel', function (e) {
+      dragging = false;
+      self.tilesEl.style.transform = '';
+      self.pinsEl.style.transform = '';
+    });
+  };
+
+  /* ---------- الشاشات ---------- */
+  function renderHome() {
+    var s = svc(state.service);
+    app.innerHTML =
+      '<header class="topbar"><h1>اطلب خدمة</h1></header>' +
+      '<main class="page">' +
+        '<h2 class="lead">محتاج إيه النهاردة؟</h2>' +
+        '<p class="sub">اختار نوع الخدمة والمكان، وهنبعتلك أقرب شخص متاح.</p>' +
+        '<div class="services">' + SERVICES.map(function (x) {
+          return '<button class="service" data-act="svc" data-id="' + x.id + '" aria-pressed="' + (x.id === state.service) + '">' +
+            '<span class="ic">' + icon(x.ic) + '</span><span>' + x.label + '</span></button>';
+        }).join('') + '</div>' +
+        '<div class="row-head"><h3>مكان الخدمة</h3><button class="link" data-act="addresses">تغيير</button></div>' +
+        '<div class="card">' +
+          '<div class="addr"><span class="ic">' + icon('pin') + '</span><div><b>' + esc(state.address.title) + '</b>' +
+          '<div class="muted" dir="auto">' + esc(state.address.details) + '</div></div></div>' +
+          '<div id="miniMap" class="map mini"></div>' +
+        '</div>' +
+        '<div class="note">الأسعار والوقت تقديرية في النسخة التجريبية، والدفع مش مفعّل لسه.</div>' +
+        '<button class="primary" data-act="submit">اطلب ' + s.label + '</button>' +
+      '</main>';
+    var el = document.getElementById('miniMap');
+    new MapView(el, { center: { lat: state.address.lat, lng: state.address.lng }, marker: { lat: state.address.lat, lng: state.address.lng }, zoom: 15 });
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', openAddresses);
+  }
+
+  function renderPicker() {
+    var start = state.picked || { lat: state.address.lat, lng: state.address.lng };
+    app.innerHTML =
+      '<header class="topbar"><button class="back" data-act="home">→</button><h1>اختار مكان الخدمة</h1></header>' +
+      '<div style="display:flex;flex-direction:column;flex:1;min-height:0">' +
+        '<div id="pickMap" class="map full"></div>' +
+        '<div class="sheet">' +
+          '<b>دوس على الخريطة تحدد المكان</b>' +
+          '<div class="muted" id="coords" dir="ltr" style="text-align:right">الإحداثيات: ' + fmt(start) + '</div>' +
+          '<div class="tiny">في النسخة التجريبية العنوان بيظهر كإحداثيات. لما نربط خدمة زي Google Maps هنحوّلها لعنوان مكتوب.</div>' +
+          '<div class="btns"><button class="primary" data-act="confirm">تأكيد المكان</button>' +
+          '<button class="ghost" data-act="reset">الأساسي</button></div>' +
+        '</div>' +
+      '</div>';
+    mapView = new MapView(document.getElementById('pickMap'), {
+      center: start, marker: start, interactive: true, zoom: 15,
+      onPick: function (ll) {
+        state.picked = ll;
+        document.getElementById('coords').textContent = 'الإحداثيات: ' + fmt(ll);
+      }
+    });
+  }
+
+  function renderTracking() {
+    var s = svc(state.service);
+    var st = state.status, done = st === 4;
+    var cls = st === 0 ? 't-search' : (done ? 't-done' : 't-active');
+    var extra = [];
+    if (state.worker && !done) extra.push({ lat: state.workerPos.lat, lng: state.workerPos.lng, kind: 'worker' });
+    var timeline = STATUSES.map(function (label, i) {
+      var c = 'timeline-row' ;
+      var klass = (i <= st ? ' on' : '') + (i === st ? ' now' : '');
+      return '<li class="' + klass.trim() + '"><span class="dot"></span><span>' + label + '</span></li>';
+    }).join('');
+    app.innerHTML =
+      '<header class="topbar"><button class="back" data-act="home">→</button><h1>طلب ' + esc(state.id || '') + '</h1></header>' +
+      '<main class="page">' +
+        '<div class="statusbar ' + cls + '">' +
+          (done ? '<span class="ok">' + icon('check') + '</span>' : '<span class="sp"></span>') +
+          '<div><b>' + STATUSES[st] + '</b>' +
+          '<div class="muted">' + (done ? 'شكراً لاستخدامك التطبيق' : 'الوقت المتوقع: 8 دقايق') + '</div></div>' +
+        '</div>' +
+        '<div id="trackMap" class="map tall"></div>' +
+        (state.worker ? workerCard(state.worker) : '') +
+        '<div class="card"><b style="font-size:14px">حالة الطلب</b><ul class="timeline">' + timeline + '</ul></div>' +
+        '<div class="card srvrow"><span class="ic">' + icon(s.ic) + '</span><div><b style="font-size:14px">' + s.label + '</b>' +
+          '<div class="muted">' + esc(state.address.title) + ' - ' + esc(state.address.details) + '</div></div></div>' +
+        (done ? ratingBlock() : cancelBlock(st)) +
+      '</main>';
+    new MapView(document.getElementById('trackMap'), {
+      center: { lat: state.address.lat, lng: state.address.lng },
+      marker: { lat: state.address.lat, lng: state.address.lng },
+      extra: extra, zoom: 14
+    });
+  }
+
+  function workerCard(w) {
+    return '<div class="card worker">' +
+      '<div class="av">' + icon('person') + '</div>' +
+      '<div><div class="name">' + w.name + '</div>' +
+      '<div class="muted">' + w.job + '</div>' +
+      '<div class="stars">★ ' + w.rating + ' - ' + w.jobs + ' طلب مكتمل</div></div>' +
+      '<button class="call" data-act="call" aria-label="اتصال">' + icon('phone') + '</button></div>';
+  }
+
+  function cancelBlock(st) {
+    if (st === 3) {
+      return '<button class="ghost red" disabled style="opacity:.6">مش ممكن الإلغاء بعد بدء التنفيذ</button>';
+    }
+    return '<button class="ghost red" data-act="cancel">إلغاء الطلب</button>';
+  }
+
+  function ratingBlock() {
+    var stars = '';
+    for (var i = 1; i <= 5; i++) {
+      stars += '<button data-act="rate" data-n="' + i + '">' + (i <= state.rating ? '★' : '☆') + '</button>';
+    }
+    return '<div><b style="font-size:14px">قيّم الخدمة</b><div class="rating">' + stars + '</div>' +
+      '<button class="primary" style="width:100%" data-act="finish">إنهاء الطلب</button></div>';
+  }
+
+  function renderCancelled() {
+    app.innerHTML =
+      '<header class="topbar"><h1>الطلب</h1></header>' +
+      '<div class="center">' +
+        '<div style="font-size:44px;color:#9aa0a6">' + icon('xcircle') + '</div>' +
+        '<h2 style="font-size:17px;margin:10px 0">تم إلغاء الطلب</h2>' +
+        '<p class="muted">لو حبيت تطلب تاني، ارجع للرئيسية.</p>' +
+        '<button class="ghost" data-act="home" style="margin-top:8px">رجوع للرئيسية</button>' +
+      '</div>';
+  }
+
+  /* ---------- النوافذ ---------- */
+  function openAddresses() {
+    var box = document.createElement('div');
+    box.className = 'modal';
+    box.innerHTML = '<div class="box"><h3>مكان الخدمة</h3>' +
+      ADDRESSES.map(function (a, i) {
+        return '<button class="opt" data-act="pickaddr" data-i="' + i + '">' +
+          '<span class="ic">' + icon('pin') + '</span><span><b>' + a.title + '</b><span class="muted">' + a.details + '</span></span></button>';
+      }).join('') +
+      '<button class="opt" data-act="pickmap"><span class="ic">' + icon('map') + '</span><span><b>اختار مكان على الخريطة</b>' +
+      '<span class="muted">تحرك على الخريطة ودوس على المكان</span></span></button></div>';
+    document.body.appendChild(box);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) closeModal();
+    });
+  }
+
+  function openCancel() {
+    var box = document.createElement('div');
+    box.className = 'modal';
+    box.innerHTML = '<div class="box"><h3>إلغاء الطلب؟</h3>' +
+      '<div class="opt" style="border-top:0"><span class="muted">لو ألغيت الطلب، هتضطر تطلب من جديد.</span></div>' +
+      '<div style="display:flex;gap:10px;padding:10px 16px 4px">' +
+      '<button class="primary" style="flex:1" data-act="docancel">إلغاء الطلب</button>' +
+      '<button class="ghost" style="flex:1" data-act="closemodal">رجوع</button></div></div>';
+    document.body.appendChild(box);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) closeModal();
+    });
+  }
+
+  function closeModal() {
+    var m = document.querySelector('.modal');
+    if (m) m.remove();
+  }
+
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.className = 'toast on';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { t.classList.remove('on'); }, 2200);
+    setTimeout(function () { t.remove(); }, 2600);
+  }
+
+  /* ---------- منطق الطلب ---------- */
+  function startRequest() {
+    state.id = 'REQ-' + String(Date.now()).slice(-5);
+    state.status = 0;
+    state.worker = null;
+    state.workerPos = null;
+    state.rating = 0;
+    state.cancelled = false;
+    state.screen = 'tracking';
+    render();
+    stopTimer();
+    state.timer = setInterval(function () { advance(); }, 4000);
+  }
+
+  function advance() {
+    if (state.status >= 4) { stopTimer(); return; }
+    state.status += 1;
+    if (state.status === 1) {
+      state.worker = workerFor(state.service);
+      state.workerPos = { lat: state.address.lat + 0.012, lng: state.address.lng + 0.010 };
+    }
+    if (state.status === 3) {
+      state.workerPos = { lat: state.address.lat, lng: state.address.lng };
+    }
+    if (state.status === 4) stopTimer();
+    if (state.screen === 'tracking') renderTracking();
+  }
+
+  function stopTimer() {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+  }
+
+  function render() {
+    if (state.cancelled) return renderCancelled();
+    if (state.screen === 'picker') return renderPicker();
+    if (state.screen === 'tracking') return renderTracking();
+    return renderHome();
+  }
+
+  /* ---------- الأحداث ---------- */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    if (act === 'svc') {
+      state.service = el.getAttribute('data-id');
+      renderHome();
+    } else if (act === 'addresses') {
+      openAddresses();
+    } else if (act === 'submit') {
+      startRequest();
+    } else if (act === 'home') {
+      stopTimer();
+      state.screen = 'home';
+      state.cancelled = false;
+      state.picked = null;
+      render();
+    } else if (act === 'confirm') {
+      var p = state.picked || { lat: state.address.lat, lng: state.address.lng };
+      state.address = { title: 'موقع على الخريطة', details: fmt(p), lat: p.lat, lng: p.lng };
+      state.picked = null;
+      state.screen = 'home';
+      render();
+    } else if (act === 'reset') {
+      state.picked = { lat: DEFAULT_CENTER.lat, lng: DEFAULT_CENTER.lng };
+      renderPicker();
+    } else if (act === 'pickaddr') {
+      state.address = ADDRESSES[+el.getAttribute('data-i')];
+      closeModal();
+      renderHome();
+    } else if (act === 'pickmap') {
+      closeModal();
+      state.screen = 'picker';
+      state.picked = null;
+      render();
+    } else if (act === 'cancel') {
+      openCancel();
+    } else if (act === 'docancel') {
+      closeModal();
+      stopTimer();
+      state.cancelled = true;
+      render();
+    } else if (act === 'closemodal') {
+      closeModal();
+    } else if (act === 'rate') {
+      state.rating = +el.getAttribute('data-n');
+      renderTracking();
+    } else if (act === 'finish') {
+      if (state.rating === 0) { toast('اختار عدد النجوم الأول'); return; }
+      toast('شكراً لتقييمك (' + state.rating + ' من 5)');
+      state.screen = 'home';
+      render();
+    } else if (act === 'call') {
+      toast('في النسخة الحقيقية هنا هيتم الاتصال بـ ' + (state.worker ? state.worker.phone : ''));
+    }
+  });
+
+  /* واجهة للاختبار الآلي، مش مستخدمة في الواجهة */
+  window.APP = {
+    state: state, render: render, advance: advance,
+    selectService: function (id) { state.service = id; renderHome(); },
+    submit: startRequest, openPicker: function () { state.screen = 'picker'; render(); },
+    pick: function (lat, lng) { state.picked = { lat: lat, lng: lng }; state.address = { title: 'موقع على الخريطة', details: fmt(state.picked), lat: lat, lng: lng }; state.picked = null; state.screen = 'home'; render(); },
+    goHome: function () { stopTimer(); state.screen = 'home'; state.cancelled = false; render(); }
+  };
+
+  render();
+})();
 </script>
 </body>
 </html>
