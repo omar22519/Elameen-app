@@ -7,96 +7,99 @@
 <style>
 *{box-sizing:border-box;font-family:system-ui}
 body{margin:0;background:#0A2540;color:#fff;padding-bottom:30px}
-.top{text-align:center;padding:25px 15px 10px}
-.top h1{font-size:42px;margin:0}
-.top .en{color:#FFC107;font-size:22px;letter-spacing:3px;font-weight:bold;margin:5px 0}
+.top{text-align:center;padding:20px 15px 5px}
+.top h1{font-size:40px;margin:0}
+.top .en{color:#FFC107;font-size:20px;letter-spacing:3px;font-weight:bold}
 .top p{color:#ccc;margin:5px}
-.card{background:#fff;color:#111;margin:14px;border-radius:20px;padding:18px}
-.service{display:flex;gap:12px;align-items:center;background:#F8FAFC;border-radius:16px;padding:14px;margin-top:12px;border:1px solid #eee}
-.service .icon{font-size:32px}
-.service b{font-size:18px}
-.service span{color:#666;font-size:14px;display:block}
-button{width:100%;padding:14px;border:0;border-radius:12px;font-size:17px;font-weight:bold;margin-top:10px;cursor:pointer}
+.card{background:#fff;color:#111;margin:12px;border-radius:20px;padding:16px}
+.service{display:flex;gap:12px;align-items:center;background:#F8FAFC;border-radius:16px;padding:14px;margin-top:10px;border:1px solid #eee;cursor:pointer}
+.service .icon{font-size:30px}
+.service b{font-size:17px}
+.service span{color:#666;font-size:13px;display:block}
+button{width:100%;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
 .btn-gold{background:#FFC107}
 .btn-dark{background:#0A2540;color:#fff}
 .btn-green{background:#25D366;color:#fff}
-input,select{width:100%;padding:12px;margin-top:8px;border-radius:10px;border:1px solid #ddd;font-size:15px}
+.btn-blue{background:#2563EB;color:#fff}
+input,select{width:100%;padding:11px;margin-top:7px;border-radius:10px;border:1px solid #ddd;font-size:15px}
 .hidden{display:none}
-.badge{background:#DCF8C6;padding:12px;border-radius:12px;margin-top:10px;color:#111;font-weight:bold}
+.badge{background:#DCF8C6;padding:12px;border-radius:12px;margin-top:10px;font-weight:bold}
+.person{display:flex;gap:12px;background:#F1F5F9;border-radius:16px;padding:12px;margin-top:10px;border-right:5px solid #00C853}
+.person .ava{width:55px;height:55px;border-radius:50%;background:#0A2540;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+.person b{font-size:16px}
+.person span{font-size:13px;color:#555;display:block}
+.payBox{display:flex;gap:8px;margin-top:10px}
+.payBox button{flex:1;font-size:13px;padding:10px}
+.activePay{outline:3px solid #00C853}
+.mapBox{border-radius:14px;overflow:hidden;margin-top:10px;border:2px solid #ddd}
+.mapBox iframe{width:100%;height:220px;border:0}
 </style>
 </head>
 <body>
-<div class="top">
-<h1>🛡️ الأمين</h1>
-<div class="en">AL-AMEEN</div>
-<p>📍 القاهرة، مصر</p>
-<p>خدمات موثوقة للعمال ونقل البضائع</p>
-</div>
+<div class="top"><h1>🛡️ الأمين</h1><div class="en">AL-AMEEN</div><p>📍 القاهرة، مصر</p></div>
 
 <div id="home" class="card">
 <h2 style="margin:0">خدماتنا</h2>
-
-<div class="service" onclick="openOrder('عمال - عمولة 5% فقط')">
-<div class="icon">👷</div>
-<div><b>العمال</b><span>عمولة 5% فقط - يومي وشهري</span></div>
+<div class="service" onclick="showList('عمال')"><div class="icon">👷</div><div><b>العمال</b><span>عمولة 5% فقط - شوف المتاحين على الخريطة</span></div></div>
+<div class="service" onclick="showList('أفراد أمن')"><div class="icon">🛡️</div><div><b>أفراد الأمن</b><span>أمن وحراسة - شركات ومنشآت</span></div></div>
+<div class="service" onclick="showCompanies()"><div class="icon">🏢</div><div><b>الشركات</b><span>اطلب عمال أو أمن لشركتك</span></div></div>
+<div class="service" onclick="openOrder('نقل بضائع - جامبو - حتى 5 طن')"><div class="icon">🚚</div><div><b>نقل البضائع - جامبو</b><span>حتى 5 طن</span></div></div>
+<div class="service" onclick="openOrder('نقل بضائع - ربع نقل - حتى 1.5 طن')"><div class="icon">🛻</div><div><b>نقل البضائع - ربع نقل</b><span>حتى 1.5 طن</span></div></div>
+<button class="btn-blue" onclick="getLocation()">📍 حدد مكاني على الخريطة</button>
+<div id="myLoc"></div>
+<div class="mapBox"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=31.0%2C29.8%2C31.6%2C30.2&layer=map&marker=30.0444%2C31.2357"></iframe></div>
+<p style="text-align:center;font-size:13px;color:#666">الخريطة: القاهرة - دوس حدد مكاني عشان نجيب مكانك</p>
 </div>
 
-<div class="service" onclick="openOrder('نقل بضائع - جامبو - حتى 5 طن')">
-<div class="icon">🚚</div>
-<div><b>نقل البضائع - جامبو</b><span>حتى 5 طن</span></div>
+<div id="listPage" class="card hidden">
+<h2 id="listTitle">المتاحين</h2>
+<p id="listSub" style="color:#666;font-size:14px">زي أوبر - اختار اللي يناسبك</p>
+<div id="people"></div>
+<button onclick="backHome()" style="background:#eee">رجوع</button>
 </div>
 
-<div class="service" onclick="openOrder('نقل بضائع - ربع نقل - حتى 1.5 طن')">
-<div class="icon">🛻</div>
-<div><b>نقل البضائع - ربع نقل</b><span>حتى 1.5 طن</span></div>
-</div>
-
-<div class="service">
-<div class="icon">🔒</div>
-<div><b>الدفع الآمن</b><span>ادفع بعد ما تتأكد من الخدمة</span></div>
-</div>
-
-<button class="btn-gold" onclick="openOrder('')">اطلب خدمة الآن</button>
-<button class="btn-green" onclick="window.open('https://wa.me/201012345678?text=أهلا الأمين، عايز أطلب خدمة','_blank')">💬 اطلب على واتساب</button>
+<div id="companyPage" class="card hidden">
+<h2>🏢 تسجيل شركة</h2>
+<input id="cName" placeholder="اسم الشركة">
+<input id="cPhone" placeholder="رقم واتساب الشركة">
+<input id="cSite" placeholder="اسم الموقع - مثال: مول مصر">
+<button class="btn-gold" onclick="saveCompany()">حفظ الشركة واطلب ✅</button>
+<div id="cMsg"></div>
+<button onclick="backHome()" style="background:#eee">رجوع</button>
 </div>
 
 <div id="order" class="card hidden">
 <h2 id="orderTitle">اطلب خدمة</h2>
-<label>نوع الخدمة</label>
-<select id="oType">
-<option>العمال - عمولة 5% فقط</option>
-<option>نقل بضائع - جامبو - حتى 5 طن</option>
-<option>نقل بضائع - ربع نقل - حتى 1.5 طن</option>
-</select>
+<p id="selectedPerson" style="background:#FFF3CD;padding:10px;border-radius:10px"></p>
 <label>اسمك</label><input id="oName" placeholder="الاسم">
 <label>رقم واتسابك</label><input id="oPhone" placeholder="01xxxxxxxxx">
-<label>العنوان / الموقع</label><input id="oAddress" placeholder="مثال: 6 أكتوبر">
-<label>التفاصيل</label><input id="oDetails" placeholder="كام عامل؟ أو نوع البضاعة؟">
-<button class="btn-dark" onclick="sendOrder()">تأكيد الطلب ✅</button>
+<label>اللوكيشن / العنوان</label><input id="oAddress" placeholder="ابعت اللوكيشن أو اكتب العنوان">
+<button class="btn-blue" onclick="getLocation()">📍 ابعت لوكيشني الحالي</button>
+<label>طريقة الدفع</label>
+<div class="payBox">
+<button id="payCash" class="activePay" onclick="setPay('كاش عند الاستلام','payCash')">💵 كاش</button>
+<button id="payVoda" onclick="setPay('فودافون كاش','payVoda')">📱 فودافون كاش</button>
+<button id="payInsta" onclick="setPay('انستا باي','payInsta')">🏦 انستا باي</button>
+<button id="payCard" onclick="setPay('كارت','payCard')">💳 كارت</button>
+</div>
+<div id="payInfo" style="background:#E3F2FD;padding:12px;border-radius:12px;margin-top:10px;font-size:14px">هتدفع كاش عند الاستلام ✅</div>
+<button class="btn-dark" onclick="sendOrder()">تأكيد الطلب والدفع ✅</button>
 <div id="oMsg"></div>
-<button onclick="showHome()" style="background:#eee">رجوع</button>
+<button onclick="backHome()" style="background:#eee">رجوع</button>
 </div>
 
 <script>
-function openOrder(t){
- if(t) document.getElementById('oType').value=t;
- document.getElementById('home').classList.add('hidden');
- document.getElementById('order').classList.remove('hidden');
- document.getElementById('orderTitle').innerText = t ? t : 'اطلب خدمة';
-}
-function showHome(){
- document.getElementById('order').classList.add('hidden');
- document.getElementById('home').classList.remove('hidden');
-}
-function sendOrder(){
- let t=document.getElementById('oType').value;
- let n=document.getElementById('oName').value;
- let p=document.getElementById('oPhone').value;
- if(!n||!p){alert('اكتب اسمك ورقمك');return;}
- document.getElementById('oMsg').innerHTML='<div class="badge">تم استلام طلبك يا '+n+' ✅<br>هنكلمك على واتساب: '+p+'<br>الخدمة: '+t+'</div>';
- let msg='أهلا الأمين، عايز أطلب: '+t+' - الاسم: '+n+' - العنوان: '+document.getElementById('oAddress').value+' - التفاصيل: '+document.getElementById('oDetails').value;
- setTimeout(()=>{window.open('https://wa.me/201012345678?text='+encodeURIComponent(msg),'_blank')},800);
-}
-</script>
-</body>
-</html>
+let payMethod='كاش عند الاستلام';
+let selected=''; let currentType='';
+let workers=[
+{name:'محمد أحمد',type:'عمال',area:'6 أكتوبر',dist:'1.2 كم',rate:'4.9',status:'متاح الآن 🟢',icon:'👷'},
+{name:'أحمد سيد',type:'عمال',area:'الجيزة',dist:'2.5 كم',rate:'4.8',status:'متاح الآن 🟢',icon:'👷'},
+{name:'كريم علي',type:'عمال',area:'القاهرة الجديدة',dist:'4.1 كم',rate:'4.7',status:'مشغول 🔴',icon:'👷'},
+{name:'سامي محمود',type:'أفراد أمن',area:'6 أكتوبر',dist:'0.8 كم',rate:'5.0',status:'متاح الآن 🟢',icon:'🛡️'},
+{name:'يوسف حسن',type:'أفراد أمن',area:'الشيخ زايد',dist:'1.9 كم',rate:'4.9',status:'متاح الآن 🟢',icon:'🛡️'},
+{name:'عمر خالد',type:'أفراد أمن',area:'المعادي',dist:'3.2 كم',rate:'4.8',status:'متاح الآن 🟢',icon:'🛡️'},
+];
+function backHome(){['listPage','companyPage','order'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('home').classList.remove('hidden');}
+function showList(type){
+ currentType=type;
+ document.getElementById('home').
