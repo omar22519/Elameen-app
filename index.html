@@ -10,26 +10,20 @@ body{margin:0;background:#0A2540;color:#fff;padding-bottom:30px}
 .top{text-align:center;padding:20px 15px 5px}
 .top h1{font-size:40px;margin:0}
 .top .en{color:#FFC107;font-size:20px;letter-spacing:3px;font-weight:bold}
-.top p{color:#ccc;margin:5px}
 .card{background:#fff;color:#111;margin:12px;border-radius:20px;padding:16px}
-.service{display:flex;gap:12px;align-items:center;background:#F8FAFC;border-radius:16px;padding:14px;margin-top:10px;border:1px solid #eee;cursor:pointer}
-.service .icon{font-size:30px}
-.service b{font-size:17px}
-.service span{color:#666;font-size:13px;display:block}
-button{width:100%;padding:13px;border:0;border-radius:12px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
-.btn-gold{background:#FFC107}
-.btn-dark{background:#0A2540;color:#fff}
-.btn-green{background:#25D366;color:#fff}
-.btn-blue{background:#2563EB;color:#fff}
+button{width:100%;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer;text-align:right}
+.btn-service{background:#F8FAFC;color:#111;border:1px solid #ddd;display:flex;gap:12px;align-items:center}
+.btn-service span{font-size:13px;color:#666;display:block;font-weight:normal}
+.btn-gold{background:#FFC107;color:#111;text-align:center}
+.btn-dark{background:#0A2540;color:#fff;text-align:center}
+.btn-green{background:#25D366;color:#fff;text-align:center}
+.btn-blue{background:#2563EB;color:#fff;text-align:center}
 input,select{width:100%;padding:11px;margin-top:7px;border-radius:10px;border:1px solid #ddd;font-size:15px}
-.hidden{display:none}
-.badge{background:#DCF8C6;padding:12px;border-radius:12px;margin-top:10px;font-weight:bold}
-.person{display:flex;gap:12px;background:#F1F5F9;border-radius:16px;padding:12px;margin-top:10px;border-right:5px solid #00C853}
-.person .ava{width:55px;height:55px;border-radius:50%;background:#0A2540;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
-.person b{font-size:16px}
-.person span{font-size:13px;color:#555;display:block}
+.hidden{display:none!important}
+.badge{background:#DCF8C6;padding:12px;border-radius:12px;margin-top:10px;font-weight:bold;color:#111}
+.person{background:#F1F5F9;border-radius:16px;padding:12px;margin-top:10px;border-right:5px solid #00C853;color:#111}
 .payBox{display:flex;gap:8px;margin-top:10px}
-.payBox button{flex:1;font-size:13px;padding:10px}
+.payBox button{flex:1;font-size:13px;padding:10px;text-align:center}
 .activePay{outline:3px solid #00C853}
 .mapBox{border-radius:14px;overflow:hidden;margin-top:10px;border:2px solid #ddd}
 .mapBox iframe{width:100%;height:220px;border:0}
@@ -39,67 +33,81 @@ input,select{width:100%;padding:11px;margin-top:7px;border-radius:10px;border:1p
 <div class="top"><h1>🛡️ الأمين</h1><div class="en">AL-AMEEN</div><p>📍 القاهرة، مصر</p></div>
 
 <div id="home" class="card">
-<h2 style="margin:0">خدماتنا</h2>
-<div class="service" onclick="showList('عمال')"><div class="icon">👷</div><div><b>العمال</b><span>عمولة 5% فقط - شوف المتاحين على الخريطة</span></div></div>
-<div class="service" onclick="showList('أفراد أمن')"><div class="icon">🛡️</div><div><b>أفراد الأمن</b><span>أمن وحراسة - شركات ومنشآت</span></div></div>
-<div class="service" onclick="showCompanies()"><div class="icon">🏢</div><div><b>الشركات</b><span>اطلب عمال أو أمن لشركتك</span></div></div>
-<div class="service" onclick="openOrder('نقل بضائع - جامبو - حتى 5 طن')"><div class="icon">🚚</div><div><b>نقل البضائع - جامبو</b><span>حتى 5 طن</span></div></div>
-<div class="service" onclick="openOrder('نقل بضائع - ربع نقل - حتى 1.5 طن')"><div class="icon">🛻</div><div><b>نقل البضائع - ربع نقل</b><span>حتى 1.5 طن</span></div></div>
-<button class="btn-blue" onclick="getLocation()">📍 حدد مكاني على الخريطة</button>
+<h2 style="margin:0">خدماتنا - دوس على أي واحدة</h2>
+<button type="button" class="btn-service" onclick="showList('عمال')">👷 <b>العمال <span>عمولة 5% فقط - شوف المتاحين زي أوبر</span></b></button>
+<button type="button" class="btn-service" onclick="showList('أفراد أمن')">🛡️ <b>أفراد الأمن <span>أمن وحراسة - شركات ومنشآت</span></b></button>
+<button type="button" class="btn-service" onclick="showCompanies()">🏢 <b>الشركات <span>اطلب عمال أو أمن لشركتك</span></b></button>
+<button type="button" class="btn-service" onclick="openOrder('نقل بضائع - جامبو - حتى 5 طن')">🚚 <b>نقل البضائع - جامبو <span>حتى 5 طن</span></b></button>
+<button type="button" class="btn-service" onclick="openOrder('نقل بضائع - ربع نقل - حتى 1.5 طن')">🛻 <b>نقل البضائع - ربع نقل <span>حتى 1.5 طن</span></b></button>
+<button type="button" class="btn-blue" onclick="getLocation()">📍 حدد مكاني على الخريطة</button>
 <div id="myLoc"></div>
 <div class="mapBox"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=31.0%2C29.8%2C31.6%2C30.2&layer=map&marker=30.0444%2C31.2357"></iframe></div>
-<p style="text-align:center;font-size:13px;color:#666">الخريطة: القاهرة - دوس حدد مكاني عشان نجيب مكانك</p>
 </div>
 
 <div id="listPage" class="card hidden">
 <h2 id="listTitle">المتاحين</h2>
-<p id="listSub" style="color:#666;font-size:14px">زي أوبر - اختار اللي يناسبك</p>
 <div id="people"></div>
-<button onclick="backHome()" style="background:#eee">رجوع</button>
+<button type="button" onclick="backHome()" style="background:#eee;text-align:center">رجوع</button>
 </div>
 
 <div id="companyPage" class="card hidden">
 <h2>🏢 تسجيل شركة</h2>
 <input id="cName" placeholder="اسم الشركة">
 <input id="cPhone" placeholder="رقم واتساب الشركة">
-<input id="cSite" placeholder="اسم الموقع - مثال: مول مصر">
-<button class="btn-gold" onclick="saveCompany()">حفظ الشركة واطلب ✅</button>
+<button type="button" class="btn-gold" onclick="saveCompany()">حفظ الشركة واطلب ✅</button>
 <div id="cMsg"></div>
-<button onclick="backHome()" style="background:#eee">رجوع</button>
+<button type="button" onclick="backHome()" style="background:#eee;text-align:center">رجوع</button>
 </div>
 
 <div id="order" class="card hidden">
 <h2 id="orderTitle">اطلب خدمة</h2>
-<p id="selectedPerson" style="background:#FFF3CD;padding:10px;border-radius:10px"></p>
-<label>اسمك</label><input id="oName" placeholder="الاسم">
-<label>رقم واتسابك</label><input id="oPhone" placeholder="01xxxxxxxxx">
-<label>اللوكيشن / العنوان</label><input id="oAddress" placeholder="ابعت اللوكيشن أو اكتب العنوان">
-<button class="btn-blue" onclick="getLocation()">📍 ابعت لوكيشني الحالي</button>
-<label>طريقة الدفع</label>
+<p id="selectedPerson" style="background:#FFF3CD;padding:10px;border-radius:10px;color:#111"></p>
+<input id="oName" placeholder="اسمك">
+<input id="oPhone" placeholder="رقم واتسابك 01xxxxxxxxx">
+<input id="oAddress" placeholder="العنوان / اللوكيشن">
+<button type="button" class="btn-blue" onclick="getLocation()">📍 ابعت لوكيشني الحالي</button>
+<p style="margin:15px 0 0;font-weight:bold">طريقة الدفع:</p>
 <div class="payBox">
-<button id="payCash" class="activePay" onclick="setPay('كاش عند الاستلام','payCash')">💵 كاش</button>
-<button id="payVoda" onclick="setPay('فودافون كاش','payVoda')">📱 فودافون كاش</button>
-<button id="payInsta" onclick="setPay('انستا باي','payInsta')">🏦 انستا باي</button>
-<button id="payCard" onclick="setPay('كارت','payCard')">💳 كارت</button>
+<button type="button" id="payCash" class="activePay" onclick="setPay('كاش عند الاستلام','payCash')">💵 كاش</button>
+<button type="button" id="payVoda" onclick="setPay('فودافون كاش','payVoda')">📱 فودافون كاش</button>
+<button type="button" id="payInsta" onclick="setPay('انستا باي','payInsta')">🏦 انستا باي</button>
+<button type="button" id="payCard" onclick="setPay('كارت','payCard')">💳 كارت</button>
 </div>
-<div id="payInfo" style="background:#E3F2FD;padding:12px;border-radius:12px;margin-top:10px;font-size:14px">هتدفع كاش عند الاستلام ✅</div>
-<button class="btn-dark" onclick="sendOrder()">تأكيد الطلب والدفع ✅</button>
+<div id="payInfo" style="background:#E3F2FD;padding:12px;border-radius:12px;margin-top:10px;font-size:14px;color:#111">هتدفع كاش عند الاستلام ✅</div>
+<button type="button" class="btn-dark" onclick="sendOrder()">تأكيد الطلب والدفع ✅</button>
 <div id="oMsg"></div>
-<button onclick="backHome()" style="background:#eee">رجوع</button>
+<button type="button" onclick="backHome()" style="background:#eee;text-align:center">رجوع</button>
 </div>
 
 <script>
 let payMethod='كاش عند الاستلام';
-let selected=''; let currentType='';
+let selected='';
 let workers=[
-{name:'محمد أحمد',type:'عمال',area:'6 أكتوبر',dist:'1.2 كم',rate:'4.9',status:'متاح الآن 🟢',icon:'👷'},
-{name:'أحمد سيد',type:'عمال',area:'الجيزة',dist:'2.5 كم',rate:'4.8',status:'متاح الآن 🟢',icon:'👷'},
-{name:'كريم علي',type:'عمال',area:'القاهرة الجديدة',dist:'4.1 كم',rate:'4.7',status:'مشغول 🔴',icon:'👷'},
-{name:'سامي محمود',type:'أفراد أمن',area:'6 أكتوبر',dist:'0.8 كم',rate:'5.0',status:'متاح الآن 🟢',icon:'🛡️'},
-{name:'يوسف حسن',type:'أفراد أمن',area:'الشيخ زايد',dist:'1.9 كم',rate:'4.9',status:'متاح الآن 🟢',icon:'🛡️'},
-{name:'عمر خالد',type:'أفراد أمن',area:'المعادي',dist:'3.2 كم',rate:'4.8',status:'متاح الآن 🟢',icon:'🛡️'},
+{name:'محمد أحمد',type:'عمال',area:'6 أكتوبر',dist:'1.2 كم',rate:'4.9',icon:'👷'},
+{name:'أحمد سيد',type:'عمال',area:'الجيزة',dist:'2.5 كم',rate:'4.8',icon:'👷'},
+{name:'سامي محمود',type:'أفراد أمن',area:'6 أكتوبر',dist:'0.8 كم',rate:'5.0',icon:'🛡️'},
+{name:'يوسف حسن',type:'أفراد أمن',area:'الشيخ زايد',dist:'1.9 كم',rate:'4.9',icon:'🛡️'},
+{name:'عمر خالد',type:'أفراد أمن',area:'المعادي',dist:'3.2 كم',rate:'4.8',icon:'🛡️'},
 ];
-function backHome(){['listPage','companyPage','order'].forEach(id=>document.getElementById(id).classList.add('hidden'));document.getElementById('home').classList.remove('hidden');}
+function backHome(){document.getElementById('listPage').classList.add('hidden');document.getElementById('companyPage').classList.add('hidden');document.getElementById('order').classList.add('hidden');document.getElementById('home').classList.remove('hidden');}
 function showList(type){
- currentType=type;
- document.getElementById('home').
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('listPage').classList.remove('hidden');
+ document.getElementById('listTitle').innerText=type+' المتاحين - زي أوبر';
+ let html='';
+ let list=workers.filter(w=>w.type===type);
+ for(let i=0;i<list.length;i++){let w=list[i];
+ html+='<div class="person"><b>'+w.icon+' '+w.name+'</b><br>📍 '+w.area+' - بعيد عنك '+w.dist+'<br>⭐ '+w.rate+' - متاح الآن 🟢<br><button type="button" class="btn-green" onclick="choosePerson('+i+',\''+type+'\')">اطلب '+w.name+' ✅</button></div>';
+ }
+ document.getElementById('people').innerHTML=html;
+}
+function showCompanies(){document.getElementById('home').classList.add('hidden');document.getElementById('companyPage').classList.remove('hidden');}
+function saveCompany(){let n=document.getElementById('cName').value; if(!n){alert('اكتب اسم الشركة');return;} document.getElementById('cMsg').innerHTML='<div class="badge">تم حفظ شركة '+n+' ✅</div>'; setTimeout(function(){document.getElementById('companyPage').classList.add('hidden');showList('أفراد أمن')},700);}
+function choosePerson(idx,type){let list=workers.filter(w=>w.type===type); let w=list[idx]; selected=w.name+' - '+type+' - '+w.area; document.getElementById('listPage').classList.add('hidden');document.getElementById('order').classList.remove('hidden');document.getElementById('orderTitle').innerText='اطلب: '+w.name;document.getElementById('selectedPerson').innerText='اخترت: '+selected;}
+function openOrder(t){selected=t;document.getElementById('home').classList.add('hidden');document.getElementById('order').classList.remove('hidden');document.getElementById('orderTitle').innerText=t;document.getElementById('selectedPerson').innerText='الخدمة: '+t;}
+function setPay(m,id){payMethod=m;['payCash','payVoda','payInsta','payCard'].forEach(function(x){document.getElementById(x).classList.remove('activePay')});document.getElementById(id).classList.add('activePay');let txt=m==='كاش عند الاستلام'?'هتدفع كاش عند الاستلام ✅':m==='فودافون كاش'?'حول على فودافون كاش: 01012345678 📱':m==='انستا باي'?'حول على انستا باي: 01012345678 🏦':'هتدفع بالكارت أونلاين 💳 - رابط الدفع هيوصلك على واتساب';document.getElementById('payInfo').innerText=txt;}
+function getLocation(){if(!navigator.geolocation){alert('المتصفح مش بيدعم اللوكيشن');return;} document.getElementById('myLoc').innerHTML='جارى تحديد مكانك...'; navigator.geolocation.getCurrentPosition(function(p){let lat=p.coords.latitude.toFixed(5);let lng=p.coords.longitude.toFixed(5);let link='https://maps.google.com/?q='+lat+','+lng;document.getElementById('myLoc').innerHTML='<div class="badge">📍 مكانك: '+lat+','+lng+'</div>';document.getElementById('oAddress').value=link;},function(){alert('فعل الـ GPS واسمح للمتصفح ياخد مكانك')});}
+function sendOrder(){let n=document.getElementById('oName').value;let p=document.getElementById('oPhone').value;if(!n||!p){alert('اكتب اسمك ورقمك');return;}document.getElementById('oMsg').innerHTML='<div class="badge">✅ تم استلام طلبك يا '+n+'<br>الخدمة: '+selected+'<br>💳 الدفع: '+payMethod+'</div>';}
+</script>
+</body>
+</html>
