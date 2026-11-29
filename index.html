@@ -942,7 +942,7 @@ function topbar(){
  return '<div class="top"><button class="avatar" data-tab="acct">'+av+'</button><h1><span class="brand"><span class="bl">'+LOGO(24)+'</span>الأمين · AL AMEEN</span>'+t[0]+'<span class="sub">'+t[1]+'</span></h1><button class="swap" data-logout="1">'+(LIVE?'خروج':'رجوع (للتجربة)')+'</button></div>';
 }
 function tabs(){
- return '<div class="tabs">'+(TABS[S.role].concat(S.isAdmin&&IS_WEB()?[['adm','build','الأدمن']]:[])).map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'"><i>'+ic(t[1],22)+'</i>'+t[2]+'</button>'}).join('')+'</div>';
+ return '<div class="tabs">'+(TABS[S.role].concat(S.isAdmin&&IS_WEB()?[['adm','build','Admin']]:[])).map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'"><i>'+ic(t[1],22)+'</i>'+t[2]+'</button>'}).join('')+'</div>';
 }
 function ad(t,d,cta,ico,slim){return '<div class="ad'+(slim?' slim':'')+'"><span class="tag">إعلان</span><div class="ai">'+ico+'</div><div><b>'+t+'</b><span class="d">'+d+'</span></div><button class="cta" data-toast="إعلان تجريبي">'+cta+'</button></div>'}
 function clientHome(){
@@ -1000,6 +1000,17 @@ var ADS={
 var AD={sec:'users',q:'',f:'all',data:{}};
 function admLoad(){S.admErr=0;Promise.all([api('/rest/v1/rpc/admin_stats',{method:'POST',body:{}}),api('/rest/v1/rpc/admin_users',{method:'POST',body:{}}),api('/rest/v1/rpc/admin_requests',{method:'POST',body:{}}),api('/rest/v1/rpc/admin_ads',{method:'POST',body:{}})]).then(function(x){AD.data={stats:x[0],users:x[1]||[],reqs:x[2]||[],ads:x[3]||[]};S.admLoaded=1;if(S.tab==='adm')render()}).catch(function(e){S.admErr=e.message||1;if(S.tab==='adm')render()})}
 function admHas(o,q){if(!q)return true;q=q.toLowerCase();return Object.keys(o).some(function(k){return o[k]!=null&&String(o[k]).toLowerCase().indexOf(q)>-1})}
+function govOpts(sel){return '<option value="">المحافظة</option>'+Object.keys(CENT).map(function(g){return '<option'+(g===sel?' selected':'')+'>'+g+'</option>'}).join('')}
+function roleOpts(sel){return [['client','عميل'],['worker','عامل'],['company','شركة']].map(function(r){return '<option value="'+r[0]+'"'+(r[0]===sel?' selected':'')+'>'+r[1]+'</option>'}).join('')}
+function fl(label,inner){return '<label class="fld"><span>'+label+'</span>'+inner+'</label>'}
+function inp(k,v,ph){return '<input data-f="'+k+'" value="'+esc(v||'')+'" placeholder="'+esc(ph||'')+'">'}
+function delBox(id){return AD.del===id?'<div class="note" style="margin-top:8px">متأكد إنك عايز تحذف؟ مفيش رجوع.<div class="two" style="margin-top:6px"><button class="btn sm" style="background:#b91c1c" data-admdelyes="'+esc(id)+'">نعم احذف</button><button class="btn ghost sm" data-admdelno="1">إلغاء</button></div></div>':''}
+function acts(id){return '<div class="two" style="margin-top:8px"><button class="btn ghost sm" data-admedit="'+esc(id)+'">تعديل</button><button class="btn ghost sm" style="color:#b91c1c" data-admdel="'+esc(id)+'">حذف</button></div>'+delBox(id)}
+function admForm(kind,o){var d=AD.data,h='<div class="form" style="margin-top:8px">';
+ if(kind==='users'){h+=(o?'':fl('نوع الحساب','<select data-f="ed_role">'+roleOpts('client')+'</select>'))+(o?fl('نوع الحساب','<select data-f="ed_role">'+roleOpts(o.role)+'</select>'):'')+fl('الاسم',inp('ed_name',o&&o.full_name))+(o?'':fl('الإيميل',inp('ed_email','','name@example.com'))+fl('الباسورد (6 على الأقل)',inp('ed_pw','','')))+fl('الموبايل',inp('ed_phone',o&&o.phone))+fl('المهنة (للعمال)','<select data-f="ed_prof"><option value="">—</option>'+opts(o&&o.profession)+'</select>')+fl('المحافظة','<select data-f="ed_gov">'+govOpts(o&&o.governorate)+'</select>')+fl('المنطقة',inp('ed_area',o&&o.area))}
+ else if(kind==='reqs'){h+=(o?'':fl('العميل','<select data-f="ed_client"><option value="">اختار عميل</option>'+d.users.filter(function(u){return u.role==='client'}).map(function(u){return '<option value="'+esc(u.id)+'">'+esc(u.full_name+' · '+u.email)+'</option>'}).join('')+'</select>'))+fl('المهنة','<select data-f="ed_prof">'+opts(o&&o.profession)+'</select>')+fl('الوصف',inp('ed_desc',o&&o.description))+fl('المنطقة',inp('ed_area',o&&o.area))}
+ else{h+=(o?'':fl('الشركة','<select data-f="ed_company"><option value="">اختار شركة</option>'+d.users.filter(function(u){return u.role==='company'}).map(function(u){return '<option value="'+esc(u.id)+'">'+esc(u.full_name+' · '+u.email)+'</option>'}).join('')+'</select>'))+fl('القسم','<select data-f="ed_cat"><option value="sec"'+(o&&o.category==='sec'?' selected':'')+'>الأمن والحماية</option><option value="lab"'+(o&&o.category==='lab'?' selected':'')+'>العمالة</option></select>')+fl('العنوان',inp('ed_title',o&&o.title))+fl('التفاصيل',inp('ed_desc',o&&o.description))+(o?fl('الحالة','<select data-f="ed_act"><option value="1"'+(o.active?' selected':'')+'>شغال</option><option value="0"'+(o.active?'':' selected')+'>موقوف</option></select>'):'')}
+ return h+'<div class="two"><button class="btn sm" data-admsave="'+(o?esc(o.id):'')+'">'+(o?'حفظ':'إضافة')+'</button><button class="btn ghost sm" data-admcancel="1">إلغاء</button></div></div>'}
 function admScr(){if(!S.isAdmin)return '<div class="card muted" style="text-align:center">مش مسموح</div>';
  if(!S.admLoaded&&!S.admErr)return '<div class="card muted" style="text-align:center">بنحمّل...</div>';
  if(S.admErr)return '<div class="card"><b>تعذّر تحميل لوحة التحكم</b><p class="muted">'+esc(S.admErr)+'</p><p class="muted">تأكد إن admin.sql اتشغّل.</p><button class="btn sm" data-admreload="1">إعادة المحاولة</button></div>';
@@ -1008,17 +1019,27 @@ function admScr(){if(!S.isAdmin)return '<div class="card muted" style="text-alig
  var h='<div class="stats" style="flex-wrap:wrap">'+cards.map(function(c){return '<div class="stat"><b>'+(c[1]==null?0:c[1])+'</b><span>'+c[0]+'</span></div>'}).join('')+'</div>';
  h+='<div class="seg">'+[['users','المستخدمين'],['reqs','الطلبات'],['ads','الإعلانات']].map(function(t){return '<button data-admsec="'+t[0]+'" class="'+(AD.sec===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
  h+='<label class="fld"><input data-f="admq" placeholder="بحث بالاسم أو الإيميل أو الموبايل أو الوصف..." value="'+esc(AD.q)+'"></label>';
- var l,row;
+ var l,row,addLbl={users:'+ إضافة مستخدم',reqs:'+ إضافة طلب',ads:'+ إضافة إعلان'}[AD.sec];
+ h+='<button class="btn sm" data-admadd="1">'+addLbl+'</button>'+(AD.add?admForm(AD.sec,null):'');
  if(AD.sec==='users'){h+='<div class="seg">'+[['all','الكل'],['client','عملاء'],['worker','عمال'],['company','شركات']].map(function(t){return '<button data-admf="'+t[0]+'" class="'+(AD.f===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
   l=d.users.filter(function(u){return (AD.f==='all'||u.role===AD.f)&&admHas(u,AD.q)});
-  row=function(u){return '<div class="card"><div class="row"><b>'+esc(u.full_name||'—')+'</b><span class="chip sp">'+esc(NAME[u.role]||u.role)+'</span></div><p class="muted" style="direction:ltr;text-align:right">'+esc(u.email)+'</p><p class="muted">'+(u.phone?'موبايل: <span style="direction:ltr;display:inline-block">'+esc(u.phone)+'</span> · ':'')+esc([u.profession,u.governorate,u.area].filter(Boolean).join(' · '))+'</p><p class="muted" style="font-size:11.5px">سجّل: '+esc(fmtDate(u.created_at))+'</p></div>'}}
+  row=function(u){return '<div class="card"><div class="row"><b>'+esc(u.full_name||'—')+'</b><span class="chip sp">'+esc(NAME[u.role]||u.role)+'</span></div><p class="muted" style="direction:ltr;text-align:right">'+esc(u.email)+'</p><p class="muted">'+(u.phone?'موبايل: <span style="direction:ltr;display:inline-block">'+esc(u.phone)+'</span> · ':'')+esc([u.profession,u.governorate,u.area].filter(Boolean).join(' · '))+'</p><p class="muted" style="font-size:11.5px">سجّل: '+esc(fmtDate(u.created_at))+'</p>'+(AD.edit===u.id?admForm('users',u):acts(u.id))+'</div>'}}
  else if(AD.sec==='reqs'){l=d.reqs.filter(function(r){return admHas(r,AD.q)});
-  row=function(r){var ok=r.status==='accepted';return '<div class="card"><div class="row"><b>'+esc(r.profession)+'</b><span class="chip '+(ok?'':'am')+' sp">'+(ok?'تم القبول':'مفتوح')+'</span></div><p class="muted">'+esc(r.description||'—')+(r.area?' · '+esc(r.area):'')+'</p><p class="muted" style="font-size:12px">العميل: '+esc(r.client_name||'—')+(ok?' · قبله: '+esc(r.accepted_name||'—')+' ('+esc(NAME[r.accepted_role]||'')+')':'')+'</p><p class="muted" style="font-size:11.5px">'+esc(fmtDate(r.created_at))+'</p></div>'}}
+  row=function(r){var ok=r.status==='accepted';return '<div class="card"><div class="row"><b>'+esc(r.profession)+'</b><span class="chip '+(ok?'':'am')+' sp">'+(ok?'تم القبول':'مفتوح')+'</span></div><p class="muted">'+esc(r.description||'—')+(r.area?' · '+esc(r.area):'')+'</p><p class="muted" style="font-size:12px">العميل: '+esc(r.client_name||'—')+(ok?' · قبله: '+esc(r.accepted_name||'—')+' ('+esc(NAME[r.accepted_role]||'')+')':'')+'</p><p class="muted" style="font-size:11.5px">'+esc(fmtDate(r.created_at))+'</p>'+(AD.edit===r.id?admForm('reqs',r):acts(r.id)+(ok?'<button class="btn ghost sm" data-admreopen="'+esc(r.id)+'" style="margin-top:6px">إعادة فتح الطلب</button>':''))+'</div>'}}
  else{l=d.ads.filter(function(a){return admHas(a,AD.q)});
-  row=function(a){return '<div class="card"><div class="row"><b>'+esc(a.title)+'</b><span class="chip '+(a.active?'':'am')+' sp">'+(a.active?'شغال':'موقوف')+'</span></div><p class="muted">'+esc(a.description||'')+'</p><p class="muted" style="font-size:12px">'+esc(a.company_name)+' · '+(a.category==='sec'?'الأمن والحماية':'العمالة')+'</p></div>'}}
- h+='<p class="muted" style="font-size:12px">'+l.length+' نتيجة (للعرض بس، مفيش تعديل أو حذف من هنا)</p>'+(l.length?l.slice(0,200).map(row).join(''):'<div class="card muted" style="text-align:center">مفيش نتائج</div>');
+  row=function(a){return '<div class="card"><div class="row"><b>'+esc(a.title)+'</b><span class="chip '+(a.active?'':'am')+' sp">'+(a.active?'شغال':'موقوف')+'</span></div><p class="muted">'+esc(a.description||'')+'</p><p class="muted" style="font-size:12px">'+esc(a.company_name)+' · '+(a.category==='sec'?'الأمن والحماية':'العمالة')+'</p>'+(AD.edit===a.id?admForm('ads',a):acts(a.id))+'</div>'}}
+ h+='<p class="muted" style="font-size:12px">'+l.length+' نتيجة</p>'+(l.length?l.slice(0,200).map(row).join(''):'<div class="card muted" style="text-align:center">مفيش نتائج</div>');
  if(l.length>200)h+='<div class="note">بنعرض أول 200 بس. استخدم البحث.</div>';
- return '<div class="row"><b style="font-size:17px">لوحة التحكم</b><button class="btn ghost sm sp" data-admreload="1">تحديث</button></div>'+h}
+ return '<div class="row"><b style="font-size:17px">لوحة التحكم (Admin)</b><button class="btn ghost sm sp" data-admreload="1">تحديث</button></div>'+h}
+function admDo(fn,body,msg){return api('/rest/v1/rpc/'+fn,{method:'POST',body:body}).then(function(){toast(msg);AD.add=false;AD.edit=null;AD.del=null;admLoad()}).catch(function(e){toast(e.message)})}
+function admSave(id){var v=vals(),k=AD.sec;
+ if(k==='users'){if(id)return admDo('admin_update_user',{p_id:id,p_full_name:v.ed_name||'',p_phone:v.ed_phone||'',p_profession:v.ed_prof||'',p_governorate:v.ed_gov||'',p_area:v.ed_area||'',p_role:v.ed_role},'تم حفظ التعديل');
+  if(!v.ed_name||!v.ed_email||!v.ed_pw||v.ed_pw.length<6){toast('اكتب الاسم والإيميل وباسورد 6 حروف على الأقل');return}
+  return fetch(SB.url+'/auth/v1/signup',{method:'POST',headers:{'apikey':SB.key,'Content-Type':'application/json'},body:JSON.stringify({email:v.ed_email,password:v.ed_pw,data:{role:v.ed_role||'client',full_name:v.ed_name,phone:v.ed_phone||'',profession:v.ed_prof||'',governorate:v.ed_gov||'',area:v.ed_area||'',address:''}})}).then(function(r){return r.text().then(function(t){var j={};try{j=t?JSON.parse(t):{}}catch(x){}if(!r.ok)throw new Error(j.msg||j.message||j.error_description||'تعذّر إنشاء الحساب');toast('تم إنشاء الحساب');AD.add=false;admLoad()})}).catch(function(e){toast(e.message)})}
+ if(k==='reqs'){if(id)return admDo('admin_update_request',{p_id:id,p_profession:v.ed_prof,p_description:v.ed_desc||'',p_area:v.ed_area||''},'تم حفظ التعديل');
+  if(!v.ed_client){toast('اختار العميل');return}return admDo('admin_create_request',{p_client:v.ed_client,p_profession:v.ed_prof,p_description:v.ed_desc||'',p_area:v.ed_area||''},'تم إضافة الطلب')}
+ if(id)return admDo('admin_update_ad',{p_id:id,p_category:v.ed_cat,p_title:v.ed_title||'',p_description:v.ed_desc||'',p_active:v.ed_act==='1'},'تم حفظ التعديل');
+ if(!v.ed_company){toast('اختار الشركة');return}return admDo('admin_create_ad',{p_company:v.ed_company,p_category:v.ed_cat,p_title:v.ed_title||'',p_description:v.ed_desc||''},'تم إضافة الإعلان')}
 function loadAds(k){if(!LIVE||!S.tok)return;api('/rest/v1/rpc/list_ads',{method:'POST',body:{p_category:k}}).then(function(l){S.ads=S.ads||{};S.ads[k]=l||[];S.adsOk=1;if(S.tab===k&&!S.det)render()}).catch(function(){S.adsOk=0})}
 function realAd(a){var o=S.offerFor===a.id;
  return '<div class="card"><div class="row"><span class="chip am">إعلان</span><b class="sp">'+esc(a.title)+'</b></div>'+(a.description?'<p class="muted">'+esc(a.description)+'</p>':'')+'<p class="muted" style="font-size:12px">'+esc(a.company_name)+'</p>'+
@@ -1052,7 +1073,7 @@ function render(){
  var body=(S.det&&LIVE)?detScr():S.tab==='home'?{client:clientHome,company:companyHome,worker:workerHome}[S.role]():other();
  app.innerHTML=topbar()+'<div class="page">'+body+'</div>'+tabs();
 }
-app.addEventListener('input',function(e){var t=e.target;if(t.matches&&t.matches('[data-f=admq]')){AD.q=t.value;var pos=t.selectionStart;render();var n=app.querySelector('[data-f=admq]');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}}});
+app.addEventListener('input',function(e){var t=e.target;if(t.matches&&t.matches('[data-f=admq]')){AD.q=t.value;var pos=t.selectionStart;var sn=snap();render();restore(sn);var n=app.querySelector('[data-f=admq]');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}}});
 app.addEventListener('change',function(e){var t=e.target;if(t.matches&&t.matches('[data-offshare]')){S.offShare=t.checked?1:0;return}if(S.tab==='find'&&t.matches&&t.matches('[data-f=profession]')){S.pre=t.value;loadWorkers();return}
  if(t.matches&&t.matches('[data-f=governorate]'))fillAreas();else if(t.matches&&t.matches('select[data-f=area]'))toggleOther()});
 app.addEventListener('click',function(e){
@@ -1064,7 +1085,15 @@ app.addEventListener('click',function(e){
  if(e.target.closest('[data-setloc]')){myLoc(function(la,lo){api('/rest/v1/rpc/set_my_location',{method:'POST',body:{p_lat:la,p_lon:lo}}).then(function(){S.prof.lat=Math.round(la*1000)/1000;S.prof.lon=Math.round(lo*1000)/1000;toast('تم حفظ موقعك');render()}).catch(function(e){toast(e.message)})});return}
  if(e.target.closest('[data-logout]')){logout();return}
  if(e.target.closest('[data-newreq]')){newReq();return}
- var as=e.target.closest('[data-admsec]');if(as){AD.sec=as.getAttribute('data-admsec');AD.q='';render();return}
+ var as=e.target.closest('[data-admsec]');if(as){AD.sec=as.getAttribute('data-admsec');AD.q='';AD.add=false;AD.edit=null;AD.del=null;render();return}
+ if(e.target.closest('[data-admadd]')){AD.add=!AD.add;AD.edit=null;AD.del=null;render();return}
+ var ae=e.target.closest('[data-admedit]');if(ae){AD.edit=ae.getAttribute('data-admedit');AD.add=false;AD.del=null;render();return}
+ if(e.target.closest('[data-admcancel]')){AD.add=false;AD.edit=null;render();return}
+ var ad1=e.target.closest('[data-admdel]');if(ad1){AD.del=ad1.getAttribute('data-admdel');AD.edit=null;render();return}
+ if(e.target.closest('[data-admdelno]')){AD.del=null;render();return}
+ var ady=e.target.closest('[data-admdelyes]');if(ady){var did=ady.getAttribute('data-admdelyes'),fn={users:'admin_delete_user',reqs:'admin_delete_request',ads:'admin_delete_ad'}[AD.sec];admDo(fn,{p_id:did},'تم الحذف');return}
+ var ar=e.target.closest('[data-admreopen]');if(ar){admDo('admin_reopen_request',{p_id:ar.getAttribute('data-admreopen')},'تم إعادة فتح الطلب');return}
+ var asv=e.target.closest('[data-admsave]');if(asv){admSave(asv.getAttribute('data-admsave'));return}
  var af=e.target.closest('[data-admf]');if(af){AD.f=af.getAttribute('data-admf');render();return}
  if(e.target.closest('[data-admreload]')){S.admLoaded=0;render();admLoad();return}
  var of1=e.target.closest('[data-offer]');if(of1){S.offerFor=of1.getAttribute('data-offer');S.offShare=0;render();return}
