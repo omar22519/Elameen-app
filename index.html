@@ -798,9 +798,11 @@ var TABS={
 function LOGOW(w){var i=LOGO(200).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');return '<svg width="'+w+'" height="'+Math.round(w*1.4)+'" viewBox="0 0 200 280" aria-label="الأمين Al Ameen"><circle cx="100" cy="100" r="99" fill="#fff"/><g transform="translate(100 100) scale(.94) translate(-100 -100)">'+i+'</g><text x="100" y="228" text-anchor="middle" font-size="46" font-weight="700" fill="#fff" font-family="Segoe UI,Tahoma,Arial,sans-serif">الأمين</text><text x="100" y="268" text-anchor="middle" font-size="25" font-weight="700" fill="#fbbf24" letter-spacing="7" font-family="Segoe UI,Arial,sans-serif">AL AMEEN</text></svg>'}
 function IS_WEB(){return /^https?:/.test(location.protocol)&&!/; wv\)|Version\/[\d.]+ Chrome.*Mobile.*wv/.test(navigator.userAgent)}
 var APK_URL='https://github.com/omar22519/Elameen-app/releases/latest/download/AlAmeen.apk';
-function dlCard(){if(!IS_WEB())return '';return '<div class="card" style="border:1px solid var(--teal)"><div class="row"><b>حمّل تطبيق الأمين للأندرويد</b></div><a class="btn" href="'+APK_URL+'" style="display:block;text-align:center;text-decoration:none;margin-top:8px">تحميل التطبيق (APK)</a><p class="muted" style="font-size:12px">للأندرويد بس. بعد التحميل افتح الملف، ولو ظهرت رسالة امنع/اسمح، فعّل "السماح بالتثبيت من مصادر غير معروفة" لمتصفحك من الإعدادات، وبعدين كمّل التثبيت.</p></div>'}
+function dlCard(){if(!IS_WEB())return '';var B='https://github.com/omar22519/Elameen-app/releases/latest/download/',bs='display:block;text-align:center;text-decoration:none;margin-top:8px';return '<div class="card" style="border:1px solid var(--teal)"><div class="row"><b>حمّل تطبيق الأمين للأندرويد</b></div><a class="btn" href="'+B+'AlAmeen-Client.apk" style="'+bs+'">تطبيق العملاء والشركات (APK)</a><a class="btn" href="'+B+'AlAmeen-Worker.apk" style="'+bs+'">تطبيق العمال والأمن (APK)</a><p class="muted" style="font-size:12px">للأندرويد بس. بعد التحميل افتح الملف، ولو ظهرت رسالة امنع/اسمح، فعّل "السماح بالتثبيت من مصادر غير معروفة" لمتصفحك من الإعدادات، وبعدين كمّل التثبيت.</p></div>'}
 function LOGO(z){return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 200 200" aria-label="الأمين"><circle cx="100" cy="100" r="92" fill="#0F6E5C"/><circle cx="100" cy="100" r="76" fill="none" stroke="#f59e0b" stroke-width="6"/><g transform="translate(100 100) scale(.86) translate(-100 -100)"><path d="M100 44 L158 92 V150 H42 V92 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M78 104 L95 121 L124 86" fill="none" stroke="#0F6E5C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="124" y="50" width="12" height="26" fill="#fff"/></g></svg>'}
 var SB={url:"https://jflkxdekwsbxilqqoqrm.supabase.co",key:"sb_publishable_q7aGCiXP6JC3Epzu1R5Rlw_hkP3XGQi"};
+var APP_MODE='all';
+var ROLES_OK=APP_MODE==='client'?['client','company']:APP_MODE==='worker'?['worker']:['client','company','worker'];
 var LIVE=!!(SB.url&&SB.key);
 var PROFS=['سباك','كهربائي','نجار','نقاش','تكييف','مبلّط','حداد','محارة','تنظيف','دراي كلين','خدمات منزلية','فني كاميرات ودش','أمن وحراسة','أخرى'];
 var GOV=['الإسكندرية','القاهرة','الجيزة','القليوبية','الشرقية','الدقهلية','البحيرة','المنوفية','الغربية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
@@ -818,7 +820,7 @@ function snap(){var o={};app.querySelectorAll('[data-f]').forEach(function(i){o[
 function restore(o){Object.keys(o).forEach(function(k){var e=app.querySelector('[data-f='+k+']');if(e&&o[k]!==''&&e.tagName==='INPUT')e.value=o[k];else if(e&&e.tagName==='SELECT'&&o[k]!==''){e.value=o[k]}})}
 function loadReqs(){if(!LIVE||!S.tok)return Promise.resolve();return api('/rest/v1/requests?select=*&order=created_at.desc').then(function(r){S.reqs=r||[];var pre=S.role==='company'?Promise.all([api('/rest/v1/rpc/my_ads',{method:'POST',body:{}}),api('/rest/v1/rpc/company_offers',{method:'POST',body:{}})]).then(function(x){S.myads=x[0]||[];S.offers=x[1]||[];S.coerr=0}).catch(function(){S.coerr=1}):Promise.resolve();return pre.then(function(){var ae=document.activeElement;if(S.tab==='find')return;if(!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName))){var sn=snap();render();restore(sn)}})}).catch(function(e){if(e.status===401||/jwt|expired/i.test(e.message)){logout();toast('انتهت الجلسة، سجّل دخول تاني')}else toast(e.message)})}
 function startSession(j,fb){S.tok=j.access_token;var uid=j.user&&j.user.id;
- return api('/rest/v1/profiles?select=*&id=eq.'+uid).then(function(p){p=p&&p[0];if(!p)throw new Error('الحساب مش موجود');S.uid=uid;S.role=p.role;S.prof=p;S.email=(j.user&&j.user.email)||'';S.name=p.full_name||fb||'';S.tab='home';S.login=0;S.reg=null;S.reqs=[];S.isAdmin=false;render();window.scrollTo(0,0);loadReqs();if(IS_WEB())api('/rest/v1/rpc/is_admin',{method:'POST',body:{}}).then(function(a){if(a===true){S.isAdmin=true;render()}}).catch(function(){})})}
+ return api('/rest/v1/profiles?select=*&id=eq.'+uid).then(function(p){p=p&&p[0];if(!p)throw new Error('الحساب مش موجود');if(ROLES_OK.indexOf(p.role)<0){S.tok=null;throw new Error(p.role==='worker'?'الحساب ده حساب عامل. حمّل تطبيق الأمين للعمال والأمن.':'الحساب ده حساب عميل أو شركة. حمّل تطبيق الأمين للعملاء والشركات.')}S.uid=uid;S.role=p.role;S.prof=p;S.email=(j.user&&j.user.email)||'';S.name=p.full_name||fb||'';S.tab='home';S.login=0;S.reg=null;S.reqs=[];S.isAdmin=false;render();window.scrollTo(0,0);loadReqs();if(IS_WEB())api('/rest/v1/rpc/is_admin',{method:'POST',body:{}}).then(function(a){if(a===true){S.isAdmin=true;render()}}).catch(function(){})})}
 function vals(){var o={};app.querySelectorAll('[data-f]').forEach(function(i){o[i.getAttribute('data-f')]=i.value.trim()});if(o.area==='أخرى')o.area=o.area_other||'';delete o.area_other;return o}
 function doAuth(mode,role,btn){var v=vals();if(!v.email||!v.password){toast('اكتب الإيميل والباسورد');return}
  if(mode==='reg'&&!v.full_name){toast('اكتب الاسم');return}
@@ -900,9 +902,9 @@ function entry(){
  return '<div class="hero"><div style="margin:0 auto 8px;line-height:0">'+LOGOW(150)+'</div><p>حرفيين وعمالة وأمن في مكان واحد</p></div>'+
  '<div class="page" style="padding-bottom:24px">'+dlCard()+
  '<div><p class="lead" style="color:var(--ink);font-size:19px">إنشاء حساب جديد</p><p class="muted">اختار نوع حسابك الأول، وبعدين كمّل بياناتك.</p></div>'+
- pick('client','user','عميل','أطلب حرفي أو عامل أو خدمة لبيتك')+
- pick('company','build','شركة','انشر إعلانات شركتك واستقبل طلبات العروض')+
- pick('worker','hat','عامل','سجّل مهنتك واستقبل الطلبات القريبة منك')+
+ (ROLES_OK.indexOf('client')>-1?pick('client','user','عميل','أطلب حرفي أو عامل أو خدمة لبيتك'):'')+
+ (ROLES_OK.indexOf('company')>-1?pick('company','build','شركة','انشر إعلانات شركتك واستقبل طلبات العروض'):'')+
+ (ROLES_OK.indexOf('worker')>-1?pick('worker','hat','عامل أو أمن','سجّل مهنتك واستقبل الطلبات القريبة منك'):'')+
  '<div class="login">عندك حساب؟ <a href="#" data-login="1">تسجيل الدخول</a></div>'+
  '<div class="note">نوع الحساب بتختاره مرة واحدة وقت التسجيل ومش بيتغير بعدها. لو عايز تستخدم التطبيق بنوعين، بتعمل حساب تاني.</div></div>';
 }
@@ -925,8 +927,9 @@ function reg(){
  '<div class="login">عندك حساب؟ <a href="#" data-login="1">تسجيل الدخول</a></div></div>';
 }
 function loginScr(){
- var r=S.lrole||'client',seg='';
- for(var k in RN)seg+='<button data-lrole="'+k+'" class="'+(k===r?'on':'')+'">'+RN[k]+'</button>';
+ var r=S.lrole&&ROLES_OK.indexOf(S.lrole)>-1?S.lrole:ROLES_OK[0],seg='';
+ for(var k in RN)if(ROLES_OK.indexOf(k)>-1)seg+='<button data-lrole="'+k+'" class="'+(k===r?'on':'')+'">'+RN[k]+'</button>';
+ if(ROLES_OK.length<2)seg='';
  return hero()+'<div class="page" style="padding-bottom:24px"><button class="btn ghost sm" data-back="1" style="align-self:flex-start">› رجوع</button><div><p class="lead" style="color:var(--ink);font-size:19px">تسجيل الدخول</p><p class="muted">'+(LIVE?'ادخل بالإيميل والباسورد اللي سجلت بيهم.':'شاشة تجريبية: اكتب أي حاجة وهتفتح الشاشة المناسبة. الدخول الحقيقي بيشتغل لما نوصل السيرفر.')+'</p></div><div class="form"><div class="seg">'+seg+'</div>'+
  '<label class="fld"><span>الإيميل</span><input data-f="email" type="email" placeholder="name@example.com" dir="ltr"></label>'+
  '<label class="fld"><span>الباسورد</span><input data-f="password" type="password" placeholder="••••••••" dir="ltr"></label>'+
@@ -1108,7 +1111,7 @@ app.addEventListener('click',function(e){
  var en=e.target.closest('[data-enter]');if(en){if(LIVE){doAuth(en.getAttribute('data-mode'),en.getAttribute('data-enter'),en);return}S.role=en.getAttribute('data-enter');S.tab='home';S.login=0;S.reg=null;render();window.scrollTo(0,0);return}
  var el=e.target.closest('[data-pay],[data-plan],[data-role],[data-tab],[data-online],[data-accept],[data-toast]');if(!el)return;
  if(el.hasAttribute('data-role')){S.reg=el.getAttribute('data-role')||null;render();window.scrollTo(0,0);return}
- if(el.hasAttribute('data-tab')){S.det=null;S.tab=el.getAttribute('data-tab');S.offerFor=null;render();window.scrollTo(0,0);if(S.tab==='sec'||S.tab==='lab')loadAds(S.tab);if(S.tab==='adm')admLoad();return}
+ if(el.hasAttriabute('data-tab')){S.det=null;S.tab=el.getAttribute('data-tab');S.offerFor=null;render();window.scrollTo(0,0);if(S.tab==='sec'||S.tab==='lab')loadAds(S.tab);if(S.tab==='adm')admLoad();return}
  if(el.hasAttribute('data-plan')){var pi=+el.getAttribute('data-plan');if(S.plan[S.role]!==pi){S.plan[S.role]=pi;render();toast(S.pay?'الدفع الفعلي لسه مش متوصل (تجربة)':'تم تفعيل الباقة مجانًا (تجربة)')}return}
  if(el.hasAttribute('data-online')){S.online=!S.online;render();return}
  if(el.hasAttribute('data-accept')){S.sent[el.getAttribute('data-accept')]=1;render();toast('تم قبول الطلب (تجربة فقط)');return}
