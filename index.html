@@ -4,875 +4,323 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F6E5C">
-<title>اطلب خدمة</title>
+<title>الأمين | Al Ameen</title>
 <style>
-  :root{
-    --teal:#0F6E5C; --teal-soft:#e3f0ec; --ink:#16181a; --muted:#6b7280;
-    --line:#e5e7eb; --bg:#f5f6f7; --card:#fff; --amber:#f59e0b; --red:#dc2626;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
-    font-size:15px; line-height:1.5;
-    -webkit-text-size-adjust:100%;
-  }
-  #app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);
-       box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column}
-  .topbar{background:var(--teal);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;
-          position:sticky;top:0;z-index:20}
-  .topbar h1{font-size:17px;margin:0;font-weight:700;flex:1;text-align:center}
-  .topbar .back{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;padding:0 6px;line-height:1}
-  .page{padding:16px;display:flex;flex-direction:column;gap:14px}
-  .lead{font-size:19px;font-weight:700;color:var(--teal);margin:0}
-  .sub{margin:0;color:var(--muted);font-size:13.5px}
-  .services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .service{display:flex;align-items:center;gap:8px;padding:12px 10px;border:1px solid var(--line);
-           border-radius:14px;background:var(--card);cursor:pointer;font:inherit;text-align:right;color:inherit}
-  .service .ic{font-size:19px;line-height:1}
-  .service span{font-size:13px;font-weight:600}
-  .service[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
-  .row-head{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
-  .row-head h3{font-size:15px;margin:0}
-  .link{background:none;border:0;color:var(--teal);font:inherit;font-weight:600;cursor:pointer;padding:6px 4px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-  .addr{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px}
-  .addr b{display:block;font-size:14px}
-  .muted{color:var(--muted);font-size:12.5px}
-  .tiny{color:var(--muted);font-size:11.5px}
-  .map{position:relative;overflow:hidden;border-radius:12px;background:#e8eae8;touch-action:none;user-select:none}
-  .map.mini{height:150px}
-  .map.tall{height:190px}
-  .map.full{flex:1;min-height:240px;border-radius:0}
-  .map .tiles{position:absolute;inset:0}
-  .map .tile{position:absolute;width:256px;height:256px;pointer-events:none}
-  .map .pins{position:absolute;inset:0;pointer-events:none}
-  .map .pin{position:absolute;transform:translate(-50%,-100%);line-height:0}
-  .map .pin.worker{transform:translate(-50%,-50%);background:var(--teal);color:#fff;border-radius:50%;
-       width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
-  .map .attrib{position:absolute;bottom:2px;left:4px;font-size:9px;color:#333;background:rgba(255,255,255,.7);padding:0 3px;border-radius:3px;direction:ltr}
-  .note{background:var(--teal-soft);border-radius:12px;padding:10px 12px;font-size:12.5px;color:#134e4a}
-  .primary{background:var(--teal);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
-  .primary:disabled{opacity:.55}
-  .ghost{background:#fff;color:var(--teal);border:1px solid var(--teal);border-radius:14px;padding:13px;font:inherit;font-weight:600;cursor:pointer}
-  .ghost.red{color:var(--red);border-color:#f3c3c3}
-  .btns{display:flex;gap:10px;margin-top:12px}
-  .btns .primary{flex:1}
-  .sheet{background:#fff;border-top-left-radius:20px;border-top-right-radius:20px;padding:14px 16px 20px;
-         box-shadow:0 -6px 20px rgba(0,0,0,.06);margin-top:-18px;position:relative;z-index:5}
-  .statusbar{display:flex;align-items:center;gap:10px;border-radius:14px;padding:12px;border:1px solid}
-  .statusbar .sp{width:18px;height:18px;border:2px solid rgba(0,0,0,.15);border-top-color:var(--teal);border-radius:50%;animation:spin 1s linear infinite;flex:none}
-  .statusbar .ok{font-size:18px;flex:none}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .statusbar b{display:block;font-size:14px}
-  .statusbar.t-search{background:#fff7e6;border-color:#f6d99b}
-  .statusbar.t-active{background:var(--teal-soft);border-color:#b9d8cf}
-  .statusbar.t-done{background:#e9f7ee;border-color:#b7e2c6}
-  .worker{display:flex;align-items:center;gap:10px}
-  .worker .av{width:44px;height:44px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
-  .worker .name{font-weight:700;font-size:14px}
-  .stars{color:var(--amber);font-size:12.5px}
-  .call{margin-inline-start:auto;background:var(--teal-soft);border:0;color:var(--teal);border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;flex:none}
-  .timeline{list-style:none;margin:10px 0 0;padding:0}
-  .timeline li{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px;color:#9aa0a6}
-  .timeline li .dot{width:16px;height:16px;border-radius:50%;border:2px solid #d1d5db;flex:none}
-  .timeline li.on{color:var(--ink)}
-  .timeline li.on .dot{background:var(--teal);border-color:var(--teal)}
-  .timeline li.now{font-weight:700}
-  .srvrow{display:flex;gap:10px;align-items:center}
-  .srvrow .ic{font-size:20px}
-  .rating{display:flex;gap:4px;margin:8px 0 12px}
-  .rating button{background:none;border:0;font-size:26px;cursor:pointer;line-height:1;padding:0}
-  .modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
-  .modal .box{background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:8px 0 14px}
-  .modal h3{margin:10px 16px 6px;font-size:15px}
-  .opt{display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;border-top:1px solid var(--line);
-       padding:12px 16px;font:inherit;text-align:right;color:inherit;cursor:pointer}
-  .opt .ic{font-size:17px}
-  .opt b{font-size:14px;display:block}
-  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;
-         padding:10px 16px;border-radius:10px;font-size:13px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
-  .toast.on{opacity:1}
-  .ic svg, .ic{width:18px;height:18px;display:block;flex:none}
-  .addr .ic svg{width:20px;height:20px}
-  .av svg{width:22px;height:22px}
-  .call svg{width:20px;height:20px}
-  .ok svg{width:20px;height:20px;color:#16a34a}
-  .center svg{width:44px;height:44px}
-  .map .pin svg{width:26px;height:26px;color:#d32f2f;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
-  .map .pin.worker svg{width:16px;height:16px;color:#fff;filter:none}
-  .center{text-align:center;padding:30px 16px}
-  .seccard{background:linear-gradient(135deg,#0b4a3f,#0F6E5C);color:#fff;border-radius:16px;padding:14px}
-  .seccard .sc-h{display:flex;align-items:center;gap:10px}
-  .seccard .sc-ic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none}
-  .seccard .sc-ic svg{width:20px;height:20px;color:#fff}
-  .seccard b{font-size:15px;display:block;line-height:1.3}
-  .seccard .sc-sub{font-size:11.5px;opacity:.85}
-  .seccard p{margin:8px 0 12px;font-size:12.5px;line-height:1.6;color:#e6f2ee}
-  .seccard button{width:100%;background:#fff;color:#0b4a3f;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
-  .seg{display:flex;background:#e9ecef;border-radius:12px;padding:3px;gap:3px}
-  .seg button{flex:1;border:0;background:none;padding:9px;border-radius:10px;font:inherit;font-weight:600;font-size:13px;color:var(--muted);cursor:pointer}
-  .seg button[aria-pressed="true"]{background:#fff;color:var(--teal);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-  .ad{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
-  .ad-h{display:flex;align-items:flex-start;gap:8px}
-  .ad-h b{font-size:14.5px;flex:1;line-height:1.35}
-  .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;flex:none}
-  .badge.open{background:#e9f7ee;color:#15803d}
-  .badge.closed{background:#f1f2f4;color:#6b7280}
-  .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .meta div{background:#f7f8f9;border-radius:10px;padding:7px 9px;font-size:11.5px;color:var(--muted)}
-  .meta b{display:block;font-size:13.5px;color:var(--ink)}
-  .cond{font-size:12.5px;color:#374151;background:#fbfaf7;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;line-height:1.55}
-  .place{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;color:var(--muted);line-height:1.4}
-  .place svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--teal)}
-  .ad-f{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .btn-sm{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;font-size:13px;background:var(--teal);color:#fff;cursor:pointer;flex:none}
-  .btn-sm[disabled]{background:#dfe3e6;color:#7b8794}
-  .ghost-sm{background:#fff;color:var(--teal);border:1px solid var(--teal)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:12.5px;cursor:pointer;color:inherit}
-  .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
-  .field{display:flex;flex-direction:column;gap:6px}
-  .field label{font-size:12.5px;font-weight:700;color:#374151}
-  .field input,.field select,.field textarea{border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;background:#fff;color:inherit;width:100%}
-  .field textarea{min-height:76px;resize:vertical}
-  .field .hint{font-size:11px;color:var(--muted)}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .appl{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-  .appl .name{font-weight:700;font-size:13.5px}
-  .av.sm{width:34px;height:34px;font-size:14px}
-  .av.sm svg{width:16px;height:16px}
+:root{--teal:#0F6E5C;--teal-d:#0b5446;--teal-soft:#e3f0ec;--ink:#16181a;--muted:#6b7280;--line:#e5e7eb;--bg:#f5f6f7;--card:#fff;--amber:#f59e0b;--amber-soft:#fef3c7;--blue-soft:#e0ecff;--blue:#1d4ed8}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column}
+.top{background:var(--teal);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.top h1{margin:0;font-size:17px;font-weight:700;flex:1}
+.top .sub{font-size:12px;opacity:.85;display:block;font-weight:400}
+.brand .bl{display:inline-flex;vertical-align:middle;margin-inline-end:5px;background:#fff;border-radius:50%}.brand{display:block;font-size:11px;font-weight:700;opacity:.8;letter-spacing:.3px;margin-bottom:1px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:700;border:0;flex:none}
+.swap{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:999px;padding:6px 11px;font-size:12px}
+.page{padding:16px;display:flex;flex-direction:column;gap:14px;flex:1;padding-bottom:84px}
+.lead{font-size:21px;font-weight:700;color:var(--teal);margin:0}
+.muted{color:var(--muted);font-size:13px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.h3{display:flex;justify-content:space-between;align-items:center;margin:2px 0 0}
+.h3 b{font-size:15px}.h3 a{color:var(--teal);font-size:13px;font-weight:600}
+/* entry */
+.hero{background:linear-gradient(160deg,var(--teal),#14917a);color:#fff;padding:34px 20px 28px;text-align:center;border-radius:0 0 28px 28px}
+.logo{width:96px;height:96px;border-radius:50%;background:#fff;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.hero h2{margin:0 0 4px;font-size:24px}.hero p{margin:0;opacity:.9;font-size:14px}
+.pick{color:var(--ink);display:flex;gap:14px;align-items:center;text-align:right;width:100%;padding:16px;background:#fff;border:2px solid var(--line);border-radius:18px}
+.pick:active,.pick:hover{border-color:var(--teal)}
+.pick .ic{width:54px;height:54px;border-radius:16px;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center;flex:none}
+.pick b{display:block;font-size:17px}.pick span{font-size:13px;color:var(--muted)}
+.pick .go{margin-inline-start:auto;color:var(--teal);font-size:22px}
+.fld{display:block;text-align:right}.fld>span{display:block;font-size:13px;font-weight:700;margin:0 0 5px;color:var(--ink)}.fld input,.fld select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}.fld input:focus,.fld select:focus{outline:0;border-color:var(--teal)}.form{display:flex;flex-direction:column;gap:12px}.seg{display:flex;gap:8px}.seg button{flex:1;padding:10px 4px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14px;color:var(--ink)}.seg button.on{background:var(--teal);color:#fff;border-color:var(--teal)}.back{background:none;border:0;color:#fff;font-size:15px;font-weight:700;padding:0 0 6px;text-align:right}
+.login{text-align:center;color:var(--muted);font-size:14px}.login a{color:var(--teal);font-weight:700}
+.note{background:var(--teal-soft);border-radius:12px;padding:10px 12px;font-size:13px;color:#134e4a}
+/* grids */
+.search{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.svc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:12px;font-weight:600;text-align:center}
+.svc i{font-style:normal;line-height:0;color:var(--teal);background:var(--teal-soft);border-radius:12px;padding:9px}
+.big{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;color:#fff;text-align:right;width:100%;border:0}
+.big.sec{background:linear-gradient(120deg,#0b3d36,var(--teal))}
+.big.lab{background:linear-gradient(120deg,#9a5b00,#d98a06)}
+.big .ic{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}
+.big b{display:block;font-size:16px}.big span{font-size:12.5px;opacity:.9}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--teal-soft);color:var(--teal)}
+.chip.am{background:var(--amber-soft);color:#92400e}.chip.bl{background:var(--blue-soft);color:var(--blue)}
+.row{display:flex;gap:10px;align-items:center}.sp{margin-inline-start:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--teal)}.stat span{font-size:11.5px;color:var(--muted)}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:13px;padding:12px 16px;font-weight:700;font-size:15px}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px}
+.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--teal)}
+.toggle{display:flex;align-items:center;gap:10px}
+.sw{width:46px;height:26px;border-radius:26px;background:#cbd5d1;position:relative;border:0;flex:none}
+.sw.on{background:var(--teal)}.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on::after{inset-inline-start:23px}
+.ad{position:relative;border-radius:16px;padding:14px 14px 14px;display:flex;gap:12px;align-items:center;border:1px dashed #b7c4bf;background:#fffdf5}
+.ad .tag{position:absolute;top:-9px;inset-inline-start:12px;background:#6b7280;color:#fff;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 9px}
+.ad .ai{width:48px;height:48px;border-radius:12px;background:var(--amber-soft);color:#92400e;display:flex;align-items:center;justify-content:center;flex:none;font-size:20px;font-weight:800}
+.ad b{display:block;font-size:14.5px}.ad span.d{font-size:12.5px;color:var(--muted)}
+.ad .cta{margin-inline-start:auto;background:var(--amber);color:#fff;border:0;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:700;flex:none}
+.ad.slim{padding:10px 12px;background:#f0f7ff;border-color:#bcd3f5}.ad.slim .ai{width:38px;height:38px;background:var(--blue-soft);color:var(--blue);font-size:16px}
+.ad.slim .cta{background:var(--blue)}
+.plan{border:2px solid var(--line);border-radius:16px;padding:14px;background:#fff;position:relative}
+.plan.cur{border-color:var(--teal);background:#f3faf8}
+.plan .pr{font-size:22px;font-weight:800;color:var(--teal)}.plan .pr s{font-size:14px;color:var(--muted);font-weight:500;margin-inline-start:6px}
+.plan ul{margin:8px 0 10px;padding:0 18px 0 0;font-size:13px;color:#374151}.plan li{margin:2px 0}
+.free{background:#dcfce7;color:#166534;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600}
+.paid{background:var(--amber-soft);color:#92400e;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600}
+.owner{border:1.5px dashed #9ca3af;border-radius:16px;padding:12px;background:#fafafa}
+.owner .tag2{font-size:11px;font-weight:700;color:#6b7280}
+.tabs{position:fixed;bottom:0;inset-inline:0;max-width:480px;margin:0 auto;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+.tab{flex:1;background:none;border:0;padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--muted)}
+.tab i{font-style:normal;line-height:0}.tab.on{color:var(--teal);font-weight:700}
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#16181a;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;z-index:9;max-width:90%}
+
+/* desktop / laptop layout (phones unchanged) */
+@media (min-width:900px){
+ #app{max-width:none;box-shadow:none}
+ #app:has(.top){display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start}
+ .top{grid-column:1/-1;padding:14px 32px;position:sticky;top:0}
+ .top h1{font-size:19px}
+ .tabs{position:sticky;top:72px;grid-column:1;grid-row:2;flex-direction:column;max-width:none;inset-inline:auto;bottom:auto;margin:0;border-top:0;border-inline-end:1px solid var(--line);height:calc(100vh - 72px);padding:18px 12px;gap:4px;align-self:start}
+ .tab{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:15px;padding:12px 14px;border-radius:12px}
+ .tab:hover{background:var(--bg)}.tab.on{background:var(--teal-soft)}
+ .page{grid-column:2;grid-row:2;padding:28px 36px 48px;max-width:1120px;width:100%;margin:0 auto}
+ .grid{grid-template-columns:repeat(6,1fr);gap:12px}
+ .svc{font-size:13.5px;padding:16px 6px}
+ .stat b{font-size:28px}
+ .card,.plan{padding:18px}
+ .btn:hover,.pick:hover,.svc:hover{filter:brightness(.97)}
+ .svc:hover{border-color:var(--teal)}
+ #app:not(:has(.top)){background:var(--bg)}
+ #app:not(:has(.top)) .hero{padding:48px 20px 40px}
+ #app:not(:has(.top)) .page{max-width:560px;margin:0 auto;width:100%;padding-bottom:48px}
+ .swap{font-size:13px;padding:8px 16px}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
-(function () {
-  'use strict';
+(function(){
+var ICON={
+ user:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+ build:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2v18M12 8h8v13M4 21h16M8 8h1M8 12h1M8 16h1M16 12h1M16 16h1"/></svg>',
+ hat:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 6v5M9 7l1 4M15 7l-1 4"/></svg>',
+ shield:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+ people:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5M15 14.8c3 0 6 1.5 6 5"/></svg>',
+ pin:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ search:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+ logo:'<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg>'
+};
+var P={wrench:'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',saw:'M3 17l11-11 4 4L7 21H3zM13 7l4 4',roller:'M5 3h12v5H5zM17 5.5h2v5h-7v3M11 13.5v7',snow:'M12 2v20M4.9 7l14.2 10M4.9 17L19.1 7',brick:'M3 5h18v5H3zM3 14h18v5H3zM9 5v5M15 14v5',anvil:'M3 8h15c0 3-2 4-5 4v3h3v3H8v-3h3v-3c-3 0-5-1-5-3H3z',wall:'M4 20V8l8-4 8 4v12M9 20v-6h6v6',spark:'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z',shirt:'M8 3L3 7l3 3 2-1v11h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z',home:'M3 11l9-8 9 8M5 10v10h14V10',more:'M6 12h.01M12 12h.01M18 12h.01',clip:'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6',build:'M4 21V5l8-2v18M12 8h8v13M4 21h16M8 8h1M8 12h1M8 16h1M16 12h1M16 16h1',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5M16 6a2.5 2.5 0 0 1 0 5M17 14.8c2.5.4 4 2 4 5',cam:'M3 8h4l2-3h6l2 3h4v11H3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',star:'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z',wallet:'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h12M16 14h2'};
+function ic(n,z){z=z||22;return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+P[n]+'"/></svg>'}
+var SERV=[['wrench','سباك'],['bolt','كهربائي'],['saw','نجار'],['roller','نقاش'],['snow','تكييف'],['brick','مبلّط'],['anvil','حداد'],['wall','محارة'],['spark','تنظيف'],['shirt','دراي كلين'],['home','خدمات منزلية'],['cam','فني كاميرات ودش']];
+var TABS={
+ client:[['home','home','الرئيسية'],['orders','clip','طلباتي'],['acct','user','حسابي']],
+ company:[['home','build','الرئيسية'],['orders','clip','طلباتي'],['apps','users','المتقدمين'],['sub','star','اشتراكي'],['acct','user','حسابي']],
+ worker:[['home','home','الرئيسية'],['orders','saw','شغلي'],['money','wallet','أرباحي'],['sub','star','اشتراكي'],['acct','user','حسابي']]
+};
+function LOGO(z){return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 200 200" aria-label="الأمين"><circle cx="100" cy="100" r="92" fill="#0F6E5C"/><circle cx="100" cy="100" r="76" fill="none" stroke="#f59e0b" stroke-width="6"/><g transform="translate(100 100) scale(.86) translate(-100 -100)"><path d="M100 44 L158 92 V150 H42 V92 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M78 104 L95 121 L124 86" fill="none" stroke="#0F6E5C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="124" y="50" width="12" height="26" fill="#fff"/></g></svg>'}
+var SB={url:"https://jflkxdekwsbxilqqoqrm.supabase.co",key:"sb_publishable_q7aGCiXP6JC3Epzu1R5Rlw_hkP3XGQi"};
+var LIVE=!!(SB.url&&SB.key);
+var PROFS=['سباك','كهربائي','نجار','نقاش','فني تكييف','فني كاميرات ودش','أمن وحراسة','أخرى'];
+var GOV=['الإسكندرية','القاهرة','الجيزة','القليوبية','الشرقية','الدقهلية','البحيرة','المنوفية','الغربية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
+function govOpts(){return GOV.map(function(x){return '<option>'+x+'</option>'}).join('')}
+var AREAS={"الإسكندرية": ["سموحة", "ميامي", "سيدي جابر", "سيدي بشر", "المنتزه", "العصافرة", "المندرة", "العجمي", "برج العرب", "برج العرب الجديدة", "أبو قير", "محطة الرمل", "كليوباترا", "جليم", "زيزينيا", "لوران", "الإبراهيمية", "محرم بك", "كرموز", "اللبان", "الورديان", "العطارين", "الجمرك", "باكوس", "الدخيلة", "الهانوفيل", "بحري", "الشاطبي", "رشدي", "الأزاريطة", "كفر عبده", "ستانلي", "فلمنج", "سان ستيفانو", "الساعة", "أبيس", "العامرية"], "القاهرة": ["مدينة نصر", "مصر الجديدة", "التجمع الخامس", "الرحاب", "مدينتي", "الشروق", "العبور", "القاهرة الجديدة", "المعادي", "حلوان", "المقطم", "وسط البلد", "الزمالك", "شبرا", "الزيتون", "عين شمس", "المطرية", "النزهة", "السلام", "الشرابية", "روض الفرج", "حدائق القبة", "العباسية", "الدرب الأحمر", "الأزهر", "السيدة زينب", "مصر القديمة", "المرج", "بدر", "15 مايو", "التبين", "طرة", "المعصرة", "دار السلام", "البساتين"], "الجيزة": ["الدقي", "المهندسين", "العجوزة", "الهرم", "فيصل", "6 أكتوبر", "الشيخ زايد", "حدائق الأهرام", "إمبابة", "الوراق", "بولاق الدكرور", "العمرانية", "الجيزة", "الصف", "أطفيح", "العياط", "الحوامدية", "البدرشين", "أبو النمرس", "كرداسة", "أوسيم", "منشأة القناطر", "الواحات البحرية"], "القليوبية": ["بنها", "شبرا الخيمة", "قليوب", "القناطر الخيرية", "الخانكة", "كفر شكر", "طوخ", "شبين القناطر", "العبور", "الخصوص", "بهتيم"], "الشرقية": ["الزقازيق", "العاشر من رمضان", "بلبيس", "منيا القمح", "أبو حماد", "فاقوس", "ههيا", "ديرب نجم", "أبو كبير", "كفر صقر", "الحسينية", "مشتول السوق", "الإبراهيمية", "القنايات", "الصالحية الجديدة", "أولاد صقر", "القرين", "صان الحجر"], "الدقهلية": ["المنصورة", "طلخا", "ميت غمر", "دكرنس", "أجا", "السنبلاوين", "المنزلة", "بلقاس", "شربين", "المطرية", "منية النصر", "بني عبيد", "تمي الأمديد", "الجمالية", "ميت سلسيل", "نبروه", "جمصة"], "البحيرة": ["دمنهور", "كفر الدوار", "رشيد", "إدكو", "أبو حمص", "كوم حمادة", "الدلنجات", "المحمودية", "إيتاي البارود", "شبراخيت", "حوش عيسى", "أبو المطامير", "الرحمانية", "وادي النطرون", "بدر", "النوبارية الجديدة"], "المنوفية": ["شبين الكوم", "منوف", "أشمون", "الباجور", "قويسنا", "بركة السبع", "تلا", "السادات", "الشهداء", "سرس الليان", "مدينة السادات"], "الغربية": ["طنطا", "المحلة الكبرى", "كفر الزيات", "زفتى", "السنطة", "بسيون", "قطور", "سمنود"], "كفر الشيخ": ["كفر الشيخ", "دسوق", "فوة", "بيلا", "مطوبس", "الحامول", "سيدي سالم", "قلين", "بلطيم", "الرياض", "برج البرلس"], "دمياط": ["دمياط", "دمياط الجديدة", "رأس البر", "فارسكور", "كفر سعد", "الزرقا", "كفر البطيخ", "عزبة البرج"], "بورسعيد": ["بورفؤاد", "حي الشرق", "حي العرب", "حي المناخ", "حي الضواحي", "حي الزهور", "حي الجنوب"], "الإسماعيلية": ["الإسماعيلية", "التل الكبير", "فايد", "القنطرة شرق", "القنطرة غرب", "أبو صوير", "القصاصين"], "السويس": ["السويس", "الأربعين", "عتاقة", "فيصل", "الجناين", "عين السخنة"], "شمال سيناء": ["العريش", "الشيخ زويد", "رفح", "بئر العبد", "الحسنة", "نخل"], "جنوب سيناء": ["شرم الشيخ", "دهب", "نويبع", "طابا", "سانت كاترين", "الطور", "رأس سدر", "أبو زنيمة", "أبو رديس"], "الفيوم": ["الفيوم", "سنورس", "إطسا", "طامية", "إبشواي", "يوسف الصديق"], "بني سويف": ["بني سويف", "الواسطى", "ناصر", "إهناسيا", "ببا", "سمسطا", "الفشن", "بني سويف الجديدة"], "المنيا": ["المنيا", "ملوي", "مغاغة", "بني مزار", "سمالوط", "أبو قرقاص", "مطاي", "العدوة", "دير مواس", "المنيا الجديدة"], "أسيوط": ["أسيوط", "ديروط", "منفلوط", "القوصية", "أبنوب", "أبو تيج", "الغنايم", "صدفا", "الفتح", "البداري", "ساحل سليم", "أسيوط الجديدة"], "سوهاج": ["سوهاج", "أخميم", "جرجا", "طهطا", "المراغة", "البلينا", "دار السلام", "طما", "جهينة", "ساقلتة", "المنشأة", "سوهاج الجديدة"], "قنا": ["قنا", "نجع حمادي", "دشنا", "قوص", "أبو تشت", "فرشوط", "الوقف", "نقادة", "قفط", "قنا الجديدة"], "الأقصر": ["الأقصر", "إسنا", "أرمنت", "الطود", "البياضية", "الزينية", "القرنة"], "أسوان": ["أسوان", "كوم أمبو", "إدفو", "دراو", "نصر النوبة", "كلابشة", "أبو سمبل", "أسوان الجديدة"], "البحر الأحمر": ["الغردقة", "سفاجا", "القصير", "مرسى علم", "رأس غارب", "الشلاتين", "حلايب"], "الوادي الجديد": ["الخارجة", "الداخلة", "الفرافرة", "باريس", "بلاط"], "مطروح": ["مرسى مطروح", "العلمين", "الحمام", "الضبعة", "النجيلة", "سيدي براني", "السلوم", "سيوة"]};
+function fillAreas(){var g=app.querySelector('[data-f=governorate]'),s=app.querySelector('select[data-f=area]');if(!g||!s)return;var l=AREAS[g.value]||[];s.innerHTML='<option value="">اختر المنطقة</option>'+l.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'<option>أخرى</option>';toggleOther()}
+function toggleOther(){var s=app.querySelector('select[data-f=area]'),w=app.querySelector('#areaOtherW');if(s&&w)w.style.display=s.value==='أخرى'?'block':'none'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function opts(sel){return PROFS.map(function(x){return '<option'+(x===sel?' selected':'')+'>'+x+'</option>'}).join('')}
+function api(path,o){o=o||{};var h={'apikey':SB.key,'Content-Type':'application/json'};if(S.tok)h.Authorization='Bearer '+S.tok;
+ return fetch(SB.url+path,{method:o.method||'GET',headers:h,body:o.body?JSON.stringify(o.body):undefined}).then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(x){}
+  if(!r.ok)throw new Error((j&&(j.msg||j.message||j.error_description||j.error))||('خطأ '+r.status));return j})})}
+function loadSettings(){return api('/rest/v1/app_settings?select=value&key=eq.payments_enabled').then(function(r){var v=r&&r[0]&&r[0].value==='true';if(v!==S.pay){S.pay=v;render()}}).catch(function(){})}
+function loadReqs(){if(!LIVE||!S.tok)return Promise.resolve();loadSettings();return api('/rest/v1/requests?select=*&order=created_at.desc').then(function(r){S.reqs=r||[];var ae=document.activeElement;if(!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)))render()}).catch(function(e){toast(e.message)})}
+function startSession(j,fb){S.tok=j.access_token;var uid=j.user&&j.user.id;
+ return api('/rest/v1/profiles?select=*&id=eq.'+uid).then(function(p){p=p&&p[0];if(!p)throw new Error('الحساب مش موجود');S.role=p.role;S.prof=p;S.email=(j.user&&j.user.email)||'';S.name=p.full_name||fb||'';S.tab='home';S.login=0;S.reg=null;S.reqs=[];render();window.scrollTo(0,0);loadReqs()})}
+function vals(){var o={};app.querySelectorAll('[data-f]').forEach(function(i){o[i.getAttribute('data-f')]=i.value.trim()});if(o.area==='أخرى')o.area=o.area_other||'';delete o.area_other;return o}
+function doAuth(mode,role,btn){var v=vals();if(!v.email||!v.password){toast('اكتب الإيميل والباسورد');return}
+ if(mode==='reg'&&!v.full_name){toast('اكتب الاسم');return}
+ if(v.password.length<6){toast('الباسورد 6 حروف على الأقل');return}
+ btn.disabled=true;var done=function(){btn.disabled=false};
+ var signin=function(){return api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:v.email,password:v.password}})};
+ var p=mode==='reg'?api('/auth/v1/signup',{method:'POST',body:{email:v.email,password:v.password,data:{role:role,full_name:v.full_name,phone:v.phone||'',profession:v.profession||'',governorate:v.governorate||'',area:v.area||'',address:v.address||''}}}).then(function(j){return j&&j.access_token?j:signin()}):signin();
+ p.then(function(j){return startSession(j,v.full_name)}).then(done,function(e){done();toast(e.message)})}
+function newReq(){var v=vals();if(!v.description){toast('اكتب وصف الطلب');return}
+ api('/rest/v1/requests',{method:'POST',body:{profession:v.profession,description:v.description,area:v.area||''}}).then(function(){toast('تم إرسال الطلب');S.tab='orders';return loadReqs()}).catch(function(e){toast(e.message)})}
+function acceptReq(id){api('/rest/v1/rpc/accept_request',{method:'POST',body:{p_id:id}}).then(function(){toast('تم قبول الطلب');return loadReqs()}).catch(function(e){toast(e.message);loadReqs()})}
+function reqCard(r,mode){var st=r.status==='accepted';var mine=r.accepted_by&&S.uid;
+ return '<div class="card"><div class="row"><b>'+esc(r.profession)+'</b><span class="chip '+(st?'':'am')+' sp">'+(st?'تم القبول':'مفتوح')+'</span></div><p class="muted">'+esc(r.description)+(r.area?' · '+esc(r.area):'')+'</p>'+
+ (mode==='accept'&&!st?'<div class="two" style="margin-top:10px"><button class="btn sm" data-acc="'+esc(r.id)+'">اقبل الطلب</button></div>':'')+'</div>'}
+function liveList(mode){var l=(S.reqs||[]).filter(function(r){return mode==='accept'?r.status==='open':true});
+ return l.length?l.map(function(r){return reqCard(r,mode)}).join(''):'<div class="card muted" style="text-align:center">مفيش طلبات دلوقتي</div>'}
+function liveOrders(){var r=S.role;
+ if(r==='client')return '<div><p class="lead" style="font-size:19px">طلب جديد</p><p class="muted">بيانات تجريبية فقط.</p></div><div class="form"><label class="fld"><span>المهنة</span><select data-f="profession">'+opts()+'</select></label><label class="fld"><span>وصف الطلب</span><input data-f="description" maxlength="500" placeholder="مثلاً: تسريب في المطبخ"></label><label class="fld"><span>المنطقة</span><input data-f="area" maxlength="100" placeholder="سموحة"></label><button class="btn" data-newreq="1">إرسال الطلب</button></div><div class="h3"><b>طلباتي</b></div>'+liveList('view');
+ return '<div class="h3"><b>'+(r==='worker'?'شغلك':'الطلبات')+'</b></div>'+liveList('view')}
+function liveAcct(){var p=S.prof||{},rows=[['نوع الحساب',NAME[S.role]]];
+ if(S.role==='worker'&&p.profession)rows.push(['المهنة',p.profession]);
+ if(p.phone)rows.push(['الموبايل',p.phone]);
+ if(p.governorate)rows.push(['المحافظة',p.governorate]);
+ if(p.area)rows.push(['المنطقة',p.area]);
+ if(p.address)rows.push(['العنوان',p.address]);
+ if(S.email)rows.push(['الإيميل',S.email]);
+ return '<div class="card"><div class="row"><span class="avatar" style="background:var(--teal);color:#fff;width:52px;height:52px;font-size:20px">'+esc((S.name||'؟').charAt(0))+'</span><div><b>'+esc(S.name)+'</b><p class="muted">حساب '+NAME[S.role]+'</p></div></div></div>'+
+ '<div class="card">'+rows.map(function(r){return '<div class="row" style="padding:6px 0"><span class="muted">'+r[0]+'</span><b class="sp" style="direction:auto">'+esc(r[1])+'</b></div>'}).join('')+'</div><div class="note">نوع الحساب مقفول بعد التسجيل. </div><button class="btn ghost" data-logout="1">تسجيل الخروج</button>'}
+function logout(){S.prof=null;S.email='';S.role=null;S.tok=null;S.name='';S.reqs=[];S.reg=null;S.login=0;S.tab='home';render();window.scrollTo(0,0)}
+var NAME={client:'عميل',company:'شركة',worker:'عامل'};
+var S={role:null,tab:'home',online:true,sent:{},pay:false,plan:{company:1,worker:0}};
+var app=document.getElementById('app');
+function $(h){return h}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},1800)}
 
-  var SERVICES = [
-    { id: 'home', label: 'عامل خدمات منزلية', ic: 'home' },
-    { id: 'electrical', label: 'كهربائي', ic: 'bolt' },
-    { id: 'plumbing', label: 'سباك', ic: 'drop' },
-    { id: 'carpentry', label: 'نجار', ic: 'saw' },
-    { id: 'painting', label: 'نقاش ودهان', ic: 'roller' },
-    { id: 'ac', label: 'فني تكييف', ic: 'snow' },
-    { id: 'tiling', label: 'مبلّط', ic: 'grid' },
-    { id: 'smithing', label: 'حداد', ic: 'anvil' },
-    { id: 'plaster', label: 'مبيّض ومحارة', ic: 'trowel' },
-    { id: 'cleaning', label: 'تنظيف', ic: 'sparkle' }
-  ];
-  var CLEANING_MODES = [
-    { id: 'worker', label: 'عامل تنظيف' },
-    { id: 'dry', label: 'محل دراي كلين (استلام وتسليم)' }
-  ];
-  var ADDRESSES = [
-    { title: 'البيت', details: 'شارع 25، سموحة، الإسكندرية', lat: 31.2156, lng: 29.9552 },
-    { title: 'الشغل', details: 'طريق الحرية، سيدي جابر، الإسكندرية', lat: 31.2190, lng: 29.9420 },
-    { title: 'شقة الوالد', details: 'شارع بورسعيد، العطارين، الإسكندرية', lat: 31.1940, lng: 29.9050 }
-  ];
-  var DEFAULT_CENTER = { lat: 31.2001, lng: 29.9187 };
-  var WORKERS = {
-    home: { name: 'محمد عبد الرحمن', job: 'عامل خدمات منزلية', rating: 4.8, jobs: 214, phone: '01000000001' },
-    electrical: { name: 'سيد إبراهيم', job: 'كهربائي', rating: 4.6, jobs: 89, phone: '01000000003' },
-    plumbing: { name: 'حسن السيد', job: 'سباك', rating: 4.7, jobs: 156, phone: '01000000004' },
-    carpentry: { name: 'عماد النجار', job: 'نجار', rating: 4.8, jobs: 121, phone: '01000000005' },
-    painting: { name: 'كريم دهب', job: 'نقاش ودهان', rating: 4.5, jobs: 74, phone: '01000000006' },
-    ac: { name: 'طارق الفني', job: 'فني تكييف', rating: 4.9, jobs: 203, phone: '01000000007' },
-    tiling: { name: 'رجب المبلّط', job: 'مبلّط', rating: 4.6, jobs: 68, phone: '01000000008' },
-    smithing: { name: 'عبده الحداد', job: 'حداد', rating: 4.7, jobs: 95, phone: '01000000009' },
-    plaster: { name: 'مصطفى المحار', job: 'مبيّض ومحارة', rating: 4.5, jobs: 57, phone: '01000000010' },
-    cleaning: { name: 'سميرة عادل', job: 'عامل تنظيف', rating: 4.8, jobs: 176, phone: '01000000011' }
-  };
-  var DRY_SHOP = { name: 'مغسلة النور - دراي كلين', job: 'دراي كلين · استلام من البيت وتسليم', rating: 4.7, jobs: 320, phone: '01000000012', shop: true };
-  var STATUSES = ['بنبحث عن أقرب شخص متاح', 'تم قبول الطلب', 'في الطريق إليك', 'جاري تنفيذ الخدمة', 'تم تنفيذ الخدمة'];
-  var STATUSES_DRY = ['بنبلغ المحل بطلبك', 'المحل قبل الطلب', 'المندوب في الطريق لاستلام الهدوم', 'الهدوم في المحل', 'تم التسليم'];
+function entry(){
+ return '<div class="hero"><div class="logo">'+LOGO(86)+'</div><h2>الأمين</h2><div style="font-size:17px;font-weight:600;letter-spacing:1px;direction:ltr;margin:0 0 6px;opacity:.95">Al Ameen</div><p>حرفيين وعمالة وأمن في مكان واحد</p></div>'+
+ '<div class="page" style="padding-bottom:24px">'+
+ '<div><p class="lead" style="color:var(--ink);font-size:19px">إنشاء حساب جديد</p><p class="muted">اختار نوع حسابك الأول، وبعدين كمّل بياناتك.</p></div>'+
+ pick('client','user','عميل','أطلب حرفي أو عامل أو خدمة لبيتك')+
+ pick('company','build','شركة','أنشر طلبات حراسة أو توريد عمالة، وشوف المتقدمين')+
+ pick('worker','hat','عامل','سجّل مهنتك واستقبل الطلبات القريبة منك')+
+ '<div class="login">عندك حساب؟ <a href="#" data-login="1">تسجيل الدخول</a></div>'+
+ '<div class="note">نوع الحساب بتختاره مرة واحدة وقت التسجيل ومش بيتغير بعدها. لو عايز تستخدم التطبيق بنوعين، بتعمل حساب تاني.</div></div>';
+}
+var RN={client:'عميل',company:'شركة',worker:'عامل'};
+function hero(){return '<div class="hero"><div class="logo">'+LOGO(64)+'</div><h2>الأمين</h2></div>'}
+function reg(){
+ var r=S.reg,x='';
+ if(r==='company')x='<label class="fld"><span>اسم الشركة</span><input data-f="company" placeholder="اسم الشركة"></label>';
+ if(r==='worker')x='<label class="fld"><span>المهنة</span><select data-f="profession">'+opts()+'</select></label>';
+ return hero()+'<div class="page" style="padding-bottom:24px"><button class="btn ghost sm" data-back="1" style="align-self:flex-start">› رجوع</button><div><p class="lead" style="color:var(--ink);font-size:19px">تسجيل حساب '+RN[r]+'</p><p class="muted">'+(LIVE?'حساب تجريبي حقيقي: البيانات بتتحفظ على السيرفر. اكتب بيانات وهمية بس.':'بيانات تجريبية، مش بتتحفظ ولا بتتبعت لأي مكان.')+'</p></div><div class="form">'+
+ '<label class="fld"><span>الاسم</span><input data-f="full_name" placeholder="الاسم بالكامل"></label>'+x+
+ '<label class="fld"><span>رقم الموبايل</span><input data-f="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>'+
+ '<label class="fld"><span>المحافظة</span><select data-f="governorate">'+govOpts()+'</select></label>'+
+ '<label class="fld"><span>المنطقة</span><select data-f="area"></select></label>'+
+ '<label class="fld" id="areaOtherW" style="display:none"><span>اكتب اسم المنطقة</span><input data-f="area_other" maxlength="100" placeholder="اسم المنطقة"></label>'+
+ '<label class="fld"><span>العنوان</span><input data-f="address" maxlength="200" placeholder="الشارع، رقم العمارة"></label>'+
+ '<label class="fld"><span>الإيميل</span><input data-f="email" type="email" placeholder="name@example.com" dir="ltr"></label>'+
+ '<label class="fld"><span>الباسورد</span><input data-f="password" type="password" placeholder="••••••••" dir="ltr"></label>'+
+ '<button class="btn" data-mode="reg" data-enter="'+r+'">إنشاء الحساب</button></div>'+
+ '<div class="login">عندك حساب؟ <a href="#" data-login="1">تسجيل الدخول</a></div></div>';
+}
+function loginScr(){
+ var r=S.lrole||'client',seg='';
+ for(var k in RN)seg+='<button data-lrole="'+k+'" class="'+(k===r?'on':'')+'">'+RN[k]+'</button>';
+ return hero()+'<div class="page" style="padding-bottom:24px"><button class="btn ghost sm" data-back="1" style="align-self:flex-start">› رجوع</button><div><p class="lead" style="color:var(--ink);font-size:19px">تسجيل الدخول</p><p class="muted">'+(LIVE?'ادخل بالإيميل والباسورد اللي سجلت بيهم.':'شاشة تجريبية: اكتب أي حاجة وهتفتح الشاشة المناسبة. الدخول الحقيقي بيشتغل لما نوصل السيرفر.')+'</p></div><div class="form"><div class="seg">'+seg+'</div>'+
+ '<label class="fld"><span>الإيميل</span><input data-f="email" type="email" placeholder="name@example.com" dir="ltr"></label>'+
+ '<label class="fld"><span>الباسورد</span><input data-f="password" type="password" placeholder="••••••••" dir="ltr"></label>'+
+ '<button class="btn" data-mode="login" data-enter="'+r+'">دخول</button></div>'+
+ '<div class="login">معندكش حساب؟ <a href="#" data-back="1">إنشاء حساب</a></div></div>';
+}
+function pick(r,ic,t,d){return '<button class="pick" data-role="'+r+'"><span class="ic">'+ICON[ic]+'</span><span><b>'+t+'</b><span>'+d+'</span></span><span class="go">‹</span></button>'}
 
-  var app = document.getElementById('app');
-  var mapView = null;
-  var state = {
-    screen: 'home', service: 'home', address: ADDRESSES[0], status: 0,
-    worker: null, rating: 0, id: null, timer: null, cancelled: false,
-    picked: null, workerPos: null,
-    cleaningMode: 'worker', secRole: 'company', secId: null, applied: {},
-    secForm: { type: 'building', title: '', people: '2', days: '7', hours: 12, addr: 0, pay: '450', cond: '' }
-  };
+function topbar(){
+ var t={client:['الإسكندرية، سموحة','أهلاً يا محمد'],company:['شركة النور للأمن','حساب شركة'],worker:['أهلاً يا أحمد','سباك · كهربائي']}[S.role];
+ var av={client:'م',company:'ن',worker:'أ'}[S.role];
+ if(LIVE){t=[S.name||'',NAME[S.role]];av=(S.name||'؟').charAt(0)}
+ return '<div class="top"><button class="avatar" data-tab="acct">'+av+'</button><h1><span class="brand"><span class="bl">'+LOGO(24)+'</span>الأمين · Al Ameen</span>'+t[0]+'<span class="sub">'+t[1]+'</span></h1><button class="swap" data-logout="1">'+(LIVE?'خروج':'رجوع (للتجربة)')+'</button></div>';
+}
+function tabs(){
+ return '<div class="tabs">'+TABS[S.role].map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'"><i>'+ic(t[1],22)+'</i>'+t[2]+'</button>'}).join('')+'</div>';
+}
+function ad(t,d,cta,ico,slim){return '<div class="ad'+(slim?' slim':'')+'"><span class="tag">إعلان</span><div class="ai">'+ico+'</div><div><b>'+t+'</b><span class="d">'+d+'</span></div><button class="cta" data-toast="إعلان تجريبي">'+cta+'</button></div>'}
+function clientHome(){
+ return (LIVE?'<button class="btn" data-tab="orders">+ اطلب خدمة</button>':'')+ad('خصم 20% على الدهانات ومواد التشطيب','معرض الأمل · الإسكندرية','اطلب العرض',ic('roller',24))+'<div class="search">'+ICON.search+'<span>دوّر على خدمة أو حرفي</span></div>'+
+ '<div class="h3"><b>الخدمات</b><a href="#">عرض الكل</a></div>'+
+ '<div class="grid">'+SERV.map(function(s){return '<button class="svc"><i>'+ic(s[0],24)+'</i>'+s[1]+'</button>'}).join('')+'</div>'+
+ '<button class="big sec" data-tab="sec"><span class="ic">'+ICON.shield+'</span><span><b>الأمن والحماية</b><span>شركات أمن وأفراد حراسة موثّقين</span></span></button>'+
+ '<button class="big lab" data-tab="lab"><span class="ic">'+ICON.people+'</span><span><b>العمالة</b><span>شركات توريد عمالة وعمال أفراد</span></span></button>'+
+ ad('صيانة تكييف قبل الصيف','عرض لمدة أسبوع للعملاء الجداد','تفاصيل',ic('snow',20),1)+(LIVE?'<div class="h3"><b>طلباتي</b></div>'+liveList('view'):'<div class="h3"><b>طلب شغال دلوقتي</b><a href="#">كل طلباتي</a></div>'+
+ '<div class="card"><div class="row"><b>سباك — تسريب مطبخ</b><span class="chip sp">في الطريق</span></div><p class="muted">الأسطى حسن · هيوصل خلال 20 دقيقة</p><div class="prog"><i style="width:60%"></i></div></div>');
+}
+function companyHome(){
+ if(LIVE)return '<div class="h3"><b>طلبات العملاء المفتوحة</b></div>'+liveList('accept');
+ return ad('بدلات وأجهزة اتصال لأفراد الأمن','شركة الدرع للتوريدات · أسعار جملة','اطلب سعر',ICON.shield)+'<div class="row"><span class="chip">شركة أمن</span><span class="chip am">شركة توريد عمالة</span></div>'+
+ '<div class="stats"><div class="stat"><b>4</b><span>طلبات منشورة</span></div><div class="stat"><b>17</b><span>متقدمين جدد</span></div><div class="stat"><b>32</b><span>فرد في فريقك</span></div></div>'+
+ '<div class="two"><button class="btn" data-toast="نموذج نشر طلب حراسة (شكل فقط)">+ طلب حراسة</button><button class="btn ghost" data-toast="نموذج طلب عمالة (شكل فقط)">+ طلب عمالة</button></div>'+
+ '<div class="h3"><b>طلباتك المنشورة</b><a href="#">الكل</a></div>'+
+ job('حراسة مجمع سكني — سموحة','6 أفراد · ورديتين · 450 ج/يوم','9 متقدمين','مفتوح','')+
+ ad('تأمين طبي لفريق العمل','أقساط شهرية للشركات','اعرف أكتر','+',1)+job('عمالة تشطيب — برج العرب','12 عامل · أسبوعين · 350 ج/يوم','5 متقدمين','مفتوح','am')+
+ job('حراسة معرض — سيدي جابر','2 أفراد · شهر · 400 ج/يوم','3 متقدمين','قيد الاختيار','bl');
+}
+function job(t,d,a,st,cl){return '<div class="card"><div class="row"><b>'+t+'</b><span class="chip '+cl+' sp">'+st+'</span></div><p class="muted">'+d+'</p><div class="row" style="margin-top:8px"><span style="font-size:13px;color:var(--teal);font-weight:700">'+a+'</span><button class="btn sm ghost sp" data-toast="شكل فقط">عرض</button></div></div>'}
+function workerHome(){
+ if(LIVE)return '<div class="h3"><b>طلبات على مهنتك</b></div>'+liveList('accept')+'<div class="note">بتشوف الطلبات المفتوحة اللي على مهنتك بس.</div>';
+ return ad('أدوات كهرباء بخصم للعمال','مخزن النور · سيدي جابر','شوف العرض',ic('bolt',24))+'<div class="card"><div class="toggle"><button class="sw'+(S.online?' on':'')+'" data-online="1" aria-label="متاح"></button><div><b>'+(S.online?'متاح لاستقبال الطلبات':'غير متاح دلوقتي')+'</b><p class="muted">'+(S.online?'الطلبات القريبة بتظهرلك':'مش هتظهرلك طلبات جديدة')+'</p></div></div></div>'+
+ '<div class="stats"><div class="stat"><b>350</b><span>أرباح النهارده</span></div><div class="stat"><b>6</b><span>شغل الأسبوع</span></div><div class="stat"><b>4.8</b><span>تقييمك</span></div></div>'+
+ '<div class="h3"><b>طلبات قريبة منك</b><a href="#">الكل</a></div>'+
+ (S.online?near('سباك — تسريب مطبخ','سموحة · 1.2 كم','250 ج','jb1')+ad('تأمين إصابات العمل','اشتراك بسيط للعمال','اعرف أكتر','+',1)+near('كهربائي — تركيب إنارة','سيدي جابر · 3.4 كم','300 ج','jb2')+near('سباك — تغيير خلاط','ميامي · 5 كم','180 ج','jb3'):'<div class="card muted" style="text-align:center">فعّل "متاح" عشان تشوف الطلبات</div>')+
+ '<div class="note">الشغل بيتوزع حسب مهنتك ومنطقتك اللي سجلتها.</div>';
+}
+function near(t,d,p,id){var s=S.sent[id];return '<div class="card"><div class="row"><b>'+t+'</b><span class="sp" style="font-weight:700;color:var(--teal)">'+p+'</span></div><p class="muted">'+ICON.pin+' '+d+'</p><div class="two" style="margin-top:10px"><button class="btn sm'+(s?' ghost':'')+'" data-accept="'+id+'">'+(s?'تم القبول ✓':'اقبل الطلب')+'</button><button class="btn sm ghost" data-toast="تفاصيل الطلب (شكل فقط)">التفاصيل</button></div></div>'}
+function simple(t,d){return '<div class="card" style="text-align:center;padding:30px 16px"><b style="font-size:17px">'+t+'</b><p class="muted">'+d+'</p></div>'}
+var PLANS={company:[['أساسي',0,['حتى 3 طلبات منشورة في الشهر','ظهور عادي للمتقدمين']],['احترافي',0,['طلبات غير محدودة','أولوية في الظهور','تقرير شهري']]],
+ worker:[['عادي',0,['استقبال الطلبات القريبة','ملف شخصي']],['مميز',0,['أولوية في الطلبات','شارة "موثّق"','ظهور أعلى للشركات']]]};
+function sub(){
+ var r=S.role,pl=PLANS[r];
+ var h='<div><p class="lead" style="font-size:19px">اشتراك '+(r==='company'?'الشركات':'العمال')+'</p><p class="muted">اشتراك شهري. مفيش أسعار معروضة دلوقتي.</p></div>';
+ h+= S.pay?'<div class="paid">الدفع شغال: لازم تشترك عشان تكمل.</div>':'<div class="free">مجاني دلوقتي: كل الباقات مفتوحة من غير دفع.</div>';
+ pl.forEach(function(x,i){var cur=S.plan[r]===i;
+  h+='<div class="plan'+(cur?' cur':'')+'">'+(cur?'<span class="chip" style="position:absolute;top:12px;inset-inline-end:12px">باقتك الحالية</span>':'')+'<b style="font-size:17px">'+x[0]+'</b><div class="muted" style="margin-top:2px">'+(S.pay?'السعر هيتحدد قريب':'مفتوحة مجانًا دلوقتي')+'</div><ul>'+x[2].map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul><button class="btn sm'+(cur?' ghost':'')+'" data-plan="'+i+'">'+(cur?'باقتك الحالية':(S.pay?'اشترك':'اختار الباقة (مجاني)'))+'</button></div>'});
 
-
-  /* ---------- أيقونات ---------- */
-  var ICONS = {
-    home: '<path d="M3 11 12 3l9 8"/><path d="M6 10v10h12V10"/>',
-    shield: '<path d="M12 2 4 5v7c0 5 8 10 8 10s8-5 8-10V5l-8-3z"/>',
-    bolt: '<path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>',
-    drop: '<path d="M12 2C12 2 5 10 5 14a7 7 0 0 0 14 0c0-4-7-12-7-12z"/>',
-    sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
-    pin: '<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/>',
-    person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/>',
-    phone: '<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/>',
-    map: '<path d="M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2z"/><path d="M9 3v16M15 5v16" stroke="#fff" stroke-width="1.4" fill="none"/>',
-    check: '<circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-    xcircle: '<circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
-    saw: '<path d="M2 16 14 4l6 6-8 8z"/><path d="M11 7l6 6" stroke="#fff" stroke-width="1.6" fill="none"/>',
-    roller: '<rect x="3" y="4" width="13" height="5" rx="1"/><rect x="16" y="6" width="4" height="3" rx="1"/><rect x="17" y="9" width="2" height="3"/><rect x="15" y="12" width="6" height="9" rx="1.5"/>',
-    snow: '<path d="M11 2h2v6.2l4.4-2.6 1 1.7L14 10l4.4 2.7-1 1.7L13 11.8V18h-2v-6.2l-4.4 2.6-1-1.7L10 10 5.6 7.3l1-1.7L11 8.2z"/>',
-    grid: '<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
-    anvil: '<path d="M3 8h10l3 3h5v3h-7l-2 2v5H8v-5H3z"/>',
-    trowel: '<path d="M12 2l9 9-6 6-9-9z"/><path d="M5 14l3 3-2 2H2v-4z"/>',
-    shop: '<path d="M4 9h16l-1.5-5H5.5z"/><path d="M5 10h14v11h-5v-6h-4v6H5z"/>'
-  };
-  function icon(name, cls) {
-    var body = ICONS[name] || ICONS.pin;
-    return '<svg class="' + (cls || 'i') + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + body + '</svg>';
-  }
-
-  /* ---------- أدوات مساعدة ---------- */
-  function esc(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-  function fmt(ll) { return ll.lat.toFixed(4) + ' , ' + ll.lng.toFixed(4); }
-  function svc(id) {
-    for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].id === id) return SERVICES[i];
-    return SERVICES[0];
-  }
-  function workerFor(type) {
-    if (type === 'cleaning' && state.cleaningMode === 'dry') return DRY_SHOP;
-    return WORKERS[type] || WORKERS.home;
-  }
-
-  /* ---------- الخريطة ---------- */
-  var TILE = 256;
-  function project(lat, lng, z) {
-    var n = Math.pow(2, z) * TILE;
-    var x = (lng + 180) / 360 * n;
-    var s = Math.sin(lat * Math.PI / 180);
-    var y = (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n;
-    return { x: x, y: y };
-  }
-  function unproject(x, y, z) {
-    var n = Math.pow(2, z) * TILE;
-    var lng = x / n * 360 - 180;
-    var lat = (2 * Math.atan(Math.exp((0.5 - y / n) * 2 * Math.PI)) - Math.PI / 2) * 180 / Math.PI;
-    return { lat: lat, lng: lng };
-  }
-
-  function MapView(el, opts) {
-    this.el = el;
-    this.zoom = opts.zoom || 15;
-    this.interactive = !!opts.interactive;
-    this.marker = opts.marker || null;
-    this.extra = opts.extra || [];
-    this.onPick = opts.onPick || null;
-    var c = opts.center || DEFAULT_CENTER;
-    var p = project(c.lat, c.lng, this.zoom);
-    this.cx = p.x; this.cy = p.y;
-    el.innerHTML = '<div class="tiles"></div><div class="pins"></div><div class="attrib">© OpenStreetMap</div>';
-    this.tilesEl = el.querySelector('.tiles');
-    this.pinsEl = el.querySelector('.pins');
-    this.render();
-    if (this.interactive) this.bind();
-  }
-  MapView.prototype.size = function () {
-    return { w: this.el.clientWidth || 360, h: this.el.clientHeight || 200 };
-  };
-  MapView.prototype.render = function () {
-    var s = this.size();
-    var ox = this.cx - s.w / 2, oy = this.cy - s.h / 2;
-    var z = this.zoom, n = Math.pow(2, z);
-    var x0 = Math.floor(ox / TILE), x1 = Math.floor((ox + s.w) / TILE);
-    var y0 = Math.floor(oy / TILE), y1 = Math.floor((oy + s.h) / TILE);
-    var html = '', tx, ty, wx;
-    for (tx = x0; tx <= x1; tx++) {
-      for (ty = y0; ty <= y1; ty++) {
-        if (ty < 0 || ty >= n) continue;
-        wx = ((tx % n) + n) % n;
-        html += '<img class="tile" alt="" draggable="false" src="https://tile.openstreetmap.org/' + z + '/' + wx + '/' + ty + '.png" style="left:' + (tx * TILE - ox) + 'px;top:' + (ty * TILE - oy) + 'px">';
-      }
-    }
-    this.tilesEl.innerHTML = html;
-    var all = this.extra.slice();
-    if (this.marker) all.push({ lat: this.marker.lat, lng: this.marker.lng, kind: 'user' });
-    var pins = '', i, p, x, y;
-    for (i = 0; i < all.length; i++) {
-      p = project(all[i].lat, all[i].lng, z);
-      x = p.x - ox; y = p.y - oy;
-      if (x < -30 || y < -30 || x > s.w + 30 || y > s.h + 30) continue;
-      pins += all[i].kind === 'worker'
-        ? '<div class="pin worker" style="left:' + x + 'px;top:' + y + 'px">' + icon('person') + '</div>'
-        : '<div class="pin" style="left:' + x + 'px;top:' + y + 'px">' + icon('pin') + '</div>';
-    }
-    this.pinsEl.innerHTML = pins;
-  };
-  MapView.prototype.bind = function () {
-    var self = this, dragging = false, sx = 0, sy = 0, moved = 0, ox = 0, oy = 0;
-    this.el.addEventListener('pointerdown', function (e) {
-      dragging = true; moved = 0; sx = e.clientX; sy = e.clientY;
-      var s = self.size();
-      ox = self.cx - s.w / 2; oy = self.cy - s.h / 2;
-      if (self.el.setPointerCapture) self.el.setPointerCapture(e.pointerId);
-    });
-    this.el.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      var dx = e.clientX - sx, dy = e.clientY - sy;
-      moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
-      self.tilesEl.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
-      self.pinsEl.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
-    });
-    function finish(e) {
-      if (!dragging) return;
-      dragging = false;
-      var dx = e.clientX - sx, dy = e.clientY - sy;
-      self.tilesEl.style.transform = '';
-      self.pinsEl.style.transform = '';
-      if (moved < 8) {
-        var rect = self.el.getBoundingClientRect();
-        var ll = unproject(ox + (e.clientX - rect.left), oy + (e.clientY - rect.top), self.zoom);
-        self.marker = { lat: ll.lat, lng: ll.lng };
-        self.render();
-        if (self.onPick) self.onPick(ll);
-      } else {
-        var s = self.size();
-        self.cx = ox - dx + s.w / 2;
-        self.cy = oy - dy + s.h / 2;
-        self.render();
-      }
-    }
-    this.el.addEventListener('pointerup', finish);
-    this.el.addEventListener('pointercancel', function (e) {
-      dragging = false;
-      self.tilesEl.style.transform = '';
-      self.pinsEl.style.transform = '';
-    });
-  };
-
-  /* ---------- الشاشات ---------- */
-  function renderHome() {
-    var s = svc(state.service);
-    var dry = state.service === 'cleaning' && state.cleaningMode === 'dry';
-    var cleanRow = state.service === 'cleaning'
-      ? '<div class="row-head"><h3>مين ينفذ التنظيف؟</h3></div>' +
-        '<div class="chips">' + CLEANING_MODES.map(function (m) {
-          return '<button class="chip" data-act="cleanmode" data-id="' + m.id + '" aria-pressed="' + (m.id === state.cleaningMode) + '">' + m.label + '</button>';
-        }).join('') + '</div>' +
-        (dry ? '<div class="note">المحل بيستلم الهدوم من عنوانك ويرجّعها بعد 48 ساعة. الحساب بالقطعة في النسخة الحقيقية.</div>' : '')
-      : '';
-    app.innerHTML =
-      '<header class="topbar"><h1>اطلب خدمة</h1></header>' +
-      '<main class="page">' +
-        '<h2 class="lead">محتاج إيه النهاردة؟</h2>' +
-        '<p class="sub">اختار الخدمة والمكان، وهنبعتلك أقرب شخص متاح.</p>' +
-        '<div class="services">' + SERVICES.map(function (x) {
-          return '<button class="service" data-act="svc" data-id="' + x.id + '" aria-pressed="' + (x.id === state.service) + '">' +
-            '<span class="ic">' + icon(x.ic) + '</span><span>' + x.label + '</span></button>';
-        }).join('') + '</div>' +
-        cleanRow +
-        '<div class="seccard">' +
-          '<div class="sc-h"><span class="sc-ic">' + icon('shield') + '</span><div><b>الأمن والحماية</b>' +
-          '<span class="sc-sub">قسم منفصل لشركات الأمن</span></div></div>' +
-          '<p>شركة الأمن بتنشر طلب حراسة زي إعلان: عدد الأفراد، المكان، المدة، والشروط. وأفراد الأمن المسجلين في التطبيق بيشوفوه ويقدّموا عليه.</p>' +
-          '<button data-act="sec">ادخل قسم الأمن والحماية</button>' +
-        '</div>' +
-        '<div class="row-head"><h3>مكان الخدمة</h3><button class="link" data-act="addresses">تغيير</button></div>' +
-        '<div class="card">' +
-          '<div class="addr"><span class="ic">' + icon('pin') + '</span><div><b>' + esc(state.address.title) + '</b>' +
-          '<div class="muted" dir="auto">' + esc(state.address.details) + '</div></div></div>' +
-          '<div id="miniMap" class="map mini"></div>' +
-        '</div>' +
-        '<div class="note">الأسعار والوقت تقديرية في النسخة التجريبية، والدفع مش مفعّل لسه.</div>' +
-        '<button class="primary" data-act="submit">' + (dry ? 'اطلب دراي كلين' : 'اطلب ' + s.label) + '</button>' +
-      '</main>';
-    var el = document.getElementById('miniMap');
-    new MapView(el, { center: { lat: state.address.lat, lng: state.address.lng }, marker: { lat: state.address.lat, lng: state.address.lng }, zoom: 15 });
-    el.style.cursor = 'pointer';
-    el.addEventListener('click', openAddresses);
-  }
-
-  function renderPicker() {
-    var start = state.picked || { lat: state.address.lat, lng: state.address.lng };
-    app.innerHTML =
-      '<header class="topbar"><button class="back" data-act="home">→</button><h1>اختار مكان الخدمة</h1></header>' +
-      '<div style="display:flex;flex-direction:column;flex:1;min-height:0">' +
-        '<div id="pickMap" class="map full"></div>' +
-        '<div class="sheet">' +
-          '<b>دوس على الخريطة تحدد المكان</b>' +
-          '<div class="muted" id="coords" dir="ltr" style="text-align:right">الإحداثيات: ' + fmt(start) + '</div>' +
-          '<div class="tiny">في النسخة التجريبية العنوان بيظهر كإحداثيات. لما نربط خدمة زي Google Maps هنحوّلها لعنوان مكتوب.</div>' +
-          '<div class="btns"><button class="primary" data-act="confirm">تأكيد المكان</button>' +
-          '<button class="ghost" data-act="reset">الأساسي</button></div>' +
-        '</div>' +
-      '</div>';
-    mapView = new MapView(document.getElementById('pickMap'), {
-      center: start, marker: start, interactive: true, zoom: 15,
-      onPick: function (ll) {
-        state.picked = ll;
-        document.getElementById('coords').textContent = 'الإحداثيات: ' + fmt(ll);
-      }
-    });
-  }
-
-  function renderTracking() {
-    var s = svc(state.service);
-    var st = state.status, done = st === 4;
-    var sts = (state.service === 'cleaning' && state.cleaningMode === 'dry') ? STATUSES_DRY : STATUSES;
-    var cls = st === 0 ? 't-search' : (done ? 't-done' : 't-active');
-    var extra = [];
-    if (state.worker && !done) extra.push({ lat: state.workerPos.lat, lng: state.workerPos.lng, kind: 'worker' });
-    var timeline = sts.map(function (label, i) {
-      var c = 'timeline-row' ;
-      var klass = (i <= st ? ' on' : '') + (i === st ? ' now' : '');
-      return '<li class="' + klass.trim() + '"><span class="dot"></span><span>' + label + '</span></li>';
-    }).join('');
-    app.innerHTML =
-      '<header class="topbar"><button class="back" data-act="home">→</button><h1>طلب ' + esc(state.id || '') + '</h1></header>' +
-      '<main class="page">' +
-        '<div class="statusbar ' + cls + '">' +
-          (done ? '<span class="ok">' + icon('check') + '</span>' : '<span class="sp"></span>') +
-          '<div><b>' + sts[st] + '</b>' +
-          '<div class="muted">' + (done ? 'شكراً لاستخدامك التطبيق' : 'الوقت المتوقع: 8 دقايق') + '</div></div>' +
-        '</div>' +
-        '<div id="trackMap" class="map tall"></div>' +
-        (state.worker ? workerCard(state.worker) : '') +
-        '<div class="card"><b style="font-size:14px">حالة الطلب</b><ul class="timeline">' + timeline + '</ul></div>' +
-        '<div class="card srvrow"><span class="ic">' + icon(s.ic) + '</span><div><b style="font-size:14px">' + (state.service === 'cleaning' && state.cleaningMode === 'dry' ? 'دراي كلين' : s.label) + '</b>' +
-          '<div class="muted">' + esc(state.address.title) + ' - ' + esc(state.address.details) + '</div></div></div>' +
-        (state.service === 'cleaning' && state.cleaningMode === 'dry' ? '<div class="note">المحل بيستلم الهدوم من العنوان ده ويرجّعها بعد 48 ساعة.</div>' : '') +
-        (done ? ratingBlock() : cancelBlock(st)) +
-      '</main>';
-    new MapView(document.getElementById('trackMap'), {
-      center: { lat: state.address.lat, lng: state.address.lng },
-      marker: { lat: state.address.lat, lng: state.address.lng },
-      extra: extra, zoom: 14
-    });
-  }
-
-  function workerCard(w) {
-    return '<div class="card worker">' +
-      '<div class="av">' + icon(w.shop ? 'shop' : 'person') + '</div>' +
-      '<div><div class="name">' + w.name + '</div>' +
-      '<div class="muted">' + w.job + '</div>' +
-      '<div class="stars">★ ' + w.rating + ' - ' + w.jobs + ' طلب مكتمل</div></div>' +
-      '<button class="call" data-act="call" aria-label="اتصال">' + icon('phone') + '</button></div>';
-  }
-
-  function cancelBlock(st) {
-    if (st === 3) {
-      return '<button class="ghost red" disabled style="opacity:.6">مش ممكن الإلغاء بعد بدء التنفيذ</button>';
-    }
-    return '<button class="ghost red" data-act="cancel">إلغاء الطلب</button>';
-  }
-
-  function ratingBlock() {
-    var stars = '';
-    for (var i = 1; i <= 5; i++) {
-      stars += '<button data-act="rate" data-n="' + i + '">' + (i <= state.rating ? '★' : '☆') + '</button>';
-    }
-    return '<div><b style="font-size:14px">قيّم الخدمة</b><div class="rating">' + stars + '</div>' +
-      '<button class="primary" style="width:100%" data-act="finish">إنهاء الطلب</button></div>';
-  }
-
-  function renderCancelled() {
-    app.innerHTML =
-      '<header class="topbar"><h1>الطلب</h1></header>' +
-      '<div class="center">' +
-        '<div style="font-size:44px;color:#9aa0a6">' + icon('xcircle') + '</div>' +
-        '<h2 style="font-size:17px;margin:10px 0">تم إلغاء الطلب</h2>' +
-        '<p class="muted">لو حبيت تطلب تاني، ارجع للرئيسية.</p>' +
-        '<button class="ghost" data-act="home" style="margin-top:8px">رجوع للرئيسية</button>' +
-      '</div>';
-  }
-
-  /* ---------- قسم الأمن والحماية ---------- */
-  var SEC_TYPES = [
-    { id: 'building', label: 'حراسة مبنى' },
-    { id: 'event', label: 'تأمين فعالية' },
-    { id: 'personal', label: 'حماية شخصية' },
-    { id: 'site', label: 'موقع إنشاءات' },
-    { id: 'store', label: 'متجر أو مول' }
-  ];
-  var COMPANY = { name: 'شركة الحصن للأمن' };
-  var SEC_REQUESTS = [
-    { id: 'SEC-218', mine: true, company: COMPANY.name, type: 'building', title: 'حراسة مبنى سكني 12 دور',
-      place: 'البيت - شارع 25، سموحة، الإسكندرية', people: 3, days: 14, hours: 12, pay: 450, open: true, posted: 'من يومين',
-      cond: 'خبرة سنتين على الأقل، السن من 25 لـ 40، وأولوية لسكان الإسكندرية.',
-      applicants: [{ name: 'أحمد فتحي', rate: 4.9, years: 4 }, { name: 'سيد إبراهيم', rate: 4.6, years: 3 }] },
-    { id: 'SEC-219', mine: true, company: COMPANY.name, type: 'event', title: 'تأمين فعالية شركة',
-      place: 'الشغل - طريق الحرية، سيدي جابر، الإسكندرية', people: 6, days: 1, hours: 8, pay: 600, open: false, posted: 'من 5 أيام',
-      cond: 'لبس رسمي أسود، خبرة في تأمين الفعاليات، والتجمع قبل الموعد بساعة.',
-      applicants: [{ name: 'كريم دهب', rate: 4.5, years: 2 }, { name: 'رجب المبلّط', rate: 4.6, years: 3 }, { name: 'عبده الحداد', rate: 4.7, years: 5 }] },
-    { id: 'SEC-231', mine: false, company: 'شركة النسر للأمن', type: 'event', title: 'تأمين فعالية شركة',
-      place: 'سيدي جابر، الإسكندرية', people: 6, days: 1, hours: 8, pay: 600, open: true, posted: 'من 3 ساعات',
-      cond: 'لبس رسمي أسود، خبرة في تأمين الفعاليات، والتجمع قبل الموعد بساعة.', applicants: [{}, {}, {}, {}] },
-    { id: 'SEC-232', mine: false, company: 'مجموعة حورس للأمن', type: 'store', title: 'أمن متجر في مول',
-      place: 'سموحة، الإسكندرية', people: 2, days: 30, hours: 12, pay: 400, open: true, posted: 'من يوم',
-      cond: 'مؤهل متوسط، توفر ورديات ليلية، وحسن المظهر.', applicants: [{}, {}, {}, {}, {}, {}, {}] },
-    { id: 'SEC-233', mine: false, company: 'شركة الرصد للأمن', type: 'personal', title: 'حماية شخصية لرجل أعمال',
-      place: 'العطارين، الإسكندرية', people: 1, days: 7, hours: 12, pay: 900, open: true, posted: 'من 5 ساعات',
-      cond: 'خبرة 5 سنين في الحماية الشخصية، رخصة قيادة، ومهارات دفاع.', applicants: [{}, {}] }
-  ];
-  var secSeq = 240;
-
-  function secTypeLabel(id) {
-    for (var i = 0; i < SEC_TYPES.length; i++) if (SEC_TYPES[i].id === id) return SEC_TYPES[i].label;
-    return SEC_TYPES[0].label;
-  }
-  function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-
-  function renderSec() {
-    var company = state.secRole === 'company';
-    var list = SEC_REQUESTS.filter(function (r) { return company ? r.mine : r.open; });
-    var body = list.length
-      ? list.map(function (r) { return adCard(r, !company); }).join('')
-      : '<div class="card"><div class="muted">' + (company ? 'لسه مفيش طلبات منشورة من شركتك.' : 'مفيش طلبات مفتوحة دلوقتي.') + '</div></div>';
-    app.innerHTML =
-      '<header class="topbar"><button class="back" data-act="home">→</button><h1>الأمن والحماية</h1></header>' +
-      '<main class="page">' +
-        '<div class="note">قسم منفصل لشركات الأمن. الشركة بتنشر طلب حراسة زي إعلان، وأفراد الأمن المسجلين في التطبيق بيشوفوه ويقدّموا عليه.</div>' +
-        '<div class="seg">' +
-          '<button data-act="role" data-id="company" aria-pressed="' + company + '">شركة أمن</button>' +
-          '<button data-act="role" data-id="guard" aria-pressed="' + (!company) + '">فرد أمن</button>' +
-        '</div>' +
-        '<div><h2 class="lead">' + (company ? 'طلبات شركتك' : 'طلبات متاحة') + '</h2>' +
-        '<p class="sub">' + (company ? esc(COMPANY.name) + ' · ' + list.length + ' طلب منشور' : 'طلبات منشورة من شركات الأمن، والتقديم عليها') + '</p></div>' +
-        body +
-        (company ? '<button class="primary" data-act="secnew">انشر طلب حراسة جديد</button>' : '') +
-        '<div class="tiny">دي نسخة عرض: التقديم مش بيوصل لحد، والطلبات بتضيع لو عملت تحديث للصفحة.</div>' +
-      '</main>';
-  }
-
-  function adCard(r, guard, plain) {
-    var badge = r.open ? '<span class="badge open">مفتوح</span>' : '<span class="badge closed">مقفول</span>';
-    var applied = !!state.applied[r.id];
-    var foot = '';
-    if (guard && r.mine) {
-      foot = '<div class="ad-f"><span class="tiny">طلب شركتك · بيتشاف لأفراد الأمن</span>' +
-        '<button class="btn-sm" disabled>طلبك</button></div>';
-    } else if (guard) {
-      foot = '<div class="ad-f"><span class="tiny">' + esc(r.company) + ' · ' + r.applicants.length + ' متقدم</span>' +
-        '<button class="btn-sm" data-act="secapply" data-id="' + r.id + '"' + (applied ? ' disabled' : '') + '>' + (applied ? 'تم التقديم ✓' : 'قدّم على الطلب') + '</button></div>';
-    } else if (!plain) {
-      foot = '<div class="ad-f"><span class="tiny">' + r.applicants.length + ' متقدم · ' + esc(r.posted) + '</span>' +
-        '<button class="link" data-act="secdetail" data-id="' + r.id + '">التفاصيل</button></div>';
-    }
-    return '<div class="ad">' +
-      '<div class="ad-h"><b>' + esc(r.title) + '</b>' + badge + '</div>' +
-      '<div class="tiny">' + secTypeLabel(r.type) + ' · ' + esc(r.company) + '</div>' +
-      '<div class="meta">' +
-        '<div><b>' + r.people + '</b>عدد الأفراد</div>' +
-        '<div><b>' + r.days + '</b>عدد الأيام</div>' +
-        '<div><b>' + r.hours + ' ساعة</b>الوردية</div>' +
-        '<div><b>' + money(r.pay) + ' ج.م</b>أجر الفرد في اليوم</div>' +
-      '</div>' +
-      '<div class="place">' + icon('pin') + '<span>' + esc(r.place) + '</span></div>' +
-      '<div class="cond">' + esc(r.cond) + '</div>' +
-      foot +
-    '</div>';
-  }
-
-  function renderSecForm() {
-    var f = state.secForm;
-    app.innerHTML =
-      '<header class="topbar"><button class="back" data-act="secback">→</button><h1>طلب حراسة جديد</h1></header>' +
-      '<main class="page">' +
-        '<p class="sub">اكتب تفاصيل الطلب، وبعد النشر أفراد الأمن المسجلين هيشوفوه ويقدّموا عليه.</p>' +
-        '<div class="field"><label>نوع الحراسة</label><div class="chips">' +
-          SEC_TYPES.map(function (t) {
-            return '<button class="chip" data-act="sectype" data-id="' + t.id + '" aria-pressed="' + (t.id === f.type) + '">' + t.label + '</button>';
-          }).join('') + '</div></div>' +
-        '<div class="field"><label for="f-title">عنوان الطلب</label>' +
-          '<input id="f-title" type="text" placeholder="مثال: حراسة مبنى سكني 12 دور" value="' + esc(f.title) + '"></div>' +
-        '<div class="grid2">' +
-          '<div class="field"><label for="f-people">عدد الأفراد</label><input id="f-people" type="number" min="1" max="200" inputmode="numeric" value="' + esc(f.people) + '"></div>' +
-          '<div class="field"><label for="f-days">عدد الأيام</label><input id="f-days" type="number" min="1" max="365" inputmode="numeric" value="' + esc(f.days) + '"></div>' +
-        '</div>' +
-        '<div class="field"><label>ساعات الوردية</label><div class="chips">' +
-          [8, 12, 24].map(function (h) {
-            return '<button class="chip" data-act="sechours" data-id="' + h + '" aria-pressed="' + (h === f.hours) + '">' + h + ' ساعة</button>';
-          }).join('') + '</div></div>' +
-        '<div class="field"><label for="f-addr">المكان</label><select id="f-addr">' +
-          ADDRESSES.map(function (a, i) {
-            return '<option value="' + i + '"' + (i === +f.addr ? ' selected' : '') + '>' + esc(a.title) + ' - ' + esc(a.details) + '</option>';
-          }).join('') + '</select><span class="hint">في النسخة الحقيقية تقدر تحدد مكان تاني على الخريطة.</span></div>' +
-        '<div class="field"><label for="f-pay">أجر الفرد في اليوم (جنيه)</label><input id="f-pay" type="number" min="100" max="5000" step="50" inputmode="numeric" value="' + esc(f.pay) + '"></div>' +
-        '<div class="field"><label for="f-cond">الشروط</label><textarea id="f-cond" placeholder="الخبرة، السن، اللبس، وأي شروط تانية">' + esc(f.cond) + '</textarea></div>' +
-        '<button class="primary" data-act="secpub">انشر الطلب</button>' +
-        '<div class="tiny">الطلب بيتنشر على طول في نسخة العرض. في النسخة الحقيقية بيتنشر بعد مراجعة الشركة.</div>' +
-      '</main>';
-  }
-
-  function captureSecForm() {
-    var f = state.secForm, el;
-    el = document.getElementById('f-title'); if (el) f.title = el.value;
-    el = document.getElementById('f-people'); if (el) f.people = el.value;
-    el = document.getElementById('f-days'); if (el) f.days = el.value;
-    el = document.getElementById('f-addr'); if (el) f.addr = el.value;
-    el = document.getElementById('f-pay'); if (el) f.pay = el.value;
-    el = document.getElementById('f-cond'); if (el) f.cond = el.value;
-  }
-
-  function publishSecRequest() {
-    captureSecForm();
-    var f = state.secForm;
-    var people = parseInt(f.people, 10), days = parseInt(f.days, 10), pay = parseInt(f.pay, 10);
-    if (!(people >= 1 && people <= 200)) { toast('اكتب عدد الأفراد (من 1 لـ 200)'); return; }
-    if (!(days >= 1 && days <= 365)) { toast('اكتب مدة الطلب بالأيام (من 1 لـ 365)'); return; }
-    if (!(pay >= 100 && pay <= 5000)) { toast('اكتب أجر يومي بين 100 و 5000 جنيه'); return; }
-    var a = ADDRESSES[+f.addr] || ADDRESSES[0];
-    secSeq += 1;
-    SEC_REQUESTS.unshift({
-      id: 'SEC-' + secSeq, mine: true, company: COMPANY.name, type: f.type,
-      title: String(f.title || '').trim() || (secTypeLabel(f.type) + ' - ' + a.title),
-      place: a.title + ' - ' + a.details, people: people, days: days, hours: f.hours, pay: pay,
-      cond: String(f.cond || '').trim() || 'مفيش شروط إضافية.', open: true, posted: 'دلوقتي', applicants: []
-    });
-    state.secForm = { type: 'building', title: '', people: '2', days: '7', hours: 12, addr: 0, pay: '450', cond: '' };
-    state.screen = 'sec';
-    state.secRole = 'company';
-    render();
-    toast('تم نشر الطلب، هيظهر لأفراد الأمن المسجلين');
-  }
-
-  function findRequest(id) {
-    for (var i = 0; i < SEC_REQUESTS.length; i++) if (SEC_REQUESTS[i].id === id) return SEC_REQUESTS[i];
-    return null;
-  }
-
-  function renderSecDetail(id) {
-    var r = findRequest(id);
-    if (!r) { state.screen = 'sec'; return renderSec(); }
-    var apps = r.applicants.length
-      ? r.applicants.map(function (a) {
-          return '<div class="appl"><div class="av sm">' + icon('person') + '</div><div style="flex:1">' +
-            '<div class="name">' + esc(a.name || 'متقدم') + '</div>' +
-            '<div class="stars">' + (a.rate ? '★ ' + a.rate + ' · خبرة ' + a.years + ' سنين' : 'فرد أمن مسجل') + '</div></div>' +
-            '<button class="btn-sm ghost-sm" data-act="seccall" data-id="' + r.id + '">تواصل</button></div>';
-        }).join('')
-      : '<div class="muted">لسه محدش قدّم على الطلب.</div>';
-    app.innerHTML =
-      '<header class="topbar"><button class="back" data-act="secback">→</button><h1>' + esc(r.id) + '</h1></header>' +
-      '<main class="page">' +
-        adCard(r, false, true) +
-        '<div class="card"><b style="font-size:14px">المتقدمين (' + r.applicants.length + ')</b>' + apps + '</div>' +
-        '<button class="' + (r.open ? 'ghost red' : 'ghost') + '" data-act="sectoggle" data-id="' + r.id + '">' + (r.open ? 'إغلاق الطلب' : 'إعادة فتح الطلب') + '</button>' +
-        '<div class="tiny">القبول والتواصل في النسخة الحقيقية بيتبعت للفرد، والطلب المقفول بيتمسح من الطلبات المتاحة.</div>' +
-      '</main>';
-  }
-
-  function applyTo(id) {
-    if (state.applied[id]) return;
-    var r = findRequest(id);
-    if (!r || !r.open) return;
-    state.applied[id] = true;
-    r.applicants.push({ name: 'أنت (فرد أمن)', rate: 4.8, years: 2 });
-    renderSec();
-    toast('تم التقديم. الشركة هتشوف طلبك في المتقدمين');
-  }
-
-  /* ---------- النوافذ ---------- */
-  function openAddresses() {
-    var box = document.createElement('div');
-    box.className = 'modal';
-    box.innerHTML = '<div class="box"><h3>مكان الخدمة</h3>' +
-      ADDRESSES.map(function (a, i) {
-        return '<button class="opt" data-act="pickaddr" data-i="' + i + '">' +
-          '<span class="ic">' + icon('pin') + '</span><span><b>' + a.title + '</b><span class="muted">' + a.details + '</span></span></button>';
-      }).join('') +
-      '<button class="opt" data-act="pickmap"><span class="ic">' + icon('map') + '</span><span><b>اختار مكان على الخريطة</b>' +
-      '<span class="muted">تحرك على الخريطة ودوس على المكان</span></span></button></div>';
-    document.body.appendChild(box);
-    box.addEventListener('click', function (e) {
-      if (e.target === box) closeModal();
-    });
-  }
-
-  function openCancel() {
-    var box = document.createElement('div');
-    box.className = 'modal';
-    box.innerHTML = '<div class="box"><h3>إلغاء الطلب؟</h3>' +
-      '<div class="opt" style="border-top:0"><span class="muted">لو ألغيت الطلب، هتضطر تطلب من جديد.</span></div>' +
-      '<div style="display:flex;gap:10px;padding:10px 16px 4px">' +
-      '<button class="primary" style="flex:1" data-act="docancel">إلغاء الطلب</button>' +
-      '<button class="ghost" style="flex:1" data-act="closemodal">رجوع</button></div></div>';
-    document.body.appendChild(box);
-    box.addEventListener('click', function (e) {
-      if (e.target === box) closeModal();
-    });
-  }
-
-  function closeModal() {
-    var m = document.querySelector('.modal');
-    if (m) m.remove();
-  }
-
-  function toast(msg) {
-    var t = document.createElement('div');
-    t.className = 'toast on';
-    t.textContent = msg;
-    document.body.appendChild(t);
-    setTimeout(function () { t.classList.remove('on'); }, 2200);
-    setTimeout(function () { t.remove(); }, 2600);
-  }
-
-  /* ---------- منطق الطلب ---------- */
-  function startRequest() {
-    state.id = 'REQ-' + String(Date.now()).slice(-5);
-    state.status = 0;
-    state.worker = null;
-    state.workerPos = null;
-    state.rating = 0;
-    state.cancelled = false;
-    state.screen = 'tracking';
-    render();
-    stopTimer();
-    state.timer = setInterval(function () { advance(); }, 4000);
-  }
-
-  function advance() {
-    if (state.status >= 4) { stopTimer(); return; }
-    state.status += 1;
-    if (state.status === 1) {
-      state.worker = workerFor(state.service);
-      state.workerPos = { lat: state.address.lat + 0.012, lng: state.address.lng + 0.010 };
-    }
-    if (state.status === 3) {
-      state.workerPos = { lat: state.address.lat, lng: state.address.lng };
-    }
-    if (state.status === 4) stopTimer();
-    if (state.screen === 'tracking') renderTracking();
-  }
-
-  function stopTimer() {
-    if (state.timer) { clearInterval(state.timer); state.timer = null; }
-  }
-
-  function render() {
-    if (state.cancelled) return renderCancelled();
-    if (state.screen === 'picker') return renderPicker();
-    if (state.screen === 'tracking') return renderTracking();
-    if (state.screen === 'sec') return renderSec();
-    if (state.screen === 'secform') return renderSecForm();
-    if (state.screen === 'secdetail') return renderSecDetail(state.secId);
-    return renderHome();
-  }
-
-  /* ---------- الأحداث ---------- */
-  document.addEventListener('click', function (e) {
-    var el = e.target.closest ? e.target.closest('[data-act]') : null;
-    if (!el) return;
-    var act = el.getAttribute('data-act');
-    if (act === 'svc') {
-      state.service = el.getAttribute('data-id');
-      renderHome();
-    } else if (act === 'addresses') {
-      openAddresses();
-    } else if (act === 'submit') {
-      startRequest();
-    } else if (act === 'home') {
-      stopTimer();
-      state.screen = 'home';
-      state.cancelled = false;
-      state.picked = null;
-      render();
-    } else if (act === 'confirm') {
-      var p = state.picked || { lat: state.address.lat, lng: state.address.lng };
-      state.address = { title: 'موقع على الخريطة', details: fmt(p), lat: p.lat, lng: p.lng };
-      state.picked = null;
-      state.screen = 'home';
-      render();
-    } else if (act === 'reset') {
-      state.picked = { lat: DEFAULT_CENTER.lat, lng: DEFAULT_CENTER.lng };
-      renderPicker();
-    } else if (act === 'pickaddr') {
-      state.address = ADDRESSES[+el.getAttribute('data-i')];
-      closeModal();
-      renderHome();
-    } else if (act === 'pickmap') {
-      closeModal();
-      state.screen = 'picker';
-      state.picked = null;
-      render();
-    } else if (act === 'cancel') {
-      openCancel();
-    } else if (act === 'docancel') {
-      closeModal();
-      stopTimer();
-      state.cancelled = true;
-      render();
-    } else if (act === 'closemodal') {
-      closeModal();
-    } else if (act === 'rate') {
-      state.rating = +el.getAttribute('data-n');
-      renderTracking();
-    } else if (act === 'finish') {
-      if (state.rating === 0) { toast('اختار عدد النجوم الأول'); return; }
-      toast('شكراً لتقييمك (' + state.rating + ' من 5)');
-      state.screen = 'home';
-      render();
-    } else if (act === 'call') {
-      toast('في النسخة الحقيقية هنا هيتم الاتصال بـ ' + (state.worker ? state.worker.phone : ''));
-    } else if (act === 'cleanmode') {
-      state.cleaningMode = el.getAttribute('data-id');
-      renderHome();
-    } else if (act === 'sec') {
-      state.screen = 'sec';
-      render();
-    } else if (act === 'role') {
-      state.secRole = el.getAttribute('data-id');
-      renderSec();
-    } else if (act === 'secnew') {
-      state.screen = 'secform';
-      render();
-    } else if (act === 'secback') {
-      state.screen = 'sec';
-      render();
-    } else if (act === 'sectype') {
-      captureSecForm();
-      state.secForm.type = el.getAttribute('data-id');
-      renderSecForm();
-    } else if (act === 'sechours') {
-      captureSecForm();
-      state.secForm.hours = +el.getAttribute('data-id');
-      renderSecForm();
-    } else if (act === 'secpub') {
-      publishSecRequest();
-    } else if (act === 'secdetail') {
-      state.secId = el.getAttribute('data-id');
-      state.screen = 'secdetail';
-      render();
-    } else if (act === 'secapply') {
-      applyTo(el.getAttribute('data-id'));
-    } else if (act === 'sectoggle') {
-      var rq = findRequest(el.getAttribute('data-id'));
-      if (rq) {
-        rq.open = !rq.open;
-        toast(rq.open ? 'الطلب رجع مفتوح' : 'الطلب اتقفل، مش هيظهر في الطلبات المتاحة');
-      }
-      renderSecDetail(el.getAttribute('data-id'));
-    } else if (act === 'seccall') {
-      toast('في النسخة الحقيقية هنا هيتم التواصل مع المتقدم');
-    }
-  });
-
-  /* واجهة للاختبار الآلي، مش مستخدمة في الواجهة */
-  window.APP = {
-    state: state, render: render, advance: advance, requests: SEC_REQUESTS,
-    selectService: function (id) { state.service = id; renderHome(); },
-    setCleaning: function (id) { state.cleaningMode = id; renderHome(); },
-    submit: startRequest, openPicker: function () { state.screen = 'picker'; render(); },
-    pick: function (lat, lng) { state.picked = { lat: lat, lng: lng }; state.address = { title: 'موقع على الخريطة', details: fmt(state.picked), lat: lat, lng: lng }; state.picked = null; state.screen = 'home'; render(); },
-    goHome: function () { stopTimer(); state.screen = 'home'; state.cancelled = false; render(); },
-    openSecurity: function () { state.screen = 'sec'; render(); },
-    setRole: function (id) { state.secRole = id; renderSec(); },
-    apply: applyTo,
-    publish: function (p) {
-      var f = state.secForm;
-      if (p) for (var k in p) if (Object.prototype.hasOwnProperty.call(p, k)) f[k] = p[k];
-      state.screen = 'secform';
-      renderSecForm();
-      publishSecRequest();
-    }
-  };
-
-  render();
+ return h}
+var ADS={
+ sec:{t:'الأمن والحماية',d:'عروض شركات الأمن والحراسة',ico:'shield',l:[
+  ['شركة الدرع للحراسات','حراسة منشآت ومجمعات سكنية بأفراد مدربين وموثّقين','اطلب عرض'],
+  ['حصن للأمن والسلامة','كاميرات مراقبة وأنظمة إنذار مع دورية حراسة','اطلب عرض'],
+  ['النسر للخدمات الأمنية','حراسة فعاليات ومعارض ومحلات تجارية','اطلب عرض'],
+  ['الأمان بلس','تأمين مواقع البناء والمخازن ورديات ليلية','اطلب عرض']]},
+ lab:{t:'العمالة',d:'عروض شركات توريد العمالة',ico:'people',l:[
+  ['المهارة لتوريد العمالة','عمال تشطيب وبناء بالأسبوع أو بالشهر','اطلب عرض'],
+  ['سواعد للتشغيل','عمالة مؤقتة ومواسم لمصانع ومخازن','اطلب عرض'],
+  ['البناء الحديث','عمالة فنية: سباكين وكهربائيين ونجارين','اطلب عرض'],
+  ['نظافة بلس','عمال نظافة وصيانة للمباني والشركات','اطلب عرض']]}};
+function adsPage(k){var o=ADS[k];
+ return '<button class="btn ghost sm" data-tab="home" style="align-self:flex-start">› رجوع</button><div><p class="lead" style="font-size:19px">'+o.t+'</p><p class="muted">'+o.d+'. إعلانات تجريبية لشركات وهمية.</p></div>'+
+  o.l.map(function(x,i){return ad(x[0],x[1],x[2],ICON[o.ico],i%2)}).join('')+'<div class="note">الشركات هتقدر تنشر إعلاناتها هنا بعد ربط حسابات الشركات.</div>'}
+function other(){
+ var r=S.role,t=S.tab;
+ if(t==='sec'||t==='lab')return adsPage(t);
+ if(t==='sub')return sub();
+ if(LIVE&&t==='acct')return liveAcct();
+ if(t==='acct')return '<div class="card"><div class="row"><span class="avatar" style="background:var(--teal);color:#fff;width:52px;height:52px;font-size:20px">'+{client:'م',company:'ن',worker:'أ'}[r]+'</span><div><b>'+{client:'محمد',company:'شركة النور للأمن',worker:'أحمد'}[r]+'</b><p class="muted">حساب '+NAME[r]+' · الإسكندرية</p></div></div></div><div class="card"><p class="muted">المحافظة، المنطقة، العنوان، الموبايل</p></div><div class="note">نوع الحساب مقفول بعد التسجيل.</div>'+(LIVE?'<button class="btn ghost" data-logout="1">تسجيل الخروج</button>':'');
+ if(LIVE&&t==='orders')return liveOrders();
+ if(t==='orders')return simple({client:'طلباتي',company:'طلباتك المنشورة',worker:'شغلك الحالي والسابق'}[r],'هنا بتظهر الحالة والتفاصيل (شاشة لسه هنصممها)');
+ if(t==='apps')return simple('المتقدمين','أفراد الأمن والعمال اللي قدّموا على طلباتك (شاشة لسه هنصممها)');
+ return simple('أرباحي','ملخص اليومية والأسبوع (شاشة لسه هنصممها)');
+}
+function render(){
+ if(!S.role){app.innerHTML=S.login?loginScr():S.reg?reg():entry();fillAreas();return}
+ var body=S.tab==='home'?{client:clientHome,company:companyHome,worker:workerHome}[S.role]():other();
+ app.innerHTML=topbar()+'<div class="page">'+body+'</div>'+tabs();
+}
+app.addEventListener('change',function(e){var t=e.target;if(t.matches&&t.matches('[data-f=governorate]'))fillAreas();else if(t.matches&&t.matches('select[data-f=area]'))toggleOther()});
+app.addEventListener('click',function(e){
+ if(e.target.closest('[data-login]')){e.preventDefault();S.login=1;S.reg=null;render();window.scrollTo(0,0);return}
+ if(e.target.closest('[data-back]')){e.preventDefault();S.login=0;S.reg=null;render();window.scrollTo(0,0);return}
+ var lr=e.target.closest('[data-lrole]');if(lr){S.lrole=lr.getAttribute('data-lrole');render();return}
+ if(e.target.closest('[data-logout]')){logout();return}
+ if(e.target.closest('[data-newreq]')){newReq();return}
+ var ac=e.target.closest('[data-acc]');if(ac){acceptReq(ac.getAttribute('data-acc'));return}
+ var en=e.target.closest('[data-enter]');if(en){if(LIVE){doAuth(en.getAttribute('data-mode'),en.getAttribute('data-enter'),en);return}S.role=en.getAttribute('data-enter');S.tab='home';S.login=0;S.reg=null;render();window.scrollTo(0,0);return}
+ var el=e.target.closest('[data-pay],[data-plan],[data-role],[data-tab],[data-online],[data-accept],[data-toast]');if(!el)return;
+ if(el.hasAttribute('data-role')){S.reg=el.getAttribute('data-role')||null;render();window.scrollTo(0,0);return}
+ if(el.hasAttribute('data-tab')){S.tab=el.getAttribute('data-tab');render();window.scrollTo(0,0);return}
+ if(el.hasAttribute('data-plan')){var pi=+el.getAttribute('data-plan');if(S.plan[S.role]!==pi){S.plan[S.role]=pi;render();toast(S.pay?'الدفع الفعلي لسه مش متوصل (تجربة)':'تم تفعيل الباقة مجانًا (تجربة)')}return}
+ if(el.hasAttribute('data-online')){S.online=!S.online;render();return}
+ if(el.hasAttribute('data-accept')){S.sent[el.getAttribute('data-accept')]=1;render();toast('تم قبول الطلب (تجربة فقط)');return}
+ if(el.hasAttribute('data-toast'))toast(el.getAttribute('data-toast'));
+});
+var h=(location.hash||'').replace('#','').split('/');
+if(NAME[h[0]]){S.role=h[0];S.tab=h[1]||'home';if(h[2]==='pay')S.pay=true}
+if(h[0]==='login')S.login=1;if(h[0]==='reg'&&NAME[h[1]])S.reg=h[1];
+if(LIVE)setInterval(loadReqs,6000);
+window.APP={S:S,render:render};
+render();
 })();
 </script>
 </body>
