@@ -795,6 +795,10 @@ var TABS={
  company:[['home','build','الرئيسية'],['orders','clip','طلباتي'],['apps','users','إعلاناتي'],['sub','star','اشتراكي'],['acct','user','حسابي']],
  worker:[['home','home','الرئيسية'],['orders','saw','شغلي'],['money','wallet','أرباحي'],['sub','star','اشتراكي'],['acct','user','حسابي']]
 };
+function LOGOW(w){var i=LOGO(200).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');return '<svg width="'+w+'" height="'+Math.round(w*1.4)+'" viewBox="0 0 200 280" aria-label="الأمين Al Ameen"><circle cx="100" cy="100" r="99" fill="#fff"/><g transform="translate(100 100) scale(.94) translate(-100 -100)">'+i+'</g><text x="100" y="228" text-anchor="middle" font-size="46" font-weight="700" fill="#fff" font-family="Segoe UI,Tahoma,Arial,sans-serif">الأمين</text><text x="100" y="268" text-anchor="middle" font-size="25" font-weight="700" fill="#fbbf24" letter-spacing="7" font-family="Segoe UI,Arial,sans-serif">AL AMEEN</text></svg>'}
+function IS_WEB(){return /^https?:/.test(location.protocol)&&!/; wv\)|Version\/[\d.]+ Chrome.*Mobile.*wv/.test(navigator.userAgent)}
+var APK_URL='https://github.com/omar22519/Elameen-app/releases/latest/download/AlAmeen.apk';
+function dlCard(){if(!IS_WEB())return '';return '<div class="card" style="border:1px solid var(--teal)"><div class="row"><b>حمّل تطبيق الأمين للأندرويد</b></div><a class="btn" href="'+APK_URL+'" style="display:block;text-align:center;text-decoration:none;margin-top:8px">تحميل التطبيق (APK)</a><p class="muted" style="font-size:12px">للأندرويد بس. بعد التحميل افتح الملف، ولو ظهرت رسالة امنع/اسمح، فعّل "السماح بالتثبيت من مصادر غير معروفة" لمتصفحك من الإعدادات، وبعدين كمّل التثبيت.</p></div>'}
 function LOGO(z){return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 200 200" aria-label="الأمين"><circle cx="100" cy="100" r="92" fill="#0F6E5C"/><circle cx="100" cy="100" r="76" fill="none" stroke="#f59e0b" stroke-width="6"/><g transform="translate(100 100) scale(.86) translate(-100 -100)"><path d="M100 44 L158 92 V150 H42 V92 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><path d="M78 104 L95 121 L124 86" fill="none" stroke="#0F6E5C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><rect x="124" y="50" width="12" height="26" fill="#fff"/></g></svg>'}
 var SB={url:"https://jflkxdekwsbxilqqoqrm.supabase.co",key:"sb_publishable_q7aGCiXP6JC3Epzu1R5Rlw_hkP3XGQi"};
 var LIVE=!!(SB.url&&SB.key);
@@ -893,17 +897,17 @@ function $(h){return h}
 function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},1800)}
 
 function entry(){
- return '<div class="hero"><div class="logo">'+LOGO(86)+'</div><h2>الأمين</h2><div style="font-size:17px;font-weight:600;letter-spacing:1px;direction:ltr;margin:0 0 6px;opacity:.95">Al Ameen</div><p>حرفيين وعمالة وأمن في مكان واحد</p></div>'+
- '<div class="page" style="padding-bottom:24px">'+
+ return '<div class="hero"><div style="margin:0 auto 8px;line-height:0">'+LOGOW(150)+'</div><p>حرفيين وعمالة وأمن في مكان واحد</p></div>'+
+ '<div class="page" style="padding-bottom:24px">'+dlCard()+
  '<div><p class="lead" style="color:var(--ink);font-size:19px">إنشاء حساب جديد</p><p class="muted">اختار نوع حسابك الأول، وبعدين كمّل بياناتك.</p></div>'+
  pick('client','user','عميل','أطلب حرفي أو عامل أو خدمة لبيتك')+
- pick('company','build','شركة','أنشر طلبات حراسة أو توريد عمالة، وشوف المتقدمين')+
+ pick('company','build','شركة','انشر إعلانات شركتك واستقبل طلبات العروض')+
  pick('worker','hat','عامل','سجّل مهنتك واستقبل الطلبات القريبة منك')+
  '<div class="login">عندك حساب؟ <a href="#" data-login="1">تسجيل الدخول</a></div>'+
  '<div class="note">نوع الحساب بتختاره مرة واحدة وقت التسجيل ومش بيتغير بعدها. لو عايز تستخدم التطبيق بنوعين، بتعمل حساب تاني.</div></div>';
 }
 var RN={client:'عميل',company:'شركة',worker:'عامل'};
-function hero(){return '<div class="hero"><div class="logo">'+LOGO(64)+'</div><h2>الأمين</h2></div>'}
+function hero(){return '<div class="hero"><div style="margin:0 auto;line-height:0">'+LOGOW(104)+'</div></div>'}
 function reg(){
  var r=S.reg,x='';
  if(r==='company')x='<label class="fld"><span>اسم الشركة</span><input data-f="company" placeholder="اسم الشركة"></label>';
@@ -935,7 +939,7 @@ function topbar(){
  var t={client:['الإسكندرية، سموحة','أهلاً يا محمد'],company:['شركة النور للأمن','حساب شركة'],worker:['أهلاً يا أحمد','سباك · كهربائي']}[S.role];
  var av={client:'م',company:'ن',worker:'أ'}[S.role];
  if(LIVE){t=[S.name||'',NAME[S.role]];av=(S.name||'؟').charAt(0)}
- return '<div class="top"><button class="avatar" data-tab="acct">'+av+'</button><h1><span class="brand"><span class="bl">'+LOGO(24)+'</span>الأمين · Al Ameen</span>'+t[0]+'<span class="sub">'+t[1]+'</span></h1><button class="swap" data-logout="1">'+(LIVE?'خروج':'رجوع (للتجربة)')+'</button></div>';
+ return '<div class="top"><button class="avatar" data-tab="acct">'+av+'</button><h1><span class="brand"><span class="bl">'+LOGO(24)+'</span>الأمين · AL AMEEN</span>'+t[0]+'<span class="sub">'+t[1]+'</span></h1><button class="swap" data-logout="1">'+(LIVE?'خروج':'رجوع (للتجربة)')+'</button></div>';
 }
 function tabs(){
  return '<div class="tabs">'+TABS[S.role].map(function(t){return '<button class="tab'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'"><i>'+ic(t[1],22)+'</i>'+t[2]+'</button>'}).join('')+'</div>';
