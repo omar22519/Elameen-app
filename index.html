@@ -804,7 +804,7 @@ var SB={url:"https://jflkxdekwsbxilqqoqrm.supabase.co",key:"sb_publishable_q7aGC
 var APP_MODE='all';
 var ROLES_OK=APP_MODE==='client'?['client','company']:APP_MODE==='worker'?['worker']:['client','company','worker'];
 var LIVE=!!(SB.url&&SB.key);
-var PROFS=['سباك','كهربائي','نجار','نقاش','تكييف','مبلّط','حداد','محارة','تنظيف','دراي كلين','خدمات منزلية','فني كاميرات ودش','أمن وحراسة','أخرى'];
+var PROFS=['سباك','كهربائي','نجار','نقاش','تكييف','مبلّط','حداد','محارة','تنظيف','دراي كلين','خدمات منزلية','فني كاميرات ودش','أمن وحراسة','مشرف أمن','أخرى'];
 var GOV=['الإسكندرية','القاهرة','الجيزة','القليوبية','الشرقية','الدقهلية','البحيرة','المنوفية','الغربية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
 function govOpts(){return GOV.map(function(x){return '<option>'+x+'</option>'}).join('')}
 var AREAS={"الإسكندرية": ["سموحة", "ميامي", "سيدي جابر", "سيدي بشر", "المنتزه", "العصافرة", "المندرة", "العجمي", "برج العرب", "برج العرب الجديدة", "أبو قير", "محطة الرمل", "كليوباترا", "جليم", "زيزينيا", "لوران", "الإبراهيمية", "محرم بك", "كرموز", "اللبان", "الورديان", "العطارين", "الجمرك", "باكوس", "الدخيلة", "الهانوفيل", "بحري", "الشاطبي", "رشدي", "الأزاريطة", "كفر عبده", "ستانلي", "فلمنج", "سان ستيفانو", "الساعة", "أبيس", "العامرية"], "القاهرة": ["مدينة نصر", "مصر الجديدة", "التجمع الخامس", "الرحاب", "مدينتي", "الشروق", "العبور", "القاهرة الجديدة", "المعادي", "حلوان", "المقطم", "وسط البلد", "الزمالك", "شبرا", "الزيتون", "عين شمس", "المطرية", "النزهة", "السلام", "الشرابية", "روض الفرج", "حدائق القبة", "العباسية", "الدرب الأحمر", "الأزهر", "السيدة زينب", "مصر القديمة", "المرج", "بدر", "15 مايو", "التبين", "طرة", "المعصرة", "دار السلام", "البساتين"], "الجيزة": ["الدقي", "المهندسين", "العجوزة", "الهرم", "فيصل", "6 أكتوبر", "الشيخ زايد", "حدائق الأهرام", "إمبابة", "الوراق", "بولاق الدكرور", "العمرانية", "الجيزة", "الصف", "أطفيح", "العياط", "الحوامدية", "البدرشين", "أبو النمرس", "كرداسة", "أوسيم", "منشأة القناطر", "الواحات البحرية"], "القليوبية": ["بنها", "شبرا الخيمة", "قليوب", "القناطر الخيرية", "الخانكة", "كفر شكر", "طوخ", "شبين القناطر", "العبور", "الخصوص", "بهتيم"], "الشرقية": ["الزقازيق", "العاشر من رمضان", "بلبيس", "منيا القمح", "أبو حماد", "فاقوس", "ههيا", "ديرب نجم", "أبو كبير", "كفر صقر", "الحسينية", "مشتول السوق", "الإبراهيمية", "القنايات", "الصالحية الجديدة", "أولاد صقر", "القرين", "صان الحجر"], "الدقهلية": ["المنصورة", "طلخا", "ميت غمر", "دكرنس", "أجا", "السنبلاوين", "المنزلة", "بلقاس", "شربين", "المطرية", "منية النصر", "بني عبيد", "تمي الأمديد", "الجمالية", "ميت سلسيل", "نبروه", "جمصة"], "البحيرة": ["دمنهور", "كفر الدوار", "رشيد", "إدكو", "أبو حمص", "كوم حمادة", "الدلنجات", "المحمودية", "إيتاي البارود", "شبراخيت", "حوش عيسى", "أبو المطامير", "الرحمانية", "وادي النطرون", "بدر", "النوبارية الجديدة"], "المنوفية": ["شبين الكوم", "منوف", "أشمون", "الباجور", "قويسنا", "بركة السبع", "تلا", "السادات", "الشهداء", "سرس الليان", "مدينة السادات"], "الغربية": ["طنطا", "المحلة الكبرى", "كفر الزيات", "زفتى", "السنطة", "بسيون", "قطور", "سمنود"], "كفر الشيخ": ["كفر الشيخ", "دسوق", "فوة", "بيلا", "مطوبس", "الحامول", "سيدي سالم", "قلين", "بلطيم", "الرياض", "برج البرلس"], "دمياط": ["دمياط", "دمياط الجديدة", "رأس البر", "فارسكور", "كفر سعد", "الزرقا", "كفر البطيخ", "عزبة البرج"], "بورسعيد": ["بورفؤاد", "حي الشرق", "حي العرب", "حي المناخ", "حي الضواحي", "حي الزهور", "حي الجنوب"], "الإسماعيلية": ["الإسماعيلية", "التل الكبير", "فايد", "القنطرة شرق", "القنطرة غرب", "أبو صوير", "القصاصين"], "السويس": ["السويس", "الأربعين", "عتاقة", "فيصل", "الجناين", "عين السخنة"], "شمال سيناء": ["العريش", "الشيخ زويد", "رفح", "بئر العبد", "الحسنة", "نخل"], "جنوب سيناء": ["شرم الشيخ", "دهب", "نويبع", "طابا", "سانت كاترين", "الطور", "رأس سدر", "أبو زنيمة", "أبو رديس"], "الفيوم": ["الفيوم", "سنورس", "إطسا", "طامية", "إبشواي", "يوسف الصديق"], "بني سويف": ["بني سويف", "الواسطى", "ناصر", "إهناسيا", "ببا", "سمسطا", "الفشن", "بني سويف الجديدة"], "المنيا": ["المنيا", "ملوي", "مغاغة", "بني مزار", "سمالوط", "أبو قرقاص", "مطاي", "العدوة", "دير مواس", "المنيا الجديدة"], "أسيوط": ["أسيوط", "ديروط", "منفلوط", "القوصية", "أبنوب", "أبو تيج", "الغنايم", "صدفا", "الفتح", "البداري", "ساحل سليم", "أسيوط الجديدة"], "سوهاج": ["سوهاج", "أخميم", "جرجا", "طهطا", "المراغة", "البلينا", "دار السلام", "طما", "جهينة", "ساقلتة", "المنشأة", "سوهاج الجديدة"], "قنا": ["قنا", "نجع حمادي", "دشنا", "قوص", "أبو تشت", "فرشوط", "الوقف", "نقادة", "قفط", "قنا الجديدة"], "الأقصر": ["الأقصر", "إسنا", "أرمنت", "الطود", "البياضية", "الزينية", "القرنة"], "أسوان": ["أسوان", "كوم أمبو", "إدفو", "دراو", "نصر النوبة", "كلابشة", "أبو سمبل", "أسوان الجديدة"], "البحر الأحمر": ["الغردقة", "سفاجا", "القصير", "مرسى علم", "رأس غارب", "الشلاتين", "حلايب"], "الوادي الجديد": ["الخارجة", "الداخلة", "الفرافرة", "باريس", "بلاط"], "مطروح": ["مرسى مطروح", "العلمين", "الحمام", "الضبعة", "النجيلة", "سيدي براني", "السلوم", "سيوة"]};
@@ -885,6 +885,20 @@ function drawWorkers(){if(!MAP||!MLAYER)return;MLAYER.clearLayers();var pts=[],e
  if(pts.length>1)MAP.fitBounds(pts,{padding:[30,30],maxZoom:13});else if(pts.length===1)MAP.setView(pts[0],12);
  S.wmsg=(S.workers||[]).length?('عدد العمال: '+(S.workers||[]).length+' ('+ex+' بموقع مسجّل، والباقي حسب المحافظة'+(un?'، '+un+' بدون موقع':'')+')'):'مفيش عمال مسجلين في المهنة دي لسه';wcount()}
 function wcount(){var e=document.getElementById('wcount');if(e)e.textContent=S.wmsg||''}
+var PK=null;
+function closePick(){if(PK&&PK.map){try{PK.map.remove()}catch(e){}}var o=document.getElementById('pkov');if(o)o.remove();PK=null}
+function pickLoc(save){closePick();if(typeof L==='undefined'){toast('الخريطة محتاجة إنترنت');return}
+ var g=S.prof&&S.prof.governorate,c=(S.prof&&S.prof.lat!=null)?[S.prof.lat,S.prof.lon]:(CENT[g]||[31.2,29.95]);
+ var o=document.createElement('div');o.id='pkov';o.style.cssText='position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;direction:rtl';
+ o.innerHTML='<div style="padding:12px 14px"><b style="font-size:17px">اختار مكانك على الخريطة</b><p class="muted" style="margin:4px 0 0;font-size:13px">دوس على الخريطة أو اسحب الدبوس للمكان، وبعدين أكّد.</p></div><div id="pkmap" style="flex:1;background:#e5e7eb"></div><div style="padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-pk-gps="1" style="flex:1">موقعي الحالي</button><button class="btn" data-pk-ok="1" style="flex:2">تأكيد الموقع</button><button class="btn ghost sm" data-pk-cancel="1" style="flex:1">إلغاء</button></div>';
+ document.body.appendChild(o);
+ var m=L.map('pkmap').setView(c,(S.prof&&S.prof.lat!=null)||CENT[g]?14:9);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(m);
+ var mk=L.marker(c,{draggable:true,icon:L.divIcon({className:'',html:'<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;background:#0F6E5C;border:3px solid #fff;box-shadow:0 1px 6px #0006;transform:rotate(-45deg)"></div>',iconSize:[26,26],iconAnchor:[13,26]})}).addTo(m);
+ PK={map:m,mk:mk,ll:c,save:save};
+ m.on('click',function(ev){mk.setLatLng(ev.latlng);PK.ll=[ev.latlng.lat,ev.latlng.lng]});
+ mk.on('dragend',function(){var p=mk.getLatLng();PK.ll=[p.lat,p.lng]});
+ setTimeout(function(){m.invalidateSize()},100)}
 function myLoc(cb){if(!navigator.geolocation){toast('الموقع مش مدعوم هنا');return}navigator.geolocation.getCurrentPosition(function(p){cb(p.coords.latitude,p.coords.longitude)},function(){toast('مقدرتش أحدد موقعك. اسمح بالموقع وجرب تاني')},{enableHighAccuracy:false,timeout:15000})}
 function findScreen(){
  return '<button class="btn ghost sm" data-tab="home" style="align-self:flex-start">› رجوع</button><div><p class="lead" style="font-size:19px">اطلب عامل</p><p class="muted">اختار المهنة وشوف العمال المسجلين على الخريطة، وبعدين ابعت طلبك.</p></div>'+
@@ -941,7 +955,7 @@ function pick(r,ic,t,d){return '<button class="pick" data-role="'+r+'"><span cla
 function topbar(){
  var t={client:['الإسكندرية، سموحة','أهلاً يا محمد'],company:['شركة النور للأمن','حساب شركة'],worker:['أهلاً يا أحمد','سباك · كهربائي']}[S.role];
  var av={client:'م',company:'ن',worker:'أ'}[S.role];
- if(LIVE){t=[S.name||'',NAME[S.role]];av=(S.name||'؟').charAt(0)}
+ if(LIVE){t=[S.name||'',(S.role==='worker'&&S.prof&&S.prof.profession)?esc(S.prof.profession):NAME[S.role]];av=(S.name||'؟').charAt(0)}
  return '<div class="top"><button class="avatar" data-tab="acct">'+av+'</button><h1><span class="brand"><span class="bl">'+LOGO(24)+'</span>الأمين · AL AMEEN</span>'+t[0]+'<span class="sub">'+t[1]+'</span></h1><button class="swap" data-logout="1">'+(LIVE?'خروج':'رجوع (للتجربة)')+'</button></div>';
 }
 function tabs(){
@@ -1085,7 +1099,10 @@ app.addEventListener('click',function(e){
  var lr=e.target.closest('[data-lrole]');if(lr){S.lrole=lr.getAttribute('data-lrole');render();return}
  var sv=e.target.closest('[data-svc]');if(sv){var pv=sv.getAttribute('data-svc');if(pv)S.pre=pv;if(!S.pre)S.pre=PROFS[0];S.tab='find';S.workers=[];S.wmsg='';render();window.scrollTo(0,0);return}
  if(e.target.closest('[data-myloc]')){myLoc(function(la,lo){S.myPos=[la,lo];if(MAP)MAP.setView([la,lo],13);drawWorkers()});return}
- if(e.target.closest('[data-setloc]')){myLoc(function(la,lo){api('/rest/v1/rpc/set_my_location',{method:'POST',body:{p_lat:la,p_lon:lo}}).then(function(){S.prof.lat=Math.round(la*1000)/1000;S.prof.lon=Math.round(lo*1000)/1000;toast('تم حفظ موقعك');render()}).catch(function(e){toast(e.message)})});return}
+ if(e.target.closest('[data-setloc]')){pickLoc(function(la,lo){return api('/rest/v1/rpc/set_my_location',{method:'POST',body:{p_lat:la,p_lon:lo}}).then(function(){S.prof.lat=Math.round(la*1000)/1000;S.prof.lon=Math.round(lo*1000)/1000;toast('تم حفظ موقعك');render()})});return}
+ if(e.target.closest('[data-pk-cancel]')){closePick();return}
+ if(e.target.closest('[data-pk-gps]')){myLoc(function(la,lo){if(PK&&PK.map){PK.ll=[la,lo];PK.map.setView([la,lo],15);PK.mk.setLatLng([la,lo])}});return}
+ if(e.target.closest('[data-pk-ok]')){if(!PK)return;var b=e.target.closest('[data-pk-ok]');b.disabled=true;var ll=PK.ll,sv=PK.save;sv(ll[0],ll[1]).then(closePick,function(er){b.disabled=false;toast(er.message)});return}
  if(e.target.closest('[data-logout]')){logout();return}
  if(e.target.closest('[data-newreq]')){newReq();return}
  var as=e.target.closest('[data-admsec]');if(as){AD.sec=as.getAttribute('data-admsec');AD.q='';AD.add=false;AD.edit=null;AD.del=null;render();return}
@@ -1111,7 +1128,7 @@ app.addEventListener('click',function(e){
  var en=e.target.closest('[data-enter]');if(en){if(LIVE){doAuth(en.getAttribute('data-mode'),en.getAttribute('data-enter'),en);return}S.role=en.getAttribute('data-enter');S.tab='home';S.login=0;S.reg=null;render();window.scrollTo(0,0);return}
  var el=e.target.closest('[data-pay],[data-plan],[data-role],[data-tab],[data-online],[data-accept],[data-toast]');if(!el)return;
  if(el.hasAttribute('data-role')){S.reg=el.getAttribute('data-role')||null;render();window.scrollTo(0,0);return}
- if(el.hasAttriabute('data-tab')){S.det=null;S.tab=el.getAttribute('data-tab');S.offerFor=null;render();window.scrollTo(0,0);if(S.tab==='sec'||S.tab==='lab')loadAds(S.tab);if(S.tab==='adm')admLoad();return}
+ if(el.hasAttribute('data-tab')){S.det=null;S.tab=el.getAttribute('data-tab');S.offerFor=null;render();window.scrollTo(0,0);if(S.tab==='sec'||S.tab==='lab')loadAds(S.tab);if(S.tab==='adm')admLoad();return}
  if(el.hasAttribute('data-plan')){var pi=+el.getAttribute('data-plan');if(S.plan[S.role]!==pi){S.plan[S.role]=pi;render();toast(S.pay?'الدفع الفعلي لسه مش متوصل (تجربة)':'تم تفعيل الباقة مجانًا (تجربة)')}return}
  if(el.hasAttribute('data-online')){S.online=!S.online;render();return}
  if(el.hasAttribute('data-accept')){S.sent[el.getAttribute('data-accept')]=1;render();toast('تم قبول الطلب (تجربة فقط)');return}
