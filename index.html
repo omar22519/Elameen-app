@@ -938,7 +938,22 @@ function pickLoc(save){closePick();if(typeof L==='undefined'){toast('الخري�
  m.on('click',function(ev){mk.setLatLng(ev.latlng);PK.ll=[ev.latlng.lat,ev.latlng.lng]});
  mk.on('dragend',function(){var p=mk.getLatLng();PK.ll=[p.lat,p.lng]});
  setTimeout(function(){m.invalidateSize()},100); myLoc(function(la,lo){if(PK&&PK.map===m){PK.ll=[la,lo];m.setView([la,lo],15);mk.setLatLng([la,lo])}},1)}
-function myLoc(cb,quiet){if(!navigator.geolocation){if(!quiet)toast('الموقع مش مدعوم هنا');return}var done=0;function ok(p){if(done)return;done=1;cb(p.coords.latitude,p.coords.longitude)}function bad(){if(done)return;done=1;if(!quiet)toast('مقدرتش أحدد موقعك. اسمح بالموقع وجرب تاني')}if(!quiet)toast('بنحدد مكانك...');navigator.geolocation.getCurrentPosition(ok,bad,{enableHighAccuracy:false,timeout:15000});setTimeout(bad,18000)}
+var AMCB={},AMSEQ=0;
+window.__amLoc=function(id,la,lo){var f=AMCB[id];delete AMCB[id];if(f)f(la,lo)};
+window.__amLocErr=function(id){var f=AMCB[id];delete AMCB[id];if(f)f(null)};
+function myLoc(cb,quiet){
+ if(!quiet)toast('بنحدد مكانك...');
+ var done=0;
+ function ok(la,lo){if(done)return;done=1;cb(la,lo)}
+ function bad(){if(done)return;done=1;if(!quiet)toast('مقدرتش أحدد موقعك. اتأكد إن الموقع (GPS) شغال، واسمح للتطبيق بإذن الموقع من إعداداته، وجرب تاني')}
+ if(window.AmNative&&typeof AmNative.reqLoc==='function'){
+  var id='l'+(++AMSEQ);
+  AMCB[id]=function(la,lo){if(la==null)bad();else ok(la,lo)};
+  try{AmNative.reqLoc(id)}catch(e){if(AMCB[id]){delete AMCB[id];bad()}return}
+  setTimeout(function(){if(AMCB[id]){delete AMCB[id];bad()}},17000);
+  return}
+ if(!navigator.geolocation){if(!quiet)toast('الموقع مش مدعوم هنا');return}
+ navigator.geolocation.getCurrentPosition(function(p){ok(p.coords.latitude,p.coords.longitude)},bad,{enableHighAccuracy:false,timeout:15000});setTimeout(bad,18000)}
 function findScreen(){
  return '<button class="btn ghost sm" data-tab="home" style="align-self:flex-start">› رجوع</button><div><p class="lead" style="font-size:19px">اطلب عامل</p><p class="muted">اختار المهنة وشوف العمال المسجلين على الخريطة، وبعدين ابعت طلبك.</p></div>'+
  '<label class="fld"><span>المهنة</span><select data-f="profession">'+opts(S.pre)+'</select></label>'+
@@ -1056,14 +1071,21 @@ function cfm(k){if(S.cf===k){S.cf=null;clearTimeout(S.cft);return true}S.cf=k;re
 function reqById(id){return (S.reqs||[]).filter(function(x){return x.id===id})[0]}
 function detSig(){var r=S.det&&reqById(S.det);return r?(r.status+'|'+(r.arrived_at||'')+'|'+((S.offs&&S.offs[r.id]||[]).map(function(o){return o.status+(o.last_by||'')+(o.rounds||0)}).join(','))+'|'+(S.cf||'')):''}
 var TLAST=null,TRIPW=null,TRIPT=null,TOKSENT=null,TMAP=null,TMK=null;
-var NMAP=null,NMKW=null,NMKC=null,NROUTE=null,NROUTAT=0,NAVW=null,NAVLL=null,NBOUND=0;
+var NMAP=null,NMKW=null,NMKC=null,NROUTE=null,NROUTAT=0,NAVW=null,NAVLL=null,NBOUND=0,NAVP=null;
+function navWatchStart(){
+ if(window.AmNative&&typeof AmNative.lastLoc==='function'){
+  if(NAVP!=null)return;
+  var tick=function(){var s='';try{s=AmNative.lastLoc()}catch(e){}var p=s&&s.split(',');if(p&&p.length===2){var la=+p[0],lo=+p[1];if(isFinite(la)&&isFinite(lo)){TLAST=[la,lo];navMove(TLAST)}}};
+  tick();NAVP=setInterval(tick,4000);return}
+ if(NAVW==null&&TRIPW==null&&navigator.geolocation)NAVW=navigator.geolocation.watchPosition(function(p){TLAST=[p.coords.latitude,p.coords.longitude];navMove(TLAST)},function(){},{enableHighAccuracy:true,maximumAge:5000})}
+function navWatchStop(){if(NAVP!=null){clearInterval(NAVP);NAVP=null}if(NAVW!=null&&navigator.geolocation){navigator.geolocation.clearWatch(NAVW);NAVW=null}}
 function mapsUrl(la,lo,area){return la!=null&&lo!=null?'https://www.google.com/maps/dir/?api=1&destination='+la+','+lo+'&travelmode=driving':'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((area||'')+' مصر')}
 function openMaps(u){if(window.__noNav){window.__navUrl=u;return}if(IS_WEB())window.open(u,'_blank');else location.href=u}
 function tripStart(id){lsSet('am_trip',id);S.tripId=id;TOKSENT=S.tok;
- if(window.AmNative){try{AmNative.trackStart(SB.url,SB.key,S.tok,id)}catch(e){}}
+ if(window.AmNative){try{AmNative.trackStart(SB.url,SB.key,S.tok,id)}catch(e){}navWatchStart()}
  else if(navigator.geolocation){if(TRIPW!=null)navigator.geolocation.clearWatch(TRIPW);TRIPW=navigator.geolocation.watchPosition(function(p){var f0=!TLAST;TLAST=[p.coords.latitude,p.coords.longitude];navMove(TLAST);if(f0)tripSend()},function(){},{enableHighAccuracy:true,maximumAge:5000});if(TRIPT)clearInterval(TRIPT);TRIPT=setInterval(tripSend,8000);tripSend()}}
 function tripSend(){if(!S.tripId||!TLAST)return;api('/rest/v1/rpc/trip_push',{method:'POST',body:{p_req:S.tripId,p_lat:TLAST[0],p_lon:TLAST[1]}}).then(function(ok){if(ok===false)tripStop()}).catch(function(){})}
-function tripStop(){S.tripId=null;lsDel('am_trip');if(window.AmNative){try{AmNative.trackStop()}catch(e){}}if(TRIPW!=null&&navigator.geolocation){navigator.geolocation.clearWatch(TRIPW);TRIPW=null}if(TRIPT){clearInterval(TRIPT);TRIPT=null}TLAST=null;S.ttgt=null;NAVLL=null;if(NAVW!=null&&navigator.geolocation){navigator.geolocation.clearWatch(NAVW);NAVW=null}if(NMAP){try{NMAP.remove()}catch(e){}NMAP=null;NMKW=null;NMKC=null;NROUTE=null;NBOUND=0}}
+function tripStop(){S.tripId=null;lsDel('am_trip');if(window.AmNative){try{AmNative.trackStop()}catch(e){}}if(TRIPW!=null&&navigator.geolocation){navigator.geolocation.clearWatch(TRIPW);TRIPW=null}if(TRIPT){clearInterval(TRIPT);TRIPT=null}TLAST=null;S.ttgt=null;NAVLL=null;navWatchStop();if(NMAP){try{NMAP.remove()}catch(e){}NMAP=null;NMKW=null;NMKC=null;NROUTE=null;NBOUND=0}}
 function tripSync(){if(S.role!=='worker')return;var tid=S.tripId||lsGet('am_trip');
  if(tid){var r=reqById(tid);if(!r||r.status!=='accepted'||r.accepted_by!==S.uid||r.arrived_at){tripStop();return}if(!S.tripId)tripStart(tid);else if(window.AmNative&&S.tok&&S.tok!==TOKSENT){TOKSENT=S.tok;try{AmNative.trackToken(S.tok)}catch(e){}}}}
 function agoTxt(t){try{var d=Math.max(0,Math.round((Date.now()-new Date(t).getTime())/1000));return d<60?'من '+d+' ثانية':'من '+Math.round(d/60)+' دقيقة'}catch(e){return ''}}
@@ -1095,7 +1117,7 @@ function initNav(){var el=document.getElementById('wnavmap');if(!el)return;
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18}).addTo(NMAP);
   if(S.ttgt)NMKC=L.marker(S.ttgt,{icon:pinIcon()}).addTo(NMAP);
   if(TLAST)navMove(TLAST);
-  if(NAVW==null&&TRIPW==null&&navigator.geolocation)NAVW=navigator.geolocation.watchPosition(function(p){navMove([p.coords.latitude,p.coords.longitude])},function(){},{enableHighAccuracy:true,maximumAge:5000});
+  navWatchStart();
   setTimeout(function(){if(NMAP)NMAP.invalidateSize()},150)};
  if(S.ttgt)start();
  else api('/rest/v1/rpc/trip_target',{method:'POST',body:{p_req:S.tripId||S.det}}).then(function(a){a=a&&a[0];if(a&&a.lat!=null)S.ttgt=[a.lat,a.lon];start()}).catch(function(){start()})}
