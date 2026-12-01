@@ -806,7 +806,7 @@ var SB={url:"https://jflkxdekwsbxilqqoqrm.supabase.co",key:"sb_publishable_q7aGC
 var APP_MODE='all';
 var ROLES_OK=APP_MODE==='client'?['client','company']:APP_MODE==='worker'?['worker']:['client','company','worker'];
 var LIVE=!!(SB.url&&SB.key);
-var PROFS=['سباك','كهربائي','نجار','نقاش','تكييف','مبلّط','حداد','محارة','تنظيف','دراي كلين','خدمات منزلية','فني كاميرات ودش','أمن وحراسة','مشرف أمن','عامل خدمات','أخرى'];
+var PROFS=['سباك','كهربائي','نجار','نقاش','تكييف','مبلّط','حداد','محارة','تنظيف','دراي كلين','خدمات منزلية','فني كاميرات ودش','أمن وحراسة','مشرف أمن','عامل خدمات'];
 var GOV=['الإسكندرية','القاهرة','الجيزة','القليوبية','الشرقية','الدقهلية','البحيرة','المنوفية','الغربية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
 function govOpts(){return GOV.map(function(x){return '<option>'+x+'</option>'}).join('')}
 var AREAS={"الإسكندرية": ["سموحة", "ميامي", "سيدي جابر", "سيدي بشر", "المنتزه", "العصافرة", "المندرة", "العجمي", "برج العرب", "برج العرب الجديدة", "أبو قير", "محطة الرمل", "كليوباترا", "جليم", "زيزينيا", "لوران", "الإبراهيمية", "محرم بك", "كرموز", "اللبان", "الورديان", "العطارين", "الجمرك", "باكوس", "الدخيلة", "الهانوفيل", "بحري", "الشاطبي", "رشدي", "الأزاريطة", "كفر عبده", "ستانلي", "فلمنج", "سان ستيفانو", "الساعة", "أبيس", "العامرية"], "القاهرة": ["مدينة نصر", "مصر الجديدة", "التجمع الخامس", "الرحاب", "مدينتي", "الشروق", "العبور", "القاهرة الجديدة", "المعادي", "حلوان", "المقطم", "وسط البلد", "الزمالك", "شبرا", "الزيتون", "عين شمس", "المطرية", "النزهة", "السلام", "الشرابية", "روض الفرج", "حدائق القبة", "العباسية", "الدرب الأحمر", "الأزهر", "السيدة زينب", "مصر القديمة", "المرج", "بدر", "15 مايو", "التبين", "طرة", "المعصرة", "دار السلام", "البساتين"], "الجيزة": ["الدقي", "المهندسين", "العجوزة", "الهرم", "فيصل", "6 أكتوبر", "الشيخ زايد", "حدائق الأهرام", "إمبابة", "الوراق", "بولاق الدكرور", "العمرانية", "الجيزة", "الصف", "أطفيح", "العياط", "الحوامدية", "البدرشين", "أبو النمرس", "كرداسة", "أوسيم", "منشأة القناطر", "الواحات البحرية"], "القليوبية": ["بنها", "شبرا الخيمة", "قليوب", "القناطر الخيرية", "الخانكة", "كفر شكر", "طوخ", "شبين القناطر", "العبور", "الخصوص", "بهتيم"], "الشرقية": ["الزقازيق", "العاشر من رمضان", "بلبيس", "منيا القمح", "أبو حماد", "فاقوس", "ههيا", "ديرب نجم", "أبو كبير", "كفر صقر", "الحسينية", "مشتول السوق", "الإبراهيمية", "القنايات", "الصالحية الجديدة", "أولاد صقر", "القرين", "صان الحجر"], "الدقهلية": ["المنصورة", "طلخا", "ميت غمر", "دكرنس", "أجا", "السنبلاوين", "المنزلة", "بلقاس", "شربين", "المطرية", "منية النصر", "بني عبيد", "تمي الأمديد", "الجمالية", "ميت سلسيل", "نبروه", "جمصة"], "البحيرة": ["دمنهور", "كفر الدوار", "رشيد", "إدكو", "أبو حمص", "كوم حمادة", "الدلنجات", "المحمودية", "إيتاي البارود", "شبراخيت", "حوش عيسى", "أبو المطامير", "الرحمانية", "وادي النطرون", "بدر", "النوبارية الجديدة"], "المنوفية": ["شبين الكوم", "منوف", "أشمون", "الباجور", "قويسنا", "بركة السبع", "تلا", "السادات", "الشهداء", "سرس الليان", "مدينة السادات"], "الغربية": ["طنطا", "المحلة الكبرى", "كفر الزيات", "زفتى", "السنطة", "بسيون", "قطور", "سمنود"], "كفر الشيخ": ["كفر الشيخ", "دسوق", "فوة", "بيلا", "مطوبس", "الحامول", "سيدي سالم", "قلين", "بلطيم", "الرياض", "برج البرلس"], "دمياط": ["دمياط", "دمياط الجديدة", "رأس البر", "فارسكور", "كفر سعد", "الزرقا", "كفر البطيخ", "عزبة البرج"], "بورسعيد": ["بورفؤاد", "حي الشرق", "حي العرب", "حي المناخ", "حي الضواحي", "حي الزهور", "حي الجنوب"], "الإسماعيلية": ["الإسماعيلية", "التل الكبير", "فايد", "القنطرة شرق", "القنطرة غرب", "أبو صوير", "القصاصين"], "السويس": ["السويس", "الأربعين", "عتاقة", "فيصل", "الجناين", "عين السخنة"], "شمال سيناء": ["العريش", "الشيخ زويد", "رفح", "بئر العبد", "الحسنة", "نخل"], "جنوب سيناء": ["شرم الشيخ", "دهب", "نويبع", "طابا", "سانت كاترين", "الطور", "رأس سدر", "أبو زنيمة", "أبو رديس"], "الفيوم": ["الفيوم", "سنورس", "إطسا", "طامية", "إبشواي", "يوسف الصديق"], "بني سويف": ["بني سويف", "الواسطى", "ناصر", "إهناسيا", "ببا", "سمسطا", "الفشن", "بني سويف الجديدة"], "المنيا": ["المنيا", "ملوي", "مغاغة", "بني مزار", "سمالوط", "أبو قرقاص", "مطاي", "العدوة", "دير مواس", "المنيا الجديدة"], "أسيوط": ["أسيوط", "ديروط", "منفلوط", "القوصية", "أبنوب", "أبو تيج", "الغنايم", "صدفا", "الفتح", "البداري", "ساحل سليم", "أسيوط الجديدة"], "سوهاج": ["سوهاج", "أخميم", "جرجا", "طهطا", "المراغة", "البلينا", "دار السلام", "طما", "جهينة", "ساقلتة", "المنشأة", "سوهاج الجديدة"], "قنا": ["قنا", "نجع حمادي", "دشنا", "قوص", "أبو تشت", "فرشوط", "الوقف", "نقادة", "قفط", "قنا الجديدة"], "الأقصر": ["الأقصر", "إسنا", "أرمنت", "الطود", "البياضية", "الزينية", "القرنة"], "أسوان": ["أسوان", "كوم أمبو", "إدفو", "دراو", "نصر النوبة", "كلابشة", "أبو سمبل", "أسوان الجديدة"], "البحر الأحمر": ["الغردقة", "سفاجا", "القصير", "مرسى علم", "رأس غارب", "الشلاتين", "حلايب"], "الوادي الجديد": ["الخارجة", "الداخلة", "الفرافرة", "باريس", "بلاط"], "مطروح": ["مرسى مطروح", "العلمين", "الحمام", "الضبعة", "النجيلة", "سيدي براني", "السلوم", "سيوة"]};
@@ -840,7 +840,7 @@ function extraLoad(){
  return Promise.resolve()}
 function loadReqs(){if(!LIVE||!S.tok)return Promise.resolve();return api('/rest/v1/requests?select=*&order=created_at.desc').then(function(r){S.reqs=r||[];var pre0=extraLoad();var pre=Promise.resolve();return pre0.then(function(){return pre}).then(loadStaff).then(function(){tripSync();ciSync();myrSync();earnSync();bnSync();updSync();pushSync();var ae=document.activeElement;if(S.tab==='find')return;if(S.det&&document.getElementById('tripmap')&&detSig()===S._ds){return tripPoll()}if(!(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName))){var sn=snap();render();restore(sn)}return tripPoll()})}).catch(function(e){if(e.status===401||/jwt|expired/i.test(e.message)){refreshTok().then(function(){loadReqs()},function(){logout();toast('انتهت الجلسة، سجّل دخول تاني')})}else toast(e.message)})}
 function startSession(j,fb){S.tok=j.access_token;var uid=j.user&&j.user.id;
- return api('/rest/v1/profiles?select=*&id=eq.'+uid).then(function(p){p=p&&p[0];if(!p)throw new Error('الحساب مش موجود');if(ROLES_OK.indexOf(p.role)<0){S.tok=null;throw new Error(p.role==='worker'?'الحساب ده حساب عامل. حمّل تطبيق الأمين للعمال والأمن.':'الحساب ده حساب عميل أو شركة. حمّل تطبيق الأمين للعملاء والشركات.')}S.uid=uid;S.role=p.role;S.prof=p;S.email=(j.user&&j.user.email)||'';S.name=p.full_name||fb||'';saveLast(p,j);S.online=true;S.sigFor=null;S.sigIds=null;S.accSeen=null;S.offN=null;S.tab='home';S.login=0;S.reg=null;S.reqs=[];S.isAdmin=false;render();window.scrollTo(0,0);loadReqs();if(IS_WEB())api('/rest/v1/rpc/is_admin',{method:'POST',body:{}}).then(function(a){if(a===true){S.isAdmin=true;render()}}).catch(function(){})})}
+ return api('/rest/v1/profiles?select=*&id=eq.'+uid).then(function(p){p=p&&p[0];if(!p)throw new Error('الحساب مش موجود');if(ROLES_OK.indexOf(p.role)<0){S.tok=null;throw new Error(p.role==='worker'?'الحساب ده حساب عامل. حمّل تطبيق الأمين للعمال والأمن.':'الحساب ده حساب عميل أو شركة. حمّل تطبيق الأمين للعملاء والشركات.')}S.uid=uid;S.role=p.role;S.prof=p;loadSettings();S.email=(j.user&&j.user.email)||'';S.name=p.full_name||fb||'';saveLast(p,j);S.online=true;S.sigFor=null;S.sigIds=null;S.accSeen=null;S.offN=null;S.tab='home';S.login=0;S.reg=null;S.reqs=[];S.isAdmin=false;render();window.scrollTo(0,0);loadReqs();if(IS_WEB())api('/rest/v1/rpc/is_admin',{method:'POST',body:{}}).then(function(a){if(a===true){S.isAdmin=true;render()}}).catch(function(){})})}
 function vals(){var o={};app.querySelectorAll('[data-f]').forEach(function(i){o[i.getAttribute('data-f')]=i.value.trim()});if(o.area==='أخرى')o.area=o.area_other||'';delete o.area_other;return o}
 function doAuth(mode,role,btn){var v=vals();if(mode==='reg'&&role==='company'){if(!v.company){toast('اكتب اسم الشركة');return}v.full_name=v.company}if(mode==='login'&&!v.email&&S.last&&!S.otherAcct){v.email=S.last.id;role=S.last.role}
  if(mode==='reg'){var dg=(v.phone||'').replace(/\D/g,'');if(dg.length<10){toast('اكتب رقم موبايل صحيح');return}if(role==='worker')v.email=v.phone}
@@ -1121,15 +1121,29 @@ function near(t,d,p,id){var s=S.sent[id];return '<div class="card"><div class="r
 function simple(t,d){return '<div class="card" style="text-align:center;padding:30px 16px"><b style="font-size:17px">'+t+'</b><p class="muted">'+d+'</p></div>'}
 var PLANS={company:[['أساسي',0,['حتى 3 طلبات منشورة في الشهر','ظهور عادي للمتقدمين']],['احترافي',0,['طلبات غير محدودة','أولوية في الظهور','تقرير شهري']]],
  worker:[['عادي',0,['استقبال الطلبات القريبة','ملف شخصي']],['مميز',0,['أولوية في الطلبات','شارة "موثّق"','ظهور أعلى للشركات']]]};
-function sub(){
- var r=S.role,pl=PLANS[r];
- var h='<div><p class="lead" style="font-size:19px">اشتراك '+(r==='company'?'الشركات':'العمال')+'</p><p class="muted">اشتراك شهري. مفيش أسعار معروضة دلوقتي.</p></div>';
- h+= S.pay?'<div class="paid">الدفع شغال: لازم تشترك عشان تكمل.</div>':'<div class="free">مجاني دلوقتي: كل الباقات مفتوحة من غير دفع.</div>';
- pl.forEach(function(x,i){var cur=S.plan[r]===i;
-  h+='<div class="plan'+(cur?' cur':'')+'">'+(cur?'<span class="chip" style="position:absolute;top:12px;inset-inline-end:12px">باقتك الحالية</span>':'')+'<b style="font-size:17px">'+x[0]+'</b><div class="muted" style="margin-top:2px">'+(S.pay?'السعر هيتحدد قريب':'مفتوحة مجانًا دلوقتي')+'</div><ul>'+x[2].map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul><button class="btn sm'+(cur?' ghost':'')+'" data-plan="'+i+'">'+(cur?'باقتك الحالية':(S.pay?'اشترك':'اختار الباقة (مجاني)'))+'</button></div>'});
-
- if(LIVE)h+='<div class="note">اختيار الباقة تجريبي ومش بيتحفظ على السيرفر لسه. الاشتراكات مجانية والدفع مقفول.</div>';
+var FREE_PROFS=['أمن وحراسة','مشرف أمن','عامل خدمات'];
+function subFreeProf(p){return FREE_PROFS.indexOf(p)>-1}
+function subFree(){return S.role==='client'||(S.role==='worker'&&S.prof&&subFreeProf(S.prof.profession))}
+function subOK(){if(!LIVE||!S.pay)return true;if(subFree())return true;var e=S.prof&&S.prof.sub_expires;return !!(e&&new Date(e).getTime()>Date.now())}
+function subState(){if(subFree())return 'free';var e=S.prof&&S.prof.sub_expires;if(!e)return 'none';return new Date(e).getTime()>Date.now()?'active':'expired'}
+function planName(r,i){var p=PLANS[r];return p&&p[i]!=null&&p[i]?p[i][0]:'—'}
+function subPlans(r){var pl=PLANS[r]||[],h='';
+ pl.forEach(function(x,i){var srv=S.prof&&S.prof.sub_plan!=null;var cur=srv?(S.prof.sub_plan===i):(S.plan[r]===i);
+  h+='<div class="plan'+(cur?' cur':'')+'">'+(cur?'<span class="chip" style="position:absolute;top:12px;inset-inline-end:12px">باقتك الحالية</span>':'')+'<b style="font-size:17px">'+x[0]+'</b><div class="muted" style="margin-top:2px">'+(S.pay?'السعر هيتحدد قريب':'مفتوحة مجانًا دلوقتي')+'</div><ul>'+x[2].map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul><button class="btn sm'+(cur?' ghost':'')+'" data-plan="'+i+'">'+(cur?'باقتك الحالية':(S.pay?'اطلب التفعيل':'اختار الباقة (مجاني)'))+'</button></div>'});
  return h}
+function sub(){
+ var r=S.role;
+ var h='<div><p class="lead" style="font-size:19px">اشتراك '+(r==='company'?'الشركات':'العمال')+'</p><p class="muted">اشتراك شهري. مفيش أسعار معروضة دلوقتي.</p></div>';
+ h+= S.pay?'<div class="paid">الدفع شغال: لازم اشتراك شغال عشان تستخدم التطبيق.</div>':'<div class="free">مجاني دلوقتي: كل الباقات مفتوحة من غير دفع.</div>';
+ var st=subState();
+ if(st==='free')h+='<div class="note">مهنتك مفتوحة: مش محتاجة اشتراك حتى لو الدفع اتفعل.</div>';
+ else if(st==='active')h+='<div class="note">اشتراكك شغال ('+esc(planName(r,S.prof.sub_plan))+') حتى '+esc(fmtDate(S.prof.sub_expires))+'.</div>';
+ else if(st==='expired')h+='<div class="note">اشتراكك خلص من '+esc(fmtDate(S.prof.sub_expires))+'. التجديد بيتم عن طريق إدارة التطبيق.</div>';
+ h+=subPlans(r);
+ if(LIVE)h+='<div class="note">'+(S.pay?'الاشتراك بيتفعّل يدوي عن طريق إدارة التطبيق بعد الدفع. دوس "اطلب التفعيل" وكلمنا من لينكات صفحتنا تحت.':'اختيار الباقة تجريبي ومش بيتحفظ على السيرفر لسه. الاشتراكات مجانية والدفع مقفول.')+'</div>';
+ return h}
+function lockScr(){var r=S.role==='company'?'company':'worker';
+ return '<div class="card" style="text-align:center;padding:26px 16px"><b style="font-size:17px">اشتراكك غير مفعّل</b><p class="muted">الدفع اتفعل من الإدارة، وحسابك محتاج اشتراك شغال عشان تستخدم التطبيق. التفعيل بيتم يدوي عن طريق إدارة التطبيق: دوس "اطلب التفعيل" على الباقة اللي تعجبك وكلمنا من لينكات صفحتنا تحت، وهنفعّل لك اشتراكك بعد الدفع.</p></div>'+subPlans(r)+'<div style="text-align:center;margin-top:6px">'+social()+'<div><button class="btn ghost sm" data-logout="1" style="margin-top:12px">تسجيل الخروج</button></div></div>'}
 var ADS={
  sec:{t:'الأمن والحماية',d:'عروض شركات الأمن والحراسة',ico:'shield',l:[
   ['شركة الدرع للحراسات','حراسة منشآت ومجمعات سكنية بأفراد مدربين وموثّقين','اطلب عرض'],
@@ -1161,9 +1175,10 @@ function admScr(){if(!S.isAdmin)return '<div class="card muted" style="text-alig
  var d=AD.data,st=d.stats||{};
  var cards=[['عملاء',st.clients],['عمال',st.workers],['شركات',st.companies],['طلبات مفتوحة',st.req_open],['طلبات مقبولة',st.req_accepted],['إعلانات شغالة',st.ads_active],['طلبات عروض',st.offers]];
  var h='<div class="stats" style="flex-wrap:wrap">'+cards.map(function(c){return '<div class="stat"><b>'+(c[1]==null?0:c[1])+'</b><span>'+c[0]+'</span></div>'}).join('')+'</div>';
- h+='<div class="seg">'+[['users','المستخدمين'],['reqs','الطلبات'],['ads','الإعلانات'],['bn','إعلانات الشريط'],['ver','إصدارات التطبيق']].map(function(t){return '<button data-admsec="'+t[0]+'" class="'+(AD.sec===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
+ h+='<div class="seg">'+[['users','المستخدمين'],['reqs','الطلبات'],['ads','الإعلانات'],['bn','إعلانات الشريط'],['sub','الاشتراكات'],['ver','إصدارات التطبيق']].map(function(t){return '<button data-admsec="'+t[0]+'" class="'+(AD.sec===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
  if(AD.sec==='ver')return '<div class="row"><b style="font-size:17px">لوحة التحكم (Admin)</b><button class="btn ghost sm sp" data-admreload="1">تحديث</button></div>'+h+verAdmin();
  if(AD.sec==='bn')return '<div class="row"><b style="font-size:17px">لوحة التحكم (Admin)</b><button class="btn ghost sm sp" data-admreload="1">تحديث</button></div>'+h+bnAdmin();
+ if(AD.sec==='sub')return '<div class="row"><b style="font-size:17px">لوحة التحكم (Admin)</b><button class="btn ghost sm sp" data-admreload="1">تحديث</button></div>'+h+subAdmin();
  h+='<label class="fld"><input data-f="admq" placeholder="بحث بالاسم أو الإيميل أو الموبايل أو الوصف..." value="'+esc(AD.q)+'"></label>';
  var l,row,addLbl={users:'+ إضافة مستخدم',reqs:'+ إضافة طلب',ads:'+ إضافة إعلان'}[AD.sec];
  h+='<button class="btn sm" data-admadd="1">'+addLbl+'</button>'+(AD.add?admForm(AD.sec,null):'');
@@ -1177,6 +1192,19 @@ function admScr(){if(!S.isAdmin)return '<div class="card muted" style="text-alig
  h+='<p class="muted" style="font-size:12px">'+l.length+' نتيجة</p>'+(l.length?l.slice(0,200).map(row).join(''):'<div class="card muted" style="text-align:center">مفيش نتائج</div>');
  if(l.length>200)h+='<div class="note">بنعرض أول 200 بس. استخدم البحث.</div>';
  return '<div class="row"><b style="font-size:17px">لوحة التحكم (Admin)</b><button class="btn ghost sm sp" data-admreload="1">تحديث</button></div>'+h}
+function subAdmin(){var d=AD.data,us=(d.users||[]).filter(function(u){return u.role==='worker'||u.role==='company'}).filter(function(u){return admHas(u,AD.q)});
+ var h='<div class="card"><div class="row"><b>الدفع والاشتراكات</b><span class="chip '+(S.pay?'':'am')+' sp">'+(S.pay?'الدفع شغال':'الدفع مقفول (مجاني للكل)')+'</span></div><p class="muted" style="font-size:12px">طالما الدفع مقفول كل حاجة مفتوحة للكل. لما تفتحه، اللي ماعندوش اشتراك شغال هيدخل التطبيق بس مش هيقدر يستخدم حاجة. مهن أمن وحراسة ومشرف أمن وعامل خدمات مفتوحة دايما من غير اشتراك.</p><button class="btn sm" data-paytoggle="1">'+(S.pay?'اقفل الدفع':'افتح الدفع')+'</button></div>';
+ h+='<label class="fld"><input data-f="admq" placeholder="بحث بالاسم أو الإيميل أو الموبايل..." value="'+esc(AD.q)+'"></label>';
+ h+='<p class="muted" style="font-size:12px">'+us.length+' نتيجة</p>';
+ h+=us.slice(0,200).map(function(u){var ex=u.sub_expires&&new Date(u.sub_expires)<new Date();var st=u.role==='worker'&&subFreeProf(u.profession)?'<span class="chip sp">مهنة مفتوحة</span>':!u.sub_expires?'<span class="chip am sp">مفيش اشتراك</span>':ex?'<span class="chip am sp">منتهي</span>':'<span class="chip sp">شغال</span>';
+  var s='<div class="card"><div class="row"><b>'+esc(u.full_name||'—')+'</b>'+st+'</div><p class="muted" style="font-size:12px">'+esc(NAME[u.role]||u.role)+(u.profession?' · '+esc(u.profession):'')+(u.phone?' · <span style="direction:ltr;display:inline-block">'+esc(u.phone)+'</span>':'')+'</p>';
+  s+='<p class="muted" style="font-size:12px">الباقة: '+(u.sub_plan!=null?esc(planName(u.role,u.sub_plan)):'—')+(u.sub_expires?' · '+(ex?'انتهت':'حتى')+' '+esc(fmtDate(u.sub_expires)):'')+'</p>';
+  if(AD.subFor===u.id){var pl=PLANS[u.role]||[];
+   s+='<div class="form" style="margin-top:8px">'+fl('الباقة','<select data-f="sb_plan">'+pl.map(function(x,i){return '<option value="'+i+'"'+(u.sub_plan===i?' selected':'')+'>'+x[0]+'</option>'}).join('')+'</select>')+fl('المدة','<select data-f="sb_months"><option value="1">شهر</option><option value="3">٣ شهور</option><option value="12">سنة</option></select>')+'<label style="display:flex;gap:8px;align-items:center;font-size:13px"><input type="checkbox" data-f="sb_extend" style="width:auto"> تمديد فوق المدة الحالية لو لسه شغالة</label><div class="two"><button class="btn sm" data-subsave="'+esc(u.id)+'">حفظ</button><button class="btn ghost sm" data-subcancel="1">إلغاء</button></div></div>'}
+  else s+='<div class="two" style="margin-top:8px"><button class="btn ghost sm" data-subact="'+esc(u.id)+'">'+(u.sub_expires?'تفعيل / تمديد':'تفعيل')+'</button><button class="btn ghost sm" style="color:#b91c1c" data-substop="'+esc(u.id)+'">إيقاف</button></div>';
+  return s+'</div>'}).join('');
+ if(!us.length)h+='<div class="card muted" style="text-align:center">مفيش نتائج</div>';
+ return h}
 function verAdmLoad(){AD.verL=1;api('/rest/v1/rpc/admin_versions',{method:'POST',body:{}}).then(function(x){AD.ver=x||[];AD.verL=0;AD.verErr=0;if(S.tab==='adm')render()}).catch(function(e){AD.verL=0;AD.verErr=e.message||1;if(S.tab==='adm')render()})}
 function verAdmin(){if(AD.verErr)return '<div class="card"><b>تعذّر تحميل الإصدارات</b><p class="muted">'+esc(AD.verErr)+'</p><p class="muted">تأكد إن trip6.sql اتشغّل.</p><button class="btn sm" data-verrel="1">إعادة المحاولة</button></div>';
  if(!AD.ver){if(!AD.verL)verAdmLoad();return '<div class="card muted" style="text-align:center">بنحمّل...</div>'}
@@ -1241,6 +1269,7 @@ function other(){
 }
 function render(){
  if(!S.role){app.innerHTML=(S.reg?'':updBox())+(S.login?loginScr():S.reg?reg():entry());fillAreas();return}
+ if(LIVE&&!S.isAdmin&&!subOK()){app.innerHTML=topbar()+adBar()+'<div class="page">'+updBox()+lockScr()+'</div>';return}
  if(S.tab==='find'&&LIVE){app.innerHTML=topbar()+adBar()+'<div class="page">'+updBox()+findScreen()+'</div>'+tabs();initMap();return}
  var body=(S.det&&LIVE)?detScr():S.tab==='home'?{client:clientHome,company:companyHome,worker:workerHome}[S.role]():other();
  S._ds=detSig();app.innerHTML=topbar()+adBar()+'<div class="page">'+updBox()+body+(S.det?'':social())+'</div>'+tabs();
@@ -1282,7 +1311,12 @@ app.addEventListener('click',function(e){
  var bs=e.target.closest('[data-bnsave]');if(bs){var v=vals();if(!v.bn_text||v.bn_text.length<3){toast('اكتب نص الإعلان');return}if(v.bn_url&&!/^https:\/\//i.test(v.bn_url)){toast('الرابط لازم يبدأ بـ https://');return}var id=bs.getAttribute('data-bnsave');bs.disabled=true;api('/rest/v1/rpc/admin_save_banner',{method:'POST',body:{p_id:id||null,p_body:v.bn_text,p_url:v.bn_url||null,p_audience:v.bn_aud||'all',p_ends:v.bn_end||null,p_active:id?v.bn_act!=='0':true}}).then(function(){toast('تم الحفظ');AD.bnEdit=null;AD.bn=null;BNAT=0;render()}).catch(function(er){bs.disabled=false;toast(er.message)});return}
  if(e.target.closest('[data-verrel]')){AD.ver=null;AD.verErr=0;render();return}
  var vs=e.target.closest('[data-versave]');if(vs){var k=vs.getAttribute('data-versave'),v=vals(),code=parseInt(v['vc_'+k],10),u=v['vu_'+k]||'';if(!(code>0)){toast('اكتب رقم النسخة');return}if(!/^https:\/\//i.test(u)){toast('الرابط لازم يبدأ بـ https://');return}api('/rest/v1/rpc/admin_set_version',{method:'POST',body:{p_app:k,p_code:code,p_name:v['vn_'+k]||'',p_url:u,p_notes:v['vt_'+k]||''}}).then(function(){toast('تم حفظ النسخة');AD.ver=null;render()}).catch(function(er){toast(er.message)});return}
- var as=e.target.closest('[data-admsec]');if(as){AD.bnEdit=null;AD.sec=as.getAttribute('data-admsec');AD.q='';AD.add=false;AD.edit=null;AD.del=null;render();return}
+ if(e.target.closest('[data-paytoggle]')){api('/rest/v1/rpc/admin_set_payments',{method:'POST',body:{p_enabled:!S.pay}}).then(function(){toast(!S.pay?'الدفع اتفتح':'الدفع اتقفل');return loadSettings()}).catch(function(er){toast(er.message)});return}
+ var sba=e.target.closest('[data-subact]');if(sba){AD.subFor=sba.getAttribute('data-subact');render();return}
+ if(e.target.closest('[data-subcancel]')){AD.subFor=null;render();return}
+ var sbs=e.target.closest('[data-subsave]');if(sbs){var v=vals(),cbe=app.querySelector('[data-f=sb_extend]');api('/rest/v1/rpc/admin_set_sub',{method:'POST',body:{p_user:sbs.getAttribute('data-subsave'),p_plan:+(v.sb_plan||0),p_months:+(v.sb_months||1),p_extend:!!(cbe&&cbe.checked)}}).then(function(){toast('تم حفظ الاشتراك');AD.subFor=null;admLoad()}).catch(function(er){toast(er.message)});return}
+ var sbt=e.target.closest('[data-substop]');if(sbt){api('/rest/v1/rpc/admin_stop_sub',{method:'POST',body:{p_user:sbt.getAttribute('data-substop')}}).then(function(){toast('تم إيقاف الاشتراك');admLoad()}).catch(function(er){toast(er.message)});return}
+ var as=e.target.closest('[data-admsec]');if(as){AD.bnEdit=null;AD.sec=as.getAttribute('data-admsec');AD.q='';AD.add=false;AD.edit=null;AD.del=null;AD.subFor=null;render();return}
  if(e.target.closest('[data-admadd]')){AD.add=!AD.add;AD.edit=null;AD.del=null;render();return}
  var ae=e.target.closest('[data-admedit]');if(ae){AD.edit=ae.getAttribute('data-admedit');AD.add=false;AD.del=null;render();return}
  if(e.target.closest('[data-admcancel]')){AD.add=false;AD.edit=null;render();return}
@@ -1324,7 +1358,7 @@ app.addEventListener('click',function(e){
  var el=e.target.closest('[data-pay],[data-plan],[data-role],[data-tab],[data-online],[data-accept],[data-toast]');if(!el)return;
  if(el.hasAttribute('data-role')){S.reg=el.getAttribute('data-role')||null;render();window.scrollTo(0,0);return}
  if(el.hasAttribute('data-tab')){S.det=null;S.tab=el.getAttribute('data-tab');S.offerFor=null;render();window.scrollTo(0,0);if(S.tab==='sec'||S.tab==='lab')loadAds(S.tab);if(S.tab==='adm')admLoad();return}
- if(el.hasAttribute('data-plan')){var pi=+el.getAttribute('data-plan');if(S.plan[S.role]!==pi){S.plan[S.role]=pi;render();toast(S.pay?'الدفع الفعلي لسه مش متوصل (تجربة)':'تم تفعيل الباقة مجانًا (تجربة)')}return}
+ if(el.hasAttribute('data-plan')){var pi=+el.getAttribute('data-plan');if(S.pay){toast('التفعيل بيتم يدوي عن طريق إدارة التطبيق. كلمنا من لينكات صفحتنا تحت');return}if(S.plan[S.role]!==pi){S.plan[S.role]=pi;render();toast('تم تفعيل الباقة مجانًا (تجربة)')}return}
  if(el.hasAttribute('data-online')){S.online=!S.online;if(LIVE&&S.role==='worker'){if(S.online)loadReqs();else api('/rest/v1/rpc/go_offline',{method:'POST',body:{}}).catch(function(){})}render();return}
  if(el.hasAttribute('data-accept')){S.sent[el.getAttribute('data-accept')]=1;render();toast('تم قبول الطلب (تجربة فقط)');return}
  if(el.hasAttribute('data-toast'))toast(el.getAttribute('data-toast'));
@@ -1342,7 +1376,7 @@ SPL.innerHTML='<style>@keyframes spl1{0%{transform:scale(.5);opacity:0}25%{trans
 SPL.addEventListener('click',function(){SPL.style.opacity='0';setTimeout(function(){if(SPL.parentNode)SPL.parentNode.removeChild(SPL)},450);SPL.skip=1});
 document.body.appendChild(SPL);var T0=Date.now();
 function endSplash(){var w=Math.max(0,3000-(Date.now()-T0));setTimeout(function(){SPL.style.opacity='0';setTimeout(function(){if(SPL.parentNode)SPL.parentNode.removeChild(SPL)},450)},w)}
-loadLast();
+loadLast();loadSettings();
 if(LIVE&&lsGet('am_rt')&&!S.role){S.pendId=S.last&&S.last.id;var done=0;setTimeout(function(){if(!done){render();endSplash()}},4000);
  refreshTok().then(function(j){return startSession(j)}).then(function(){done=1;endSplash()},function(){done=1;if(S.last&&!S.reg)S.login=1;render();endSplash()})}
 else{if(S.last&&!S.role&&!S.reg&&LIVE)S.login=1;render();endSplash()}
